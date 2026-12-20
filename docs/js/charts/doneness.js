@@ -8,7 +8,7 @@ export { shortTitle } from '../util.js';
 const d3 = window.d3;
 
 const YEARS = ['now', 2028, 2030, 2035, 2040, 'agi'];
-const fmtYear = (y, agi) => (y === 'now' ? 'Today' : y === 'agi' ? `At AGI (${agi})` : String(y));
+const fmtYear = (y, agi) => (y === 'now' ? 'Today' : y === 'agi' ? `At the singularity (${agi})` : String(y));
 
 export function renderDoneness(ctx) {
   const { M, occupations, groupBy, minorBy, domains, state } = ctx;
@@ -65,7 +65,7 @@ export function renderDoneness(ctx) {
   let acc = 0, med = 0;
   for (const v of sorted) { acc += v.w; if (acc >= totalW / 2) { med = v.s; break; } }
   const tier = M.tierOf(med);
-  const when = state.donenessYear === 'now' ? 'Today' : state.donenessYear === 'agi' ? `When AGI arrives in ${state.agiYear}` : `By ${state.donenessYear}`;
+  const when = state.donenessYear === 'now' ? 'Today' : state.donenessYear === 'agi' ? `When the singularity hits in ${state.agiYear}` : `By ${state.donenessYear}`;
   const who = minor ? `the typical job among ${shortTitle(minorBy[minor]?.title || '').toLowerCase()}`
     : major ? `the typical ${groupBy[major].short.toLowerCase()} job` : 'the typical US job';
   const tierWord = tier.label.toLowerCase();

@@ -61,8 +61,8 @@ export function renderJobCard(box, o, ctx) {
   const autoShare = o.auto != null ? `Tests of AI on real work in this field suggest ${pct(o.auto)}` : 'About half';
   const why = [
     `${pct(1 - o.phys)} of the tasks happen at a desk, on a screen or in conversation; ${pct(o.phys)} are physical.`,
-    `AI can already help with ${pct(r.cogNow)} of the desk work. ${autoShare} of that can be handed over completely today; the rest follows as AI approaches AGI in ${state.agiYear}.`,
-    o.phys >= 0.1 && o.dom !== 'office' ? `The physical tasks are ${lowerFirst(String(dom.label).replace(/\s*\(.*\)\s*/, '').replace(/\s+work$/i, ''))} work. Robots can do about ${pct(r.robotNow)} of that today and half around ${Math.round(robotY50)}${robotY50 < dom.y50 - 0.5 ? ', pulled forward by AGI' : ''}.` : null,
+    `AI can already help with ${pct(r.cogNow)} of the desk work. ${autoShare} of that can be handed over completely today; the rest follows as AI closes in on the singularity in ${state.agiYear}.`,
+    o.phys >= 0.1 && o.dom !== 'office' ? `The physical tasks are ${lowerFirst(String(dom.label).replace(/\s*\(.*\)\s*/, '').replace(/\s+work$/i, ''))} work. Robots can do about ${pct(r.robotNow)} of that today and half around ${Math.round(robotY50)}${robotY50 < dom.y50 - 0.5 ? ', pulled forward by the singularity' : ''}.` : null,
     `Adoption lag: about ${lagYrs} years from “a machine can do it” to “the work is actually replaced” (rules, licensing, liability, purchasing).`,
     o.hp >= 0.2 ? `People or the law insist a human does ${pct(o.hp)} of this work${o.why ? ` (${lowerFirst(o.why)})` : ''}, so it never fully cooks.` : null,
     o.chg != null ? `Before the AI boom, the Bureau of Labor Statistics projected ${o.chg >= 0 ? '+' : ''}${o.chg}% employment change for 2022–32.` : null,
@@ -85,7 +85,7 @@ export function renderJobCard(box, o, ctx) {
     size: 'sm',
     markers: [
       { v: r.techNow, label: 'Today', value: pct(r.techNow) },
-      { v: atAgi, label: `When AGI arrives (${state.agiYear})`, short: `At AGI, ${state.agiYear}`, value: pct(atAgi), hollow: true },
+      { v: atAgi, label: `At the singularity (${state.agiYear})`, short: `Singularity, ${state.agiYear}`, value: pct(atAgi), hollow: true },
     ],
   });
 
@@ -96,7 +96,7 @@ export function renderJobCard(box, o, ctx) {
         el('h3', { class: 'jc-title', id: 'jc-title' }, o.title)),
       badge,
       el('p', { class: 'jc-summary' }, ...sum),
-      el('p', { class: 'jc-assume' }, `${upperFirst(ctx.scenarioPhrase())}. Change it with the AGI slider.`),
+      el('p', { class: 'jc-assume' }, `${upperFirst(ctx.scenarioPhrase())}. Change it with the singularity slider.`),
       el('div', { class: 'actions' },
         copyButton(() => quote(sentence(), url()), { label: 'Copy this summary', title: 'Copies the sentence, its source and a link' }),
         copyButton(url, { label: 'Copy link to this job', iconName: 'link', toastMsg: 'Link copied' }))),
@@ -155,7 +155,7 @@ function drawCurves(box, o, dom, r, ctx) {
   if (state.agiYear >= x0 && state.agiYear <= x1) {
     const ax = x(state.agiYear);
     svg.append('line').attr('class', 'ref-line strong').attr('x1', ax).attr('x2', ax).attr('y1', m.t - 8).attr('y2', H - m.b);
-    svg.append('text').attr('class', 'ref-label strong halo').attr('x', ax + 5).attr('y', m.t - 10).text(`AGI ${state.agiYear}`);
+    svg.append('text').attr('class', 'ref-label strong halo').attr('x', ax + 5).attr('y', m.t - 10).text(`Singularity ${state.agiYear}`);
   }
 
   const line = d3.line().x(d => x(d.t)).y(d => y(d.v)).curve(d3.curveMonotoneX);

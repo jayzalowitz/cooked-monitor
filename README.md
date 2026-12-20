@@ -4,7 +4,9 @@
 
 **Live site: https://jayzalowitz.github.io/cooked-monitor/**
 
-An open-source, interactive look at 832 US occupations (164M jobs). It scores how much of each job AI software and robots can do **today**, then runs a transparent model of **when** each one is *well done* (half the work automated) and *fully cooked* (80% automated: the job as we know it is gone). Every timeline is tied to a date for AGI that you choose, with presets from Metaculus, prediction markets, the AI 2027 scenario, Kurzweil, superforecasters and expert surveys.
+An open-source, interactive look at 832 US occupations (164M jobs). It scores how much of each job AI software and robots can do **today**, then runs a transparent model of **when** each one is *well done* (half the work automated) and *fully cooked* (80% automated: the job as we know it is gone). Every timeline is tied to the date you pick for **the singularity**, the point where AI can do any desk job as well as an expert, including AI research, and starts improving itself (recursive self-improvement, RSI) on the way to Artificial Super Intelligence (ASI). Presets come from Metaculus, OpenAI's stated goal, the AI 2027 scenario, Kurzweil, superforecasters and expert surveys.
+
+> **Why not "AGI"?** Definitions of AGI have drifted so far that some people say it's already here. **Why not "superintelligence"?** Since September 2026 "Super Intelligence" (SI) is the US government's official name for *all* AI ([Executive Order 14434](https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/)): when President Trump says "super intelligence", he means AI in general. ASI here means AI better than the best humans at almost everything.
 
 ![Cooked Monitor screenshot](docs/assets/screenshot.png)
 
@@ -15,17 +17,17 @@ It started from the viral *"How cooked is your job by AI?"* chart, built on Micr
 | 37 jobs | **832 occupations**, rolled up into **22 major groups** and **92 sub-groups** you can drill into |
 | One source (Microsoft Copilot usage) | **Five exposure datasets** blended and shown side by side: Microsoft, Anthropic, OpenAI/UPenn, Felten AIOE, Frey & Osborne |
 | AI chatbots only | **AI plus robotics**: humanoid and special-purpose robot readiness across about 30 manual-labor domains |
-| A snapshot | A **timeline**: well-done and fully-cooked years per job, set against AGI and singularity forecasts |
-| Static | **Live**: drag the AGI year or adoption speed and every number re-computes in the browser |
+| A snapshot | A **timeline**: well-done and fully-cooked years per job, set against forecasts of the singularity |
+| Static | **Live**: drag the singularity year or adoption speed and every number re-computes in the browser |
 
 ## What's on the page
 
-1. **Headline tiles**: the share of US work automated by your AGI year, the share technically automatable today, and the year the median job is fully cooked.
+1. **Headline tiles**: the share of US work automated by your singularity year, the share technically automatable today, and the year the median job is fully cooked.
 2. **Check your job**: search all 832 occupations. Each job card shows its doneness, a timeline chart, why the model scores it that way, and what each source dataset says.
-3. **The doneness curve**: the distribution of US employment from Raw to Burnt, for today, 2028, 2030, 2035, 2040 or the AGI year. Click a category to drill down: all jobs → major group → sub-group → occupation.
-4. **Countdown to fully cooked**: a bar from well done to fully cooked for every category, expandable to every occupation inside it, with AGI and singularity reference lines. Below it, the share of US work automated over time under four scenarios.
+3. **The doneness curve**: the distribution of US employment from Raw to Burnt, for today, 2028, 2030, 2035, 2040 or the singularity year. Click a category to drill down: all jobs → major group → sub-group → occupation.
+4. **Countdown to fully cooked**: a bar from well done to fully cooked for every category, expandable to every occupation inside it, with your singularity year as a reference line. Below it, the share of US work automated over time under four scenarios.
 5. **The robots are coming for manual labor**: readiness today and the year robots reach 50% for about 30 domains (warehouse, trucking, roofing, elder care…). Also 85 cited milestones from 2004 to 2026, humanoid price points, IFR industrial installs, deployment trackers (Amazon, Waymo, Aurora, Zipline…) and humanoid market forecasts.
-6. **The singularity clock**: 37 sourced forecasts on a log-time axis (click one to adopt it), METR's AI task-horizon trend, Metaculus AGI history, and frontier benchmarks (SWE-bench, GPQA, ARC-AGI-2, HLE, OSWorld, GDPval, Remote Labor Index).
+6. **The singularity clock**: 37 sourced forecasts on a log-time axis (click one to adopt it), METR's AI task-horizon trend, Metaculus history for general AI, and frontier benchmarks (SWE-bench, GPQA, ARC-AGI-2, HLE, OSWorld, GDPval, Remote Labor Index).
 7. **It's already happening**: 30 cited labor-market data points: Stanford's "Canaries", Challenger AI-attributed cuts, Klarna, IBM, Salesforce and more.
 
 **Industry tracker.** A local, file-based log of what happens: benchmark results (like Harvey's legal agent tests), deployments, layoffs and regulation, kept for 19 industries. Real-work benchmark results act as **previews** that feed the model, and each industry shows how its projected timeline moved as evidence arrived. See [TRACKING.md](TRACKING.md) for how to add things.
@@ -44,8 +46,8 @@ fully cooked = first year realised ≥ 80%   (never, if humanPremium > 20%)
 ```
 
 * **phys** is the physical share of the job's O\*NET tasks (Microsoft Research's classification).
-* **Cognitive(t)** starts from blended AI exposure today: 50% Eloundou β, 25% Microsoft applicability, 25% Anthropic observed exposure. About half of exposed work counts as fully automatable now. It then rises to its cap as AI progress goes from today to the AGI year, with less-exposed (harder) work arriving last.
-* **Robot_domain(t)** is a logistic S-curve fitted to sourced readiness today and the year robots reach 50%. AGI pulls it forward, but hard, unstructured domains keep a longer post-AGI hardware lag.
+* **Cognitive(t)** starts from blended AI exposure today: 50% Eloundou β, 25% Microsoft applicability, 25% Anthropic observed exposure. About half of exposed work counts as fully automatable now. It then rises to its cap as AI progress goes from today to the singularity year, with less-exposed (harder) work arriving last.
+* **Robot_domain(t)** is a logistic S-curve fitted to sourced readiness today and the year robots reach 50%. The singularity pulls it forward, but hard, unstructured domains keep a longer hardware lag after it.
 * **adoptionLag** runs from 2 to 12 years: regulation, licensing, liability, unions, procurement.
 * **humanPremium** is work people insist a human does: clergy, judges, athletes, childcare.
 
@@ -60,7 +62,7 @@ See [SOURCES.md](SOURCES.md) for every dataset, its license and how it's used. I
 * **Occupations and employment**: BLS Employment Projections 2022–32 (SOC 2018)
 * **AI exposure**: Microsoft Research *Working with AI* (2025) · Anthropic Economic Index (Dec 2026) · Eloundou et al. *GPTs are GPTs* (2023) · Felten, Raj & Seamans AIOE · Frey & Osborne (2013)
 * **Robotics**: 85 milestones, IFR World Robotics, company deployment data, analyst forecasts (Goldman Sachs, Morgan Stanley, BofA, Citi, UBS…), each with a source URL
-* **AGI timelines**: Metaculus, Kalshi, Polymarket, Manifold, AI Impacts ESPAI, FRI LEAP, AI 2027, lab leaders, METR, Epoch AI, each with a source URL
+* **Singularity / AGI timelines**: Metaculus, Kalshi, Polymarket, Manifold, AI Impacts ESPAI, FRI LEAP, AI 2027, lab leaders, METR, Epoch AI, each with a source URL
 
 ## Run it locally
 
@@ -102,7 +104,7 @@ data/manual/             ← hand-curated, cited inputs + every model assumption
   model_config.json      ← lags, human premium, SOC→robot-domain rules, domain fallbacks
   robotics.json          ← milestones, prices, forecasts, IFR, deployments, domain readiness
   agi.json               ← forecasts, Metaculus history, METR, benchmarks, labor evidence
-  scenarios.json         ← AGI-year presets
+  scenarios.json         ← singularity-year presets
   soc2010_crosswalk.json ← for legacy SOC-2010 scores
 data/tracker/            ← the tracked-events datasource (see TRACKING.md)
   industries.json, signals/<industry>.jsonl, benchmarks/<id>.json

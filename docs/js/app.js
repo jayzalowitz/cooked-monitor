@@ -141,7 +141,7 @@ function syncControls() {
   for (const input of [agiInput, miniInput]) {
     if (+input.value !== y) input.value = y;
     input.style.setProperty('--fill', `${(frac(y) * 100).toFixed(2)}%`);
-    input.setAttribute('aria-valuetext', `AGI in ${y}: ${name}`);
+    input.setAttribute('aria-valuetext', `Singularity in ${y}: ${name}`);
   }
   for (const b of presetBox.querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.y === y));
   for (const t of ticks.children) t.classList.toggle('on', +t.dataset.y === y);

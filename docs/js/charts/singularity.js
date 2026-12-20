@@ -1,4 +1,4 @@
-// The AGI clock: forecast dot plot, METR task-length trend, Metaculus history,
+// The singularity clock: forecast dot plot, METR task-length trend, Metaculus history,
 // frontier tests; plus the evidence feed.
 import { INK, SERIES, PLATE, svgIn, chartWidth, tipOn, el, table, linkTo, hostOf, parseYM, isNarrow, fit, monthName, textBoxes, ruleAround } from '../util.js';
 const d3 = window.d3;
@@ -8,7 +8,7 @@ const FAMILY = { lab_leader: 0, expert: 0, prediction_market: 1, model: 1, scena
 const FAMILY_LABEL = ['AI leaders and individual experts', 'Markets, models and scenarios', 'Surveys of researchers'];
 const AGI_LIKE = /agi|hlmi|powerful|transformative|automated ai researcher|weak/i;
 const TARGET = {
-  AGI: 'AGI', 'weak AGI': 'weak AGI', HLMI: 'human-level AI', FAOL: 'all jobs automatable', superintelligence: 'superintelligence',
+  AGI: 'AGI', 'weak AGI': 'weak AGI', HLMI: 'human-level AI', FAOL: 'all jobs automatable', superintelligence: 'ASI',
   'automated AI researcher': 'AI that does AI research', singularity: 'the singularity', 'powerful AI': 'powerful AI', 'transformative AI': 'transformative AI',
 };
 let evidenceAll = false;
@@ -46,20 +46,20 @@ function forecastChart(ctx, list) {
     .sort((a, b) => a.median_year - b.median_year);
   if (!data.length) { box.replaceChildren(el('p', { class: 'muted' }, 'Forecast data not available.')); return; }
 
-  // headline: the middle AGI forecast, and where your year sits
+  // headline: the middle forecast of expert-level AI (the singularity's onset), and where your year sits
   const agiYears = data.filter(d => d.agiLike).map(d => d.median_year).sort((a, b) => a - b);
   const med = d3.quantileSorted(agiYears, 0.5);
   const sooner = agiYears.filter(y => y < state.agiYear).length;
-  document.getElementById('singularity-h').textContent = `Half of ${agiYears.length} published AGI forecasts say ${Math.round(med)} or sooner`;
+  document.getElementById('singularity-h').textContent = `Half of ${agiYears.length} published forecasts of expert-level AI say ${Math.round(med)} or sooner`;
   document.getElementById('singularity-dek').textContent =
-    `When AI leaders, forecasters, markets and researcher surveys expect AGI, superintelligence or the singularity. Your scenario, ${state.agiYear}, is later than ${sooner} of the ${agiYears.length} AGI forecasts. Click any AGI forecast to make it your scenario.`;
+    `When AI leaders, forecasters, markets and researcher surveys expect AI to match human experts (what most of them call AGI), and when they expect ASI or the singularity. Your singularity year, ${state.agiYear}, is later than ${sooner} of the ${agiYears.length} forecasts of expert-level AI. Click one to make it your singularity year.`;
 
   const W = chartWidth(box);
   const narrow = isNarrow(W);
   const RH = narrow ? 36 : 22;
   const m = narrow ? { t: 34, r: 34, b: 26, l: 4 } : { t: 34, r: 40, b: 28, l: Math.min(360, W * 0.38) };
   const H = m.t + m.b + data.length * RH;
-  const svg = svgIn(box, W, H).attr('aria-label', `${data.length} forecasts of AGI and beyond, by median year`);
+  const svg = svgIn(box, W, H).attr('aria-label', `${data.length} forecasts of expert-level AI, ASI and the singularity, by median year`);
   const lo = 2025, hi = Math.max(2125, d3.max(data, d => d.p90_year || d.median_year) + 5);
   // log of years-from-2023: spreads the crowded near term, keeps 2100+ on the page
   const x = d3.scaleLog([lo - 2023, hi - 2023], [m.l + (narrow ? 4 : 0), W - m.r]);
@@ -70,7 +70,7 @@ function forecastChart(ctx, list) {
   const ax = X(state.agiYear);
   const end = ax > W - 140;
   svg.append('text').attr('class', 'ref-label strong halo').attr('x', end ? ax - 4 : ax + 4).attr('y', 12)
-    .attr('text-anchor', end ? 'end' : 'start').text(`Your AGI year: ${state.agiYear}`);
+    .attr('text-anchor', end ? 'end' : 'start').text(`Your singularity: ${state.agiYear}`);
   for (const pos of ['top', 'bottom']) {
     svg.append('g').attr('class', 'axis no-line haloed').attr('transform', `translate(0,${pos === 'top' ? m.t - 6 : H - m.b + 4})`)
       .call((pos === 'top' ? d3.axisTop : d3.axisBottom)(x).tickValues(ticks.map(t => t - 2023)).tickFormat(v => String(Math.round(v + 2023))).tickSize(0));
@@ -79,7 +79,7 @@ function forecastChart(ctx, list) {
   const g = svg.selectAll('g.f').data(data).join('g').attr('class', d => `f focus-ring${d.agiLike ? ' clickable' : ''}`)
     .attr('transform', (d, i) => `translate(0,${m.t + i * RH})`)
     .attr('tabindex', 0).attr('role', d => (d.agiLike ? 'button' : 'link'))
-    .attr('aria-label', d => `${d.source}: ${TARGET[d.target] || d.target} by ${Math.round(d.median_year)}. ${d.agiLike ? 'Use as your AGI year' : 'Open the source'}`);
+    .attr('aria-label', d => `${d.source}: ${TARGET[d.target] || d.target} by ${Math.round(d.median_year)}. ${d.agiLike ? 'Use as your singularity year' : 'Open the source'}`);
   g.append('rect').attr('class', 'hit').attr('x', 0).attr('y', 0).attr('width', W).attr('height', RH);
   g.filter(d => d.agiLike && Math.round(d.median_year) === state.agiYear).append('rect').attr('class', 'row-bg')
     .attr('x', 0).attr('y', 1).attr('width', W).attr('height', RH - 2).attr('rx', 6);
@@ -93,7 +93,7 @@ function forecastChart(ctx, list) {
     .attr('stroke', d => SERIES[d.fam]).attr('stroke-opacity', 0.3).attr('stroke-width', 6).attr('stroke-linecap', 'round');
   g.append('circle').attr('class', 'mark').attr('cx', d => X(d.median_year)).attr('cy', cy).attr('r', 5.5)
     .attr('fill', d => SERIES[d.fam]).attr('stroke', PLATE).attr('stroke-width', 2);
-  // year beside the dot: on the right, unless it would sit across your AGI line and there is room on the left
+  // year beside the dot: on the right, unless it would sit across your singularity line and there is room on the left
   const yearAt = d => {
     const r = X(ranged(d) ? Math.max(d.median_year, d.p90_year) : d.median_year) + 10;
     const l = X(ranged(d) ? Math.min(d.median_year, d.p10_year) : d.median_year) - 10;
@@ -109,7 +109,7 @@ function forecastChart(ctx, list) {
     { text: `${TARGET[d.target] || d.target}: ${Math.round(d.median_year)}${ranged(d) ? ` (likely range ${d.p10_year}–${d.p90_year})` : ''}`, cls: 'tv' },
     { text: d.source },
     ...(d.quote ? [{ text: `“${d.quote}”`, cls: 'tn' }] : []),
-    { text: `${d.made ? monthName(d.made) : ''} · ${hostOf(d.source_url)}${d.agiLike ? ' · click to use as your AGI year' : ' · click to open the source'}`, cls: 'tn' },
+    { text: `${d.made ? monthName(d.made) : ''} · ${hostOf(d.source_url)}${d.agiLike ? ' · click to use as your singularity year' : ' · click to open the source'}`, cls: 'tn' },
   ]);
   g.on('click keydown', (e, d) => {
     if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
@@ -201,7 +201,7 @@ function metaculusChart(list) {
   const narrow = isNarrow(W);
   const H = narrow ? 260 : 300;
   const m = { t: 16, r: 88, b: 28, l: 44 };
-  const svg = svgIn(box, W, H).attr('aria-label', 'The Metaculus community forecast of the AGI year, as it moved over time');
+  const svg = svgIn(box, W, H).attr('aria-label', 'The Metaculus community forecast of the year of general AI, as it moved over time');
   const x = d3.scaleLinear(d3.extent(data, d => d.t), [m.l, W - m.r]);
   const y = d3.scaleLinear([Math.min(2024, d3.min(data, d => d.v) - 2), d3.max(data, d => d.v) + 3], [H - m.b, m.t]);
   svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat(''));
