@@ -60,11 +60,12 @@ Theory (β) gets half the weight. Two independent *usage* measures, from Microso
 ```
 cap        = 1 − humanPremium
 techShare  = (1 − phys)·min(cap, Cognitive) + phys·min(cap, Robot)
-realised(t)= techShare(t − adoptionLag × adoptionMultiplier)
+realised(t)= Σᵢ wᵢ · techShare(t − lag × (1 + dᵢ)),   dᵢ ∈ {−0.5, −0.25, 0, +0.25, +0.5}, w = (1,2,3,2,1)/9
+lag        = adoptionLag × adoptionMultiplier × (1 ± up to 0.15, fixed per job)
 ```
 
 * **Human premium**: work that buyers, voters or the law insist a human does. Defaults by major group run from 2% (production) to 30% (personal care), with overrides such as clergy 75%, legislators 95%, athletes 90%, judges 70%, childcare 45%, CEOs 40%. If `humanPremium > 20%`, the job never reaches "fully cooked".
-* **Adoption lag**: years from "technically possible" to "actually replaced". Defaults by major group run from 2 years (office, software) to 8 years (protective service), with overrides such as physicians 8–9, surgeons 10, pilots 12 and police 10. The Fast/Normal/Slow toggle multiplies all lags by 0.5, 1 or 1.75.
+* **Adoption lag**: years from "technically possible" to "actually replaced". Defaults by major group run from 2 years (office, software) to 8 years (protective service), with overrides such as physicians 8–9, surgeons 10, pilots 12 and police 10. The Fast/Normal/Slow toggle multiplies all lags by 0.5, 1 or 1.75. Adoption isn't one date, so each job's lag is spread from half to one-and-a-half times its value: early movers and laggards. Each job also gets a small fixed offset (±15%, derived from its SOC code). Without these, hundreds of jobs that share a round-number lag would all switch over in the same year, and the national curve would come out as a staircase.
 
 ### Milestones and tiers
 

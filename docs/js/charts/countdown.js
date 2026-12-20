@@ -200,9 +200,12 @@ export function renderAggregate(ctx) {
       series: anchors.map((a, i) => mk({ ...base, agiYear: a.year }, { key: a.label, year: a.year, label: `${ANCHOR_NAME[a.label] || a.label} · AGI ${a.year}`, short: ANCHOR_NAME[a.label] || a.label, noun: ANCHOR_NOUN[a.label] || a.label, color: SERIES[i], width: 2 })),
     };
   }
-  const you = { key: 'you', label: `Your scenario · AGI ${state.agiYear}`, short: 'You', color: INK, width: 3,
+  // If your year is one of the reference forecasts, its line would sit exactly
+  // under yours: drop it and name your line after it instead.
+  const same = anchorCache.series.find(s => s.year === state.agiYear);
+  const you = { key: 'you', label: `Your scenario · AGI ${state.agiYear}${same ? ` (${same.short})` : ''}`, short: 'You', color: INK, width: 3,
     pts: YEARS.map(t => ({ t, v: M.weightedRealised(occupations, domains, t, base) })), half: ctx.story.halfYear };
-  const series = [you, ...anchorCache.series];
+  const series = [you, ...anchorCache.series.filter(s => s !== same)];
 
   // headline
   document.getElementById('aggregate-h').textContent = fin(you.half)

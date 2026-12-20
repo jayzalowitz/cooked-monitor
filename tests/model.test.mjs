@@ -77,3 +77,14 @@ test('tiers are ordered and cover [0,1]', () => {
   assert.equal(M.tierOf(0.99).key, 'burnt');
   for (let i = 1; i < M.TIERS.length; i++) assert.ok(M.TIERS[i].min > M.TIERS[i - 1].min);
 });
+
+test('national curve is smooth (no year-by-year staircase)', () => {
+  for (const agiYear of [2027, 2030, 2047]) {
+    const p = { ...P, agiYear };
+    const v = [];
+    for (let t = 2027; t <= 2045; t += 0.25) v.push(M.weightedRealised(occupations, domains, t, p));
+    const slope = v.slice(1).map((x, i) => (x - v[i]) * 4);
+    const jumps = slope.slice(1).map((s, i) => Math.abs(s - slope[i]));
+    assert.ok(Math.max(...jumps) < 0.06, `AGI ${agiYear}: slope jumps by ${Math.max(...jumps).toFixed(3)}/yr`);
+  }
+});

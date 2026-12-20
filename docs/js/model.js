@@ -40,9 +40,16 @@ export function cognitiveExposure(occ) {
 const autoNow = occ => (occ.auto != null ? occ.auto : AUTOMATABLE_NOW);
 
 /** AI progress 0→1 between now and the AGI year. Before NOW, decays back. */
+/** min(u, 1) with the corner rounded over +/-w, so curves have no sharp kinks. */
+function softMin1(u, w = 0.15) {
+  if (u <= 1 - w) return u;
+  if (u >= 1 + w) return 1;
+  return u - (u - 1 + w) ** 2 / (4 * w);
+}
+
 function progress(t, p) {
   if (t <= NOW) return 0;
-  return clamp((t - NOW) / Math.max(0.25, p.agiYear - NOW), 0, 1);
+  return softMin1(Math.max(0, (t - NOW) / Math.max(0.25, p.agiYear - NOW)));
 }
 
 /** Share of *exposed* tasks AI can fully do (not just speed up) today.
@@ -64,7 +71,7 @@ export function cognitiveAt(occ, t, p) {
   // Already-exposed tasks go from "assisted" to "fully automated" by 60% of
   // the way to AGI; harder (unexposed) work unlocks later on a convex curve.
   const a0 = autoNow(occ);
-  const s = a0 + (1 - a0) * Math.min(1, prog / 0.6);
+  const s = a0 + (1 - a0) * softMin1(prog / 0.6);
   const a = 0.7 + 1.8 * (1 - e);
   return e * s + (cap - e) * Math.pow(prog, a);
 }
@@ -97,9 +104,30 @@ export function techShare(occ, domain, t, p) {
 }
 
 /** Realised (actually-replaced) share: technical share delayed by adoption lag. */
+// Adoption isn't one date: some employers move well before the typical lag and
+// some well after. Spread each job's lag over +/-LAG_SPREAD of itself (triangular
+// weights). This also keeps jobs that share a lag from all switching over in the
+// same year, which made the national curve lumpy.
+export const LAG_SPREAD = 0.5;
+const SPREAD_PTS = [[-1, 1], [-0.5, 2], [0, 3], [0.5, 2], [1, 1]].map(([d, w]) => [d, w / 9]);
+// Small fixed per-job offset (from the SOC code) so the 800+ jobs that share a
+// round-number lag don't all step at once; averages out to zero.
+const jitterCache = new Map();
+function lagJitter(soc = '') {
+  let j = jitterCache.get(soc);
+  if (j == null) {
+    let h = 2166136261;
+    for (let i = 0; i < soc.length; i++) h = Math.imul(h ^ soc.charCodeAt(i), 16777619);
+    j = ((h >>> 0) / 4294967295 - 0.5) * 0.3; // -0.15 .. +0.15
+    jitterCache.set(soc, j);
+  }
+  return j;
+}
 export function realisedShare(occ, domain, t, p) {
-  const lag = Math.max(0.5, occ.lag + (occ.lagAdd || 0)) * p.adoption;
-  return techShare(occ, domain, t - lag, p);
+  const lag = Math.max(0.5, occ.lag + (occ.lagAdd || 0)) * (1 + lagJitter(occ.soc)) * p.adoption;
+  let v = 0;
+  for (const [d, w] of SPREAD_PTS) v += w * techShare(occ, domain, t - lag * (1 + d * LAG_SPREAD), p);
+  return v;
 }
 
 /** First year (0.1y resolution) the realised share crosses `threshold`, or null. */
