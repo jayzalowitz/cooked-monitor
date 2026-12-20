@@ -96,7 +96,7 @@ export function renderHero(ctx, S) {
   const p = presetFor(ctx);
   const dek = document.getElementById('hero-dek');
   const b = t => el('strong', {}, t);
-  const as = p ? `, ${presetText(p).as},` : '';
+  const as = p ? `, ${presetText(p).as},` : ',';
   const parts = [
     'AI and robots can already do ', el('mark', {}, pct(S.techNow)), ' of the work Americans are paid to do. ',
     `If AGI arrives in `, b(String(state.agiYear)), `${as} `,
