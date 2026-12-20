@@ -1,0 +1,877 @@
+{
+  "_comment": "Hand-set model assumptions. Everything here is an explicit, editable judgment call \u2014 see METHODOLOGY.md. lag_years = typical years between 'technically doable' and 'actually replaced at scale' (regulation, licensing, unions, liability, procurement). human_premium = share of the work that buyers/society insist a human does even when a machine could (caps automation).",
+  "major_groups": {
+    "11": {
+      "title": "Management",
+      "short": "Managers",
+      "lag_years": 4,
+      "human_premium": 0.15
+    },
+    "13": {
+      "title": "Business & Financial Operations",
+      "short": "Business & finance",
+      "lag_years": 3,
+      "human_premium": 0.05
+    },
+    "15": {
+      "title": "Computer & Mathematical",
+      "short": "Software & data",
+      "lag_years": 2,
+      "human_premium": 0.03
+    },
+    "17": {
+      "title": "Architecture & Engineering",
+      "short": "Engineering",
+      "lag_years": 4,
+      "human_premium": 0.06
+    },
+    "19": {
+      "title": "Life, Physical & Social Science",
+      "short": "Science",
+      "lag_years": 4,
+      "human_premium": 0.06
+    },
+    "21": {
+      "title": "Community & Social Service",
+      "short": "Social services",
+      "lag_years": 5,
+      "human_premium": 0.25
+    },
+    "23": {
+      "title": "Legal",
+      "short": "Legal",
+      "lag_years": 5,
+      "human_premium": 0.1
+    },
+    "25": {
+      "title": "Educational Instruction & Library",
+      "short": "Education",
+      "lag_years": 6,
+      "human_premium": 0.25
+    },
+    "27": {
+      "title": "Arts, Design, Entertainment, Sports & Media",
+      "short": "Arts & media",
+      "lag_years": 2,
+      "human_premium": 0.15
+    },
+    "29": {
+      "title": "Healthcare Practitioners & Technical",
+      "short": "Healthcare practitioners",
+      "lag_years": 7,
+      "human_premium": 0.15
+    },
+    "31": {
+      "title": "Healthcare Support",
+      "short": "Healthcare support",
+      "lag_years": 6,
+      "human_premium": 0.2
+    },
+    "33": {
+      "title": "Protective Service",
+      "short": "Protective service",
+      "lag_years": 8,
+      "human_premium": 0.25
+    },
+    "35": {
+      "title": "Food Preparation & Serving",
+      "short": "Food service",
+      "lag_years": 4,
+      "human_premium": 0.1
+    },
+    "37": {
+      "title": "Building & Grounds Cleaning & Maintenance",
+      "short": "Cleaning & grounds",
+      "lag_years": 4,
+      "human_premium": 0.05
+    },
+    "39": {
+      "title": "Personal Care & Service",
+      "short": "Personal care",
+      "lag_years": 5,
+      "human_premium": 0.3
+    },
+    "41": {
+      "title": "Sales & Related",
+      "short": "Sales",
+      "lag_years": 3,
+      "human_premium": 0.1
+    },
+    "43": {
+      "title": "Office & Administrative Support",
+      "short": "Office & admin",
+      "lag_years": 2,
+      "human_premium": 0.03
+    },
+    "45": {
+      "title": "Farming, Fishing & Forestry",
+      "short": "Farming & fishing",
+      "lag_years": 5,
+      "human_premium": 0.03
+    },
+    "47": {
+      "title": "Construction & Extraction",
+      "short": "Construction",
+      "lag_years": 6,
+      "human_premium": 0.03
+    },
+    "49": {
+      "title": "Installation, Maintenance & Repair",
+      "short": "Install & repair",
+      "lag_years": 5,
+      "human_premium": 0.05
+    },
+    "51": {
+      "title": "Production",
+      "short": "Production & manufacturing",
+      "lag_years": 4,
+      "human_premium": 0.02
+    },
+    "53": {
+      "title": "Transportation & Material Moving",
+      "short": "Transport & logistics",
+      "lag_years": 5,
+      "human_premium": 0.03
+    }
+  },
+  "occupation_overrides": {
+    "11-1011": {
+      "human_premium": 0.4,
+      "why": "Boards and investors want a human accountable"
+    },
+    "11-1031": {
+      "human_premium": 0.95,
+      "why": "Legislators are elected; law requires humans"
+    },
+    "21-2011": {
+      "human_premium": 0.75,
+      "why": "Clergy: the human is the point"
+    },
+    "21-1014": {
+      "human_premium": 0.35,
+      "why": "Therapy relationship; licensure"
+    },
+    "21-1018": {
+      "human_premium": 0.35,
+      "why": "Counselling relationship; licensure"
+    },
+    "23-1011": {
+      "lag_years": 6,
+      "why": "Bar rules on unauthorized practice of law"
+    },
+    "23-1023": {
+      "human_premium": 0.7,
+      "why": "Judicial authority is constitutionally human"
+    },
+    "25-2011": {
+      "human_premium": 0.45,
+      "why": "Preschool: care and supervision of small kids"
+    },
+    "25-2012": {
+      "human_premium": 0.35,
+      "why": "Kindergarten: supervision and socialization"
+    },
+    "27-2011": {
+      "human_premium": 0.45,
+      "why": "Live/known human performers keep a premium"
+    },
+    "27-2021": {
+      "human_premium": 0.9,
+      "why": "Nobody pays to watch robots play the NFL (yet)"
+    },
+    "27-2022": {
+      "human_premium": 0.5,
+      "why": "Coaching is relational"
+    },
+    "27-2042": {
+      "human_premium": 0.45,
+      "why": "Live music keeps a human premium"
+    },
+    "29-1211": {
+      "lag_years": 9,
+      "why": "Physicians: licensure, liability, FDA"
+    },
+    "29-1215": {
+      "lag_years": 8,
+      "why": "Physicians: licensure, liability"
+    },
+    "29-1216": {
+      "lag_years": 8,
+      "why": "Physicians: licensure, liability"
+    },
+    "29-1218": {
+      "lag_years": 8,
+      "why": "Physicians: licensure, liability"
+    },
+    "29-1228": {
+      "lag_years": 8,
+      "why": "Physicians: licensure, liability"
+    },
+    "29-1229": {
+      "lag_years": 8,
+      "why": "Physicians: licensure, liability"
+    },
+    "29-1248": {
+      "lag_years": 10,
+      "human_premium": 0.25,
+      "why": "Surgeons: liability, patient trust"
+    },
+    "29-1141": {
+      "human_premium": 0.25,
+      "why": "Bedside nursing is relational"
+    },
+    "29-1171": {
+      "lag_years": 8,
+      "why": "Nurse practitioners: licensure"
+    },
+    "53-2011": {
+      "lag_years": 12,
+      "human_premium": 0.3,
+      "why": "FAA certification; passengers want a pilot"
+    },
+    "53-2012": {
+      "lag_years": 12,
+      "human_premium": 0.3,
+      "why": "FAA certification"
+    },
+    "53-2021": {
+      "lag_years": 10,
+      "why": "Air traffic control is safety-critical government work"
+    },
+    "33-3051": {
+      "lag_years": 10,
+      "human_premium": 0.4,
+      "why": "Police powers are human by law"
+    },
+    "33-2011": {
+      "human_premium": 0.35,
+      "why": "Emergency rescue keeps humans in the loop"
+    },
+    "39-9011": {
+      "human_premium": 0.45,
+      "why": "Childcare: parents want a person"
+    },
+    "39-4031": {
+      "human_premium": 0.4,
+      "why": "Funeral rites are human"
+    },
+    "39-5012": {
+      "human_premium": 0.4,
+      "why": "Hair styling is personal + social"
+    },
+    "31-1122": {
+      "human_premium": 0.35,
+      "why": "Personal care aides: companionship is the job"
+    },
+    "31-1131": {
+      "human_premium": 0.3,
+      "why": "Nursing assistants: touch + trust"
+    }
+  },
+  "domain_rules": [
+    [
+      "11",
+      "office"
+    ],
+    [
+      "13",
+      "office"
+    ],
+    [
+      "15",
+      "office"
+    ],
+    [
+      "17",
+      "office"
+    ],
+    [
+      "19",
+      "office"
+    ],
+    [
+      "21",
+      "office"
+    ],
+    [
+      "23",
+      "office"
+    ],
+    [
+      "25",
+      "office"
+    ],
+    [
+      "27",
+      "office"
+    ],
+    [
+      "41",
+      "office"
+    ],
+    [
+      "43",
+      "office"
+    ],
+    [
+      "19-4",
+      "lab"
+    ],
+    [
+      "17-3",
+      "lab"
+    ],
+    [
+      "25-2",
+      "care"
+    ],
+    [
+      "25-9",
+      "care"
+    ],
+    [
+      "27-1",
+      "office"
+    ],
+    [
+      "27-2",
+      "performance"
+    ],
+    [
+      "27-4",
+      "office"
+    ],
+    [
+      "29",
+      "medical"
+    ],
+    [
+      "29-1248",
+      "surgery"
+    ],
+    [
+      "29-1022",
+      "surgery"
+    ],
+    [
+      "29-1021",
+      "medical"
+    ],
+    [
+      "29-1292",
+      "medical"
+    ],
+    [
+      "31",
+      "care"
+    ],
+    [
+      "31-9091",
+      "medical"
+    ],
+    [
+      "31-9092",
+      "medical"
+    ],
+    [
+      "33",
+      "security"
+    ],
+    [
+      "33-1",
+      "security"
+    ],
+    [
+      "33-2",
+      "emergency"
+    ],
+    [
+      "33-3",
+      "emergency"
+    ],
+    [
+      "33-9032",
+      "security"
+    ],
+    [
+      "35",
+      "food_service"
+    ],
+    [
+      "35-1",
+      "food_prep"
+    ],
+    [
+      "35-2",
+      "food_prep"
+    ],
+    [
+      "35-3023",
+      "food_prep"
+    ],
+    [
+      "35-9021",
+      "dishwashing"
+    ],
+    [
+      "37-2011",
+      "cleaning"
+    ],
+    [
+      "37-2019",
+      "cleaning"
+    ],
+    [
+      "37-2012",
+      "housekeeping"
+    ],
+    [
+      "37-2021",
+      "landscaping"
+    ],
+    [
+      "37-3",
+      "landscaping"
+    ],
+    [
+      "37-1",
+      "office"
+    ],
+    [
+      "39",
+      "personal_care"
+    ],
+    [
+      "39-9011",
+      "care"
+    ],
+    [
+      "39-9031",
+      "care"
+    ],
+    [
+      "39-9041",
+      "care"
+    ],
+    [
+      "39-1",
+      "office"
+    ],
+    [
+      "39-3",
+      "food_service"
+    ],
+    [
+      "39-7",
+      "office"
+    ],
+    [
+      "39-6",
+      "food_service"
+    ],
+    [
+      "39-2",
+      "care"
+    ],
+    [
+      "41-2011",
+      "retail"
+    ],
+    [
+      "41-2021",
+      "retail"
+    ],
+    [
+      "41-2031",
+      "retail"
+    ],
+    [
+      "41-9091",
+      "retail"
+    ],
+    [
+      "43-5071",
+      "warehouse"
+    ],
+    [
+      "43-5081",
+      "warehouse"
+    ],
+    [
+      "43-5052",
+      "delivery"
+    ],
+    [
+      "43-5053",
+      "warehouse"
+    ],
+    [
+      "43-5021",
+      "delivery"
+    ],
+    [
+      "45",
+      "agriculture_field"
+    ],
+    [
+      "45-2092",
+      "agriculture_harvest"
+    ],
+    [
+      "45-2093",
+      "agriculture_field"
+    ],
+    [
+      "45-3",
+      "general"
+    ],
+    [
+      "45-4",
+      "general"
+    ],
+    [
+      "47",
+      "construction"
+    ],
+    [
+      "47-2181",
+      "roofing"
+    ],
+    [
+      "47-2111",
+      "skilled_trades"
+    ],
+    [
+      "47-2152",
+      "skilled_trades"
+    ],
+    [
+      "47-2031",
+      "construction"
+    ],
+    [
+      "47-5",
+      "mining"
+    ],
+    [
+      "47-2061",
+      "construction"
+    ],
+    [
+      "47-2081",
+      "construction"
+    ],
+    [
+      "47-2021",
+      "construction"
+    ],
+    [
+      "47-2141",
+      "construction"
+    ],
+    [
+      "49",
+      "equipment_repair"
+    ],
+    [
+      "49-9021",
+      "skilled_trades"
+    ],
+    [
+      "49-9071",
+      "skilled_trades"
+    ],
+    [
+      "49-2",
+      "skilled_trades"
+    ],
+    [
+      "51",
+      "manufacturing"
+    ],
+    [
+      "51-4121",
+      "welding"
+    ],
+    [
+      "51-3",
+      "food_prep"
+    ],
+    [
+      "51-6011",
+      "cleaning"
+    ],
+    [
+      "51-8",
+      "manufacturing"
+    ],
+    [
+      "53",
+      "material_moving"
+    ],
+    [
+      "53-1",
+      "office"
+    ],
+    [
+      "53-2",
+      "aviation"
+    ],
+    [
+      "53-3032",
+      "trucking"
+    ],
+    [
+      "53-3033",
+      "delivery"
+    ],
+    [
+      "53-3031",
+      "delivery"
+    ],
+    [
+      "53-3052",
+      "driving"
+    ],
+    [
+      "53-3053",
+      "driving"
+    ],
+    [
+      "53-3054",
+      "driving"
+    ],
+    [
+      "53-3051",
+      "driving"
+    ],
+    [
+      "53-3099",
+      "driving"
+    ],
+    [
+      "53-4",
+      "rail_marine"
+    ],
+    [
+      "53-5",
+      "rail_marine"
+    ],
+    [
+      "53-6",
+      "material_moving"
+    ],
+    [
+      "53-7062",
+      "warehouse"
+    ],
+    [
+      "53-7064",
+      "warehouse"
+    ],
+    [
+      "53-7065",
+      "warehouse"
+    ],
+    [
+      "53-7051",
+      "material_moving"
+    ],
+    [
+      "53-7061",
+      "cleaning"
+    ]
+  ],
+  "robot_domains": {
+    "office": {
+      "label": "Office / desk work (paper, devices)",
+      "readiness_2026": 0.3,
+      "y50": 2030
+    },
+    "lab": {
+      "label": "Lab & technician bench work",
+      "readiness_2026": 0.12,
+      "y50": 2034
+    },
+    "warehouse": {
+      "label": "Warehouse picking & packing",
+      "readiness_2026": 0.3,
+      "y50": 2031,
+      "research_key": "warehouse_picking"
+    },
+    "material_moving": {
+      "label": "Forklifts, loading & material moving",
+      "readiness_2026": 0.2,
+      "y50": 2032,
+      "research_key": "material_moving_forklift"
+    },
+    "trucking": {
+      "label": "Long-haul trucking",
+      "readiness_2026": 0.08,
+      "y50": 2033,
+      "research_key": "long_haul_trucking"
+    },
+    "driving": {
+      "label": "Taxi, ride-hail, shuttle & bus driving",
+      "readiness_2026": 0.12,
+      "y50": 2032,
+      "research_key": "taxi_rideshare_driving"
+    },
+    "delivery": {
+      "label": "Last-mile delivery",
+      "readiness_2026": 0.06,
+      "y50": 2034,
+      "research_key": "delivery_driving"
+    },
+    "aviation": {
+      "label": "Aviation & flight",
+      "readiness_2026": 0.1,
+      "y50": 2040
+    },
+    "rail_marine": {
+      "label": "Rail & marine operations",
+      "readiness_2026": 0.15,
+      "y50": 2034
+    },
+    "manufacturing": {
+      "label": "Manufacturing assembly & machine tending",
+      "readiness_2026": 0.35,
+      "y50": 2031,
+      "research_key": "manufacturing_assembly"
+    },
+    "welding": {
+      "label": "Welding & fabrication",
+      "readiness_2026": 0.3,
+      "y50": 2033,
+      "research_key": "welding"
+    },
+    "construction": {
+      "label": "Construction (framing, drywall, masonry)",
+      "readiness_2026": 0.04,
+      "y50": 2040,
+      "research_key": "construction_framing_drywall_masonry"
+    },
+    "roofing": {
+      "label": "Roofing",
+      "readiness_2026": 0.02,
+      "y50": 2043,
+      "research_key": "roofing"
+    },
+    "skilled_trades": {
+      "label": "Electrical, plumbing & HVAC in buildings",
+      "readiness_2026": 0.02,
+      "y50": 2042,
+      "research_key": "electrical_plumbing"
+    },
+    "equipment_repair": {
+      "label": "Equipment & vehicle repair",
+      "readiness_2026": 0.04,
+      "y50": 2040
+    },
+    "mining": {
+      "label": "Mining & extraction",
+      "readiness_2026": 0.25,
+      "y50": 2033,
+      "research_key": "mining"
+    },
+    "agriculture_field": {
+      "label": "Farm field ops (tractors, weeding, livestock)",
+      "readiness_2026": 0.22,
+      "y50": 2033,
+      "research_key": "agriculture_field_ops"
+    },
+    "agriculture_harvest": {
+      "label": "Crop harvesting & picking",
+      "readiness_2026": 0.07,
+      "y50": 2037,
+      "research_key": "agriculture_harvesting"
+    },
+    "food_prep": {
+      "label": "Cooking & food prep",
+      "readiness_2026": 0.08,
+      "y50": 2034,
+      "research_key": "commercial_cooking_fast_food"
+    },
+    "dishwashing": {
+      "label": "Dishwashing",
+      "readiness_2026": 0.15,
+      "y50": 2032,
+      "research_key": "dishwashing"
+    },
+    "food_service": {
+      "label": "Serving, bussing & bartending",
+      "readiness_2026": 0.05,
+      "y50": 2036
+    },
+    "cleaning": {
+      "label": "Janitorial & commercial cleaning",
+      "readiness_2026": 0.1,
+      "y50": 2034,
+      "research_key": "janitorial_cleaning"
+    },
+    "housekeeping": {
+      "label": "Housekeeping (hotels & homes)",
+      "readiness_2026": 0.03,
+      "y50": 2038,
+      "research_key": "housekeeping"
+    },
+    "landscaping": {
+      "label": "Landscaping & lawn care",
+      "readiness_2026": 0.08,
+      "y50": 2036,
+      "research_key": "landscaping_lawn_care"
+    },
+    "retail": {
+      "label": "Retail checkout & stocking",
+      "readiness_2026": 0.18,
+      "y50": 2032,
+      "research_key": "retail_stocking_cashier"
+    },
+    "security": {
+      "label": "Security patrol & monitoring",
+      "readiness_2026": 0.1,
+      "y50": 2034,
+      "research_key": "security_patrol"
+    },
+    "care": {
+      "label": "Elder, child & patient care",
+      "readiness_2026": 0.02,
+      "y50": 2043,
+      "research_key": "elder_care_nursing_assistance"
+    },
+    "medical": {
+      "label": "Hands-on clinical work",
+      "readiness_2026": 0.05,
+      "y50": 2040
+    },
+    "surgery": {
+      "label": "Surgery & procedures",
+      "readiness_2026": 0.05,
+      "y50": 2041,
+      "research_key": "surgery_medical_procedures"
+    },
+    "personal_care": {
+      "label": "Hair, beauty & personal services",
+      "readiness_2026": 0.01,
+      "y50": 2046,
+      "research_key": "hair_personal_care"
+    },
+    "emergency": {
+      "label": "Firefighting, policing & emergency response",
+      "readiness_2026": 0.02,
+      "y50": 2045,
+      "research_key": "firefighting_emergency"
+    },
+    "performance": {
+      "label": "Live performance & sports",
+      "readiness_2026": 0.01,
+      "y50": 2050
+    },
+    "general": {
+      "label": "General physical work (humanoid curve)",
+      "readiness_2026": 0.05,
+      "y50": 2038
+    }
+  },
+  "_comment_robot_domains": "readiness_2026 / y50 below are fallbacks. Domains with research_key are overwritten at build time from data/manual/robotics.json -> domain_readiness (sourced estimates)."
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cooked Monitor: how cooked is your job by AI & robots?</title>
+  <meta name="description" content="832 US occupations, 164M jobs. How much of each job AI and robots can do today, and a live model of when each one is well done or fully cooked, set against AGI and singularity forecasts.">
+  <meta property="og:title" content="Cooked Monitor: how cooked is your job?">
+  <meta property="og:image" content="assets/screenshot.png">
+  <meta property="og:description" content="AI + robotics automation timelines for 832 US occupations, set against AGI forecasts.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="kicker">Cooked Monitor · US labor market · data as of Dec 2026</p>
+      <h1>How cooked is your job?</h1>
+      <p class="dek">832 occupations and 164 million US jobs, scored on how much of the work AI and robots can already do, with a live model of <em>when</em> each job is well done or fully cooked. Drag the AGI date and watch every timeline move.</p>
+      <nav class="toc" aria-label="Sections">
+        <a href="#your-job">Your job</a>
+        <a href="#doneness">Doneness curve</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#robots">Robots</a>
+        <a href="#singularity">Singularity clock</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#method">Method & sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- One control row scopes every chart below it -->
+  <div class="controls" id="controls" role="region" aria-label="Scenario controls">
+    <div class="wrap controls-inner">
+      <div class="ctl ctl-agi">
+        <label for="agi-year">AGI arrives in <output id="agi-out">2030</output></label>
+        <input type="range" id="agi-year" min="2027" max="2070" step="1" value="2030">
+        <div class="presets" id="agi-presets" role="group" aria-label="Forecast presets"></div>
+      </div>
+      <div class="ctl ctl-adopt">
+        <span class="ctl-label" id="adopt-label">Adoption speed</span>
+        <div class="seg" role="radiogroup" aria-labelledby="adopt-label" id="adopt">
+          <button role="radio" data-v="0.5">Fast</button>
+          <button role="radio" data-v="1" aria-checked="true">Normal</button>
+          <button role="radio" data-v="1.75">Slow</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="wrap tiles" id="tiles" aria-label="Headline numbers"></section>
+
+    <section class="wrap block" id="your-job">
+      <h2>Check your job</h2>
+      <p class="lede">Search any of 832 BLS occupations. Results are computed live from the scenario above.</p>
+      <div class="search">
+        <input id="job-search" type="search" placeholder="Try “software developer”, “roofer”, “nurse”, “truck driver”…" autocomplete="off" aria-autocomplete="list" aria-controls="job-results" role="combobox" aria-expanded="false">
+        <ul id="job-results" role="listbox" class="results" hidden></ul>
+      </div>
+      <div id="job-card" class="job-card" aria-live="polite"></div>
+    </section>
+
+    <section class="wrap block" id="doneness">
+      <h2>The doneness curve</h2>
+      <p class="lede">Each curve shows how US employment is spread by the share of its work that is automatable. Dots are job categories at their employment-weighted average. Click a category to drill down into sub-groups and then individual occupations.</p>
+      <div class="chart-toolbar">
+        <div class="seg" role="radiogroup" aria-label="Year" id="doneness-year"></div>
+        <div class="seg" role="radiogroup" aria-label="Measure" id="doneness-measure">
+          <button role="radio" data-v="tech" aria-checked="true">Technically doable</button>
+          <button role="radio" data-v="real">Actually replaced</button>
+        </div>
+        <nav class="crumbs" id="doneness-crumbs" aria-label="Drill-down path"></nav>
+      </div>
+      <div class="chart" id="doneness-chart"></div>
+      <details class="table-view"><summary>Table view</summary><div id="doneness-table"></div></details>
+    </section>
+
+    <section class="wrap block" id="countdown">
+      <h2>Countdown to fully cooked</h2>
+      <p class="lede">For each category, the bar runs from <strong>well done</strong> (half the work actually automated) to <strong>fully cooked</strong> (80% automated, meaning the job as we know it is gone). Years are employment-weighted medians. Dashed lines are AGI and singularity forecasts. Click a category to see every occupation inside it.</p>
+      <div class="chart" id="countdown-chart"></div>
+      <h3>US work automated over time</h3>
+      <p class="lede small">Share of today's US work hours actually automated. Your scenario is compared with three forecast anchors. This counts work replaced, not net jobs: it does not model new jobs being created.</p>
+      <div class="chart" id="aggregate-chart"></div>
+      <details class="table-view"><summary>Table view</summary><div id="countdown-table"></div></details>
+    </section>
+
+    <section class="wrap block" id="robots">
+      <h2>The robots are coming for manual labor</h2>
+      <p class="lede">Software alone can't cook a roofer. Below is the progress of humanoid and special-purpose robots by domain. Each domain's S-curve drives the physical half of the model, and it speeds up once AGI arrives.</p>
+      <div class="grid-2">
+        <div>
+          <h3>When robots can do half the work</h3>
+          <p class="lede small">Dot = estimated year robots can commercially do 50% of the domain's physical tasks. Hollow ring = the year pulled forward by your AGI setting. Bar = readiness today.</p>
+          <div class="chart" id="robot-domains"></div>
+        </div>
+        <div>
+          <h3>Milestones, 2004 to now</h3>
+          <p class="lede small">Hover a dot for the details. Larger dots are landmark events.</p>
+          <div class="chart" id="robot-milestones"></div>
+          <h3>Humanoid price points</h3>
+          <div class="chart" id="humanoid-prices"></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div><h3>Industrial robots installed per year (IFR)</h3><div class="chart" id="industrial-robots"></div></div>
+        <div><h3>Deployment trackers</h3><div id="deploy-metrics" class="metric-list"></div></div>
+      </div>
+      <h3>Humanoid market forecasts</h3>
+      <div id="humanoid-forecasts" class="forecast-table"></div>
+    </section>
+
+    <section class="wrap block" id="singularity">
+      <h2>The singularity clock</h2>
+      <p class="lede">When do forecasters expect AGI, superintelligence or the singularity? Click any forecast to set it as your scenario.</p>
+      <div class="chart" id="forecast-chart"></div>
+      <div class="grid-2">
+        <div>
+          <h3>AI task horizon (METR)</h3>
+          <p class="lede small">Length of software tasks (measured in human time) that frontier AI finishes with a 50% success rate. Log scale.</p>
+          <div class="chart" id="metr-chart"></div>
+        </div>
+        <div>
+          <h3>Metaculus AGI forecast over time</h3>
+          <p class="lede small">How the community's median AGI date has moved.</p>
+          <div class="chart" id="metaculus-chart"></div>
+        </div>
+      </div>
+
+      <h3>Frontier AI benchmarks (best score so far)</h3>
+      <p class="lede small">Data from Epoch AI and the benchmark owners. GDPval and the Remote Labor Index measure real, paid professional work.</p>
+      <div id="bench-grid" class="bench-grid"></div>
+    </section>
+
+    <section class="wrap block" id="evidence">
+      <h2>It's already happening</h2>
+      <p class="lede">Studies, data releases and company actions on AI and work, newest first.</p>
+      <div id="evidence-list" class="evidence"></div>
+    </section>
+
+    <section class="wrap block prose" id="method">
+      <h2>Method & sources</h2>
+      <div id="method-body">
+        <h3>What “cooked” means here</h3>
+        <ul>
+          <li><strong>Technically doable</strong>: the share of an occupation's task-hours that AI software and robots could do at acceptable cost in a given year.</li>
+          <li><strong>Actually replaced</strong>: the technically doable share, delayed by an occupation-specific <em>adoption lag</em> covering regulation, licensing, liability, unions, procurement and plain inertia.</li>
+          <li><strong>Doneness tiers</strong> (on that share): Raw &lt;10%, Rare 10–25%, Medium rare 25–40%, Medium 40–60%, Well done 60–80%, Burnt ≥80%.</li>
+          <li><strong>Well done year</strong>: the year 50% of the work is actually replaced. <strong>Fully cooked year</strong>: the year 80% is replaced. At that point the job as it exists today is gone, apart from a small premium or boutique remainder.</li>
+        </ul>
+        <h3>The model, in five lines</h3>
+        <ol>
+          <li><strong>Task split.</strong> Each occupation's tasks divide into cognitive and physical, using Microsoft Research's classification of O*NET tasks as physical or not.</li>
+          <li><strong>AI exposure today.</strong> 50% Eloundou et al. β (what LLMs plus tools can do in principle), 25% Microsoft AI applicability (what people actually use Copilot for), 25% Anthropic observed exposure (what people actually use Claude for). About half of exposed work counts as fully automatable today. That matches Anthropic's finding that roughly half of usage is automation-style rather than augmentation.</li>
+          <li><strong>Cognitive curve.</strong> AI progress runs from today (0) to your AGI year (1). Already-exposed tasks become fully automatable by 60% of the way there. Less-exposed work unlocks later, on a convex curve, so the hardest work arrives last.</li>
+          <li><strong>Physical curve.</strong> Every occupation maps to one of about 30 robot domains (warehouse picking, roofing, elder care…). Each domain has a logistic S-curve fitted to its readiness today and the year robots can do 50% of its tasks, both taken from sourced research. AGI pulls each domain's 50% year forward to between AGI + 1.5 and AGI + 7.5 years. Easy domains move fastest; hard, unstructured domains like roofing, elder care and plumbing keep the longest lag, because hardware still has to be built and deployed.</li>
+          <li><strong>Human premium.</strong> Some work stays human because people or the law want it to: clergy, judges, live performers, childcare, CEOs answerable to a board. This caps automation, so some jobs never fully cook.</li>
+        </ol>
+        <h3>What this is not</h3>
+        <ul>
+          <li><strong>It is not a forecast of unemployment.</strong> History says new kinds of work appear. This model only measures how much of <em>today's</em> work gets automated.</li>
+          <li><strong>It is not precise.</strong> Each input is noisy, and every weight and lag is a judgment call. All of them sit in <code>data/manual/model_config.json</code>, so fork the repo and change them.</li>
+          <li><strong>It is US-only.</strong> Employment, wages and occupation codes follow the BLS SOC 2018 taxonomy (Employment Projections 2022–32).</li>
+        </ul>
+        <h3>Sources</h3>
+        <table>
+          <thead><tr><th>Dataset</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://github.com/microsoft/working-with-ai" target="_blank" rel="noopener">Tomlinson et al. 2025, “Working with AI”</a> (Microsoft Research)</td><td>AI applicability score (200k Bing Copilot chats) and physical task share</td></tr>
+            <tr><td><a href="https://huggingface.co/datasets/Anthropic/EconomicIndex" target="_blank" rel="noopener">Anthropic Economic Index</a> (labor_market_impacts, Dec 2026)</td><td>Observed exposure from Claude usage</td></tr>
+            <tr><td><a href="https://github.com/openai/GPTs-are-GPTs" target="_blank" rel="noopener">Eloundou, Manning, Mishkin & Rock 2023, “GPTs are GPTs”</a></td><td>Theoretical LLM exposure (β, human and GPT-4 ratings averaged)</td></tr>
+            <tr><td><a href="https://github.com/AIOE-Data/AIOE" target="_blank" rel="noopener">Felten, Raj & Seamans, AIOE</a></td><td>AI occupational exposure percentile (reference)</td></tr>
+            <tr><td><a href="https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment" target="_blank" rel="noopener">Frey & Osborne 2013, “The Future of Employment”</a></td><td>2013 probability of computerisation (reference)</td></tr>
+            <tr><td><a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">BLS Employment Projections 2022–32</a></td><td>Employment, median wage, projected change, education</td></tr>
+            <tr><td>Robotics research file (<code>data/manual/robotics.json</code>)</td><td>85 milestones, IFR installations, deployment trackers, humanoid prices and forecasts, and readiness for 25 domains. Every item is cited.</td></tr>
+            <tr><td>AGI research file (<code>data/manual/agi.json</code>)</td><td>Forecasts, Metaculus history, METR time horizons and labor-market evidence. Every item is cited.</td></tr>
+          </tbody>
+        </table>
+        <p>Inspired by the “How cooked is your job by AI?” chart (@LearningToan), built on Microsoft's AI applicability data. This project extends that idea to all 832 BLS occupations, adds robotics, and turns a static snapshot into a timeline.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Open source: data, model and code. This is a scenario model, not a prophecy. Every assumption is editable in <code>data/manual/</code>. Not affiliated with any source organisation.</p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="vendor/d3.v7.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
