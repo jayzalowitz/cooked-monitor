@@ -217,7 +217,7 @@ function renderDetail(ctx, stats, info) {
   // previews
   const autoNote = i.par != null
     ? [`On average AI reaches `, el('strong', {}, `${pct(i.par)} of expert level`), ` on the ${i.ws.length} test${i.ws.length > 1 ? 's' : ''} marked “drives the model”, so the model treats `,
-      el('strong', {}, pct(Math.min(T.AUTO_AT_PARITY, Math.max(T.AUTO_MIN, T.AUTO_AT_PARITY * i.par)))), ' of this industry\'s AI-exposed work as automatable today, instead of the default 50%. Tests that list specific jobs apply to those jobs.']
+      el('strong', {}, pct(Math.min(T.AUTO_AT_PARITY, Math.max(T.AUTO_MIN, T.AUTO_AT_PARITY * i.par)))), ' of this industry\'s AI-exposed work as automatable today, instead of the default 50%. Each job averages all of these tests; tests of that specific job count double.']
     : ['None of these tests grades AI on finished professional work yet, so the model uses its default: half of AI-exposed work counts as automatable today.'];
   if (!state.useSignals) autoNote.push(' Evidence is switched off in your settings, so the rest of the page uses the defaults; this file shows what the evidence would change.');
   const list = el('ul', { class: 'bench-list' });
