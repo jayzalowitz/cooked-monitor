@@ -258,7 +258,9 @@ export function tipOn(sel, rowsFn) {
 /** Responsive SVG of a given logical size (1 unit = 1 CSS px at the measured width). */
 export function svgIn(container, width, height) {
   const root = d3.select(container);
-  root.selectAll('svg').remove();
+  // Charts re-render on every scenario change: clear the previous drawing and
+  // any legend a chart put above it, or they stack up.
+  root.selectAll(':scope > svg, :scope > .legend').remove();
   return root.append('svg').attr('viewBox', `0 0 ${width} ${height}`).attr('role', 'img');
 }
 
