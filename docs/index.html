@@ -19,6 +19,7 @@
       <p class="dek">832 occupations and 164 million US jobs, scored on how much of the work AI and robots can already do, with a live model of <em>when</em> each job is well done or fully cooked. Drag the AGI date and watch every timeline move.</p>
       <nav class="toc" aria-label="Sections">
         <a href="#your-job">Your job</a>
+        <a href="#tracker">Industry tracker</a>
         <a href="#doneness">Doneness curve</a>
         <a href="#countdown">Countdown</a>
         <a href="#robots">Robots</a>
@@ -36,6 +37,13 @@
         <label for="agi-year">AGI arrives in <output id="agi-out">2030</output></label>
         <input type="range" id="agi-year" min="2027" max="2070" step="1" value="2030">
         <div class="presets" id="agi-presets" role="group" aria-label="Forecast presets"></div>
+      </div>
+      <div class="ctl ctl-signals">
+        <span class="ctl-label" id="signals-label">Tracked evidence</span>
+        <div class="seg" role="radiogroup" aria-labelledby="signals-label" id="signals-toggle">
+          <button role="radio" data-v="on" aria-checked="true">Included</button>
+          <button role="radio" data-v="off">Baseline only</button>
+        </div>
       </div>
       <div class="ctl ctl-adopt">
         <span class="ctl-label" id="adopt-label">Adoption speed</span>
@@ -59,6 +67,13 @@
         <ul id="job-results" role="listbox" class="results" hidden></ul>
       </div>
       <div id="job-card" class="job-card" aria-live="polite"></div>
+    </section>
+
+    <section class="wrap block" id="tracker">
+      <h2>Industry tracker</h2>
+      <p class="lede">What has happened, industry by industry: benchmark results, deployments, layoffs and regulation. Results from real-work tests (like Harvey's legal benchmark) give a preview of where an industry is heading and feed straight into the model. Pick an industry to see its signals and how its projected timeline has moved.</p>
+      <div id="tracker-table"></div>
+      <div id="tracker-detail"></div>
     </section>
 
     <section class="wrap block" id="doneness">

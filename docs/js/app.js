@@ -1,4 +1,6 @@
 import * as M from './model.js';
+import * as T from './tracker.js';
+import { renderTracker, renderJobPreview } from './charts/tracker.js';
 import { el, pct, yr, jobsK } from './util.js';
 import { renderDoneness } from './charts/doneness.js';
 import { renderCountdown, renderAggregate } from './charts/countdown.js';
@@ -9,14 +11,24 @@ import { renderSingularity, renderEvidence } from './charts/singularity.js';
 const fetchJSON = (path, fallback = null) =>
   fetch(path).then(r => (r.ok ? r.json() : fallback)).catch(() => fallback);
 
-const [occData, robotics, agi, scenarios] = await Promise.all([
+const [occData, robotics, agi, scenarios, tracker] = await Promise.all([
   fetchJSON('data/occupations.json'),
   fetchJSON('data/robotics.json', {}),
   fetchJSON('data/agi.json', {}),
   fetchJSON('data/scenarios.json', { presets: [] }),
+  fetchJSON('data/tracker.json', { industries: [], signals: [], benchmarks: [] }),
 ]);
 
-const { occupations, groups, minors, domains } = occData;
+const { groups, minors } = occData;
+const baseOccupations = occData.occupations;
+const baseDomains = occData.domains;
+// Active (possibly signal-adjusted) data; reassigned by compute().
+let occupations = baseOccupations;
+let domains = baseDomains;
+// Tracker adjustments as of today (all evidence) — fixed for the session.
+const trackerAdj = T.adjustmentsAsOf(tracker, baseOccupations, Infinity);
+const adjusted = T.applyAdjustments(baseOccupations, baseDomains, trackerAdj);
+const industryBy = Object.fromEntries(tracker.industries.map(i => [i.key, i]));
 const groupBy = Object.fromEntries(groups.map(g => [g.code, g]));
 const minorBy = Object.fromEntries(minors.map(m => [m.code, m]));
 
@@ -30,6 +42,8 @@ const state = {
   measure: 'tech',
   drill: parseDrill(url.get('cat')), // [] | [major] | [major, minor]
   openGroup: url.get('open'),         // countdown expanded group
+  useSignals: url.get('signals') !== 'off',
+  industry: url.get('ind') || 'legal',
 };
 
 function parseDrill(cat) {
@@ -44,13 +58,19 @@ const params = () => ({ ...M.DEFAULT_PARAMS, agiYear: state.agiYear, adoption: s
 // Results cache: recomputed whenever scenario changes.
 let results = new Map();
 function compute() {
+  occupations = state.useSignals ? adjusted.occs : baseOccupations;
+  domains = state.useSignals ? adjusted.doms : baseDomains;
   const p = params();
   results = new Map(occupations.map(o => [o.soc, M.analyse(o, domains, p)]));
 }
 
 const ctx = {
-  M, occupations, groups, groupBy, minors, minorBy, domains, robotics, agi, scenarios, state,
+  M, T, groups, groupBy, minors, minorBy, robotics, agi, scenarios, state, tracker, industryBy,
+  baseOccupations, baseDomains, adjusted, trackerAdj,
+  get occupations() { return occupations; },
+  get domains() { return domains; },
   params, get results() { return results; },
+  selectIndustry: key => { state.industry = key; syncURL(); renderTracker(ctx); document.getElementById('tracker').scrollIntoView({ behavior: 'smooth' }); },
   setAgi: y => { setAgi(y); },
   selectJob: soc => { state.job = soc; syncURL(); renderJob(); document.getElementById('your-job').scrollIntoView({ behavior: 'smooth' }); },
   rerender: () => renderAll(),
@@ -75,6 +95,10 @@ function setAgi(y) {
 }
 agiInput.addEventListener('input', () => setAgi(+agiInput.value));
 
+for (const b of document.querySelectorAll('#signals-toggle button')) {
+  b.addEventListener('click', () => { state.useSignals = b.dataset.v === 'on'; scheduleRender(); });
+}
+
 for (const b of document.querySelectorAll('#adopt button')) {
   b.addEventListener('click', () => {
     state.adoption = +b.dataset.v;
@@ -93,6 +117,7 @@ function syncControls() {
   agiInput.value = state.agiYear;
   for (const b of presetBox.querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.y === state.agiYear));
   for (const b of document.querySelectorAll('#adopt button')) b.setAttribute('aria-checked', String(+b.dataset.v === state.adoption));
+  for (const b of document.querySelectorAll('#signals-toggle button')) b.setAttribute('aria-checked', String((b.dataset.v === 'on') === state.useSignals));
 }
 
 function syncURL() {
@@ -102,6 +127,8 @@ function syncURL() {
   if (state.job) q.set('job', state.job);
   if (state.drill.length) q.set('cat', state.drill.at(-1));
   if (state.openGroup) q.set('open', state.openGroup);
+  if (!state.useSignals) q.set('signals', 'off');
+  if (state.industry && state.industry !== 'legal') q.set('ind', state.industry);
   history.replaceState(null, '', `${location.pathname}?${q}${location.hash}`);
 }
 
@@ -171,6 +198,7 @@ search.addEventListener('blur', () => setTimeout(closeList, 100));
 function renderJob() {
   const o = occupations.find(x => x.soc === state.job) || occupations.find(x => x.soc === '15-1252');
   renderJobCard(document.getElementById('job-card'), o, ctx);
+  renderJobPreview(document.getElementById('job-card'), o, ctx);
 }
 
 // ------------------------------------------------------------------ render
@@ -180,6 +208,7 @@ function renderAll() {
   syncURL();
   renderTiles();
   renderJob();
+  renderTracker(ctx);
   renderDoneness(ctx);
   renderCountdown(ctx);
   renderAggregate(ctx);

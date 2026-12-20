@@ -277,6 +277,10 @@ def main():
             with open(os.path.join(OUT, name), "w") as f:
                 json.dump(data, f, separators=(",", ":"))
 
+    # Tracker (signals + benchmarks) -> docs/data/tracker.json
+    import track  # noqa: E402  (scripts/track.py)
+    track.build()
+
     tot = sum(o["emp"] or 0 for o in occs)
     print(f"{len(occs)} occupations, {tot/1000:.1f}M jobs covered; missing (pre-fallback): {dict(missing)}")
 

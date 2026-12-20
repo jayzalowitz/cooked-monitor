@@ -32,8 +32,12 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 /** Share of an occupation's non-physical tasks AI can do today (0–1). */
 export function cognitiveExposure(occ) {
   const nonPhys = Math.max(0.05, 1 - occ.phys);
-  return clamp(occ.x / nonPhys, 0, 1);
+  return clamp(occ.x / nonPhys + (occ.eAdd || 0), 0, 1);
 }
+
+/** Share of exposed work fully automatable today: global prior, or the
+ * occupation's own value when tracked work-sample benchmarks provide one. */
+const autoNow = occ => (occ.auto != null ? occ.auto : AUTOMATABLE_NOW);
 
 /** AI progress 0→1 between now and the AGI year. Before NOW, decays back. */
 function progress(t, p) {
@@ -54,12 +58,13 @@ export function cognitiveAt(occ, t, p) {
   if (t <= NOW) {
     // Capability was far lower a few years ago (METR task horizons double
     // every ~7 months), so extrapolate backwards steeply (tau = 1y).
-    return e * AUTOMATABLE_NOW * Math.exp((t - NOW) / 1.0);
+    return e * autoNow(occ) * Math.exp((t - NOW) / 1.0);
   }
   const prog = progress(t, p);
   // Already-exposed tasks go from "assisted" to "fully automated" by 60% of
   // the way to AGI; harder (unexposed) work unlocks later on a convex curve.
-  const s = AUTOMATABLE_NOW + (1 - AUTOMATABLE_NOW) * Math.min(1, prog / 0.6);
+  const a0 = autoNow(occ);
+  const s = a0 + (1 - a0) * Math.min(1, prog / 0.6);
   const a = 0.7 + 1.8 * (1 - e);
   return e * s + (cap - e) * Math.pow(prog, a);
 }
@@ -93,7 +98,7 @@ export function techShare(occ, domain, t, p) {
 
 /** Realised (actually-replaced) share: technical share delayed by adoption lag. */
 export function realisedShare(occ, domain, t, p) {
-  const lag = occ.lag * p.adoption;
+  const lag = Math.max(0.5, occ.lag + (occ.lagAdd || 0)) * p.adoption;
   return techShare(occ, domain, t - lag, p);
 }
 

@@ -26,6 +26,8 @@ It started from the viral *"How cooked is your job by AI?"* chart, built on Micr
 6. **The singularity clock**: 37 sourced forecasts on a log-time axis (click one to adopt it), METR's AI task-horizon trend, Metaculus AGI history, and frontier benchmarks (SWE-bench, GPQA, ARC-AGI-2, HLE, OSWorld, GDPval, Remote Labor Index).
 7. **It's already happening**: 30 cited labor-market data points: Stanford's "Canaries", Challenger AI-attributed cuts, Klarna, IBM, Salesforce and more.
 
+**Industry tracker.** A local, file-based log of what happens: benchmark results (like Harvey's legal agent tests), deployments, layoffs and regulation, kept for 19 industries. Real-work benchmark results act as **previews** that feed the model, and each industry shows how its projected timeline moved as evidence arrived. See [TRACKING.md](TRACKING.md) for how to add things.
+
 URLs are shareable: `?job=15-1252&agi=2028&adopt=0.5&cat=47-2000&open=47`.
 
 ## The model (short version)
@@ -100,7 +102,9 @@ data/manual/             ← hand-curated, cited inputs + every model assumption
   agi.json               ← forecasts, Metaculus history, METR, benchmarks, labor evidence
   scenarios.json         ← AGI-year presets
   soc2010_crosswalk.json ← for legacy SOC-2010 scores
-scripts/                 ← fetch_data.sh, build_data.py (stdlib only), xlsx.py
+data/tracker/            ← the tracked-events datasource (see TRACKING.md)
+  industries.json, signals/<industry>.jsonl, benchmarks/<id>.json
+scripts/                 ← fetch_data.sh, build_data.py, track.py (tracker CLI), xlsx.py — stdlib only
 tests/                   ← node --test model checks
 ```
 
