@@ -2,7 +2,7 @@
 // milestones, humanoid prices, industrial installs, deployment trackers, forecasts.
 import {
   INK, INK2, SERIES, PLATE, svgIn, chartWidth, tipOn, el, pct, yr, jobsK, jobsWords, table, linkTo, hostOf, parseYM,
-  isNarrow, fit, monthName,
+  isNarrow, fit, monthName, upperFirst, textBoxes, ruleAround,
 } from '../util.js';
 const d3 = window.d3;
 
@@ -53,20 +53,20 @@ function domainChart(ctx) {
   const W = chartWidth(box, 560);
   const narrow = W < 470;
   const RH = narrow ? 38 : 23;
-  const m = narrow ? { t: 30, r: 38, b: 26, l: 4 } : { t: 30, r: 40, b: 26, l: Math.min(236, W * 0.42) };
+  const m = narrow ? { t: 44, r: 38, b: 26, l: 4 } : { t: 44, r: 40, b: 26, l: Math.min(220, W * 0.4) };
   const H = m.t + m.b + rows.length * RH;
   const svg = svgIn(box, W, H).attr('aria-label', `Year robots can do half the work, by kind of physical work, assuming AGI in ${state.agiYear}`);
   const BW = narrow ? 40 : 44;
   const x = d3.scaleLinear([2026, 2052], [m.l + BW + 14, W - m.r]).clamp(true);
   const bx = d3.scaleLinear([0, 0.5], [0, BW]).clamp(true);
   const ticks = narrow ? [2030, 2040, 2050] : [2030, 2035, 2040, 2045, 2050];
-  svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickSize(-(H - m.t - m.b)).tickFormat(''));
+  const grid = svg.append('g').attr('class', 'grid');
+  const refs = svg.append('g');
   svg.append('g').attr('class', 'axis no-line').attr('transform', `translate(0,${H - m.b + 4})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(d3.format('d')).tickSize(0));
   svg.append('text').attr('class', 'lbl-2').attr('x', m.l).attr('y', 12).text('Today');
   svg.append('text').attr('class', 'lbl-2').attr('x', x(2026)).attr('y', 12).text('Year robots can do half →');
-  if (state.agiYear <= 2052) {
-    const ax = x(state.agiYear);
-    svg.append('line').attr('class', 'ref-line strong').attr('x1', ax).attr('x2', ax).attr('y1', m.t - 8).attr('y2', H - m.b);
+  const ax = state.agiYear <= 2052 ? x(state.agiYear) : null;
+  if (ax != null) {
     const end = ax > W - 90;
     svg.append('text').attr('class', 'ref-label strong halo').attr('x', end ? ax - 4 : ax + 4).attr('y', m.t - 10)
       .attr('text-anchor', end ? 'end' : 'start').text(`AGI ${state.agiYear}`);
@@ -79,12 +79,17 @@ function domainChart(ctx) {
   const cy = narrow ? RH - 11 : RH / 2;
   g.append('text').attr('class', 'lbl').attr('x', narrow ? m.l : m.l - 10).attr('y', narrow ? 14 : cy + 4)
     .attr('text-anchor', narrow ? 'start' : 'end')
-    .text(d => fit(d.label, narrow ? W - m.l - m.r : m.l - 14, 6.7));
+    .text(d => fit(upperFirst(SHORT[d.k] || d.label.replace(/\s*\(.*\)/, '')), narrow ? W - m.l - m.r : m.l - 14, 6.7));
+  // On narrow screens each row's name sits above its track: vertical rules break around names.
+  const boxes = narrow ? textBoxes(svg, 'g.r text.lbl') : [];
+  ticks.forEach(t => ruleAround(grid, x(t), m.t, H - m.b, boxes));
+  if (ax != null) ruleAround(refs, ax, m.t - 20, H - m.b, boxes, 'ref-line strong');
   g.append('rect').attr('x', m.l).attr('y', cy - 4).attr('height', 8).attr('width', BW).attr('rx', 4).attr('fill', '#efe8e0');
   g.append('rect').attr('x', m.l).attr('y', cy - 4).attr('height', 8).attr('width', d => Math.max(3, bx(d.now))).attr('rx', 4).attr('fill', SERIES[0]);
-  g.filter(d => d.eff < d.y50 - 0.05).append('line').attr('x1', d => x(d.eff) + 5).attr('x2', d => x(d.y50) - 5)
+  const apart = d => x(d.y50) - x(d.eff) > 9;
+  g.filter(apart).append('line').attr('x1', d => x(d.eff) + 5).attr('x2', d => x(d.y50) - 5)
     .attr('y1', cy).attr('y2', cy).attr('stroke', '#c9bfb3').attr('stroke-width', 1.5);
-  g.filter(d => d.eff < d.y50 - 0.05).append('circle').attr('cx', d => x(d.y50)).attr('cy', cy).attr('r', 4.5)
+  g.filter(apart).append('circle').attr('cx', d => x(d.y50)).attr('cy', cy).attr('r', 4.5)
     .attr('fill', PLATE).attr('stroke', INK2).attr('stroke-width', 1.5);
   g.append('circle').attr('class', 'mark').attr('cx', d => x(d.eff)).attr('cy', cy).attr('r', 5.5).attr('fill', INK).attr('stroke', PLATE).attr('stroke-width', 2);
   g.append('text').attr('class', 'lbl-2 num').attr('x', W - m.r + 8).attr('y', cy + 4).text(d => yr(d.eff));
@@ -102,8 +107,8 @@ function domainChart(ctx) {
   if (!tb) { tb = el('details', { class: 'table-view', id: 'robot-domains-table' }); box.after(tb); }
   const open = tb.open;
   tb.replaceChildren(el('summary', {}, 'Show as a table'),
-    table(['Kind of physical work', 'Robots can do today', 'Half: research estimate', `Half: with AGI in ${state.agiYear}`, 'Jobs of physical work'],
-      rows.map(d => [d.label, pct(d.now), String(d.y50), yr(d.eff), jobsK(d.jobs)]), [1, 2, 3, 4]));
+    el('div', {}, table(['Kind of physical work', 'Robots can do today', 'Half: research estimate', `Half: with AGI in ${state.agiYear}`, 'Jobs of physical work'],
+      rows.map(d => [d.label, pct(d.now), String(d.y50), yr(d.eff), jobsK(d.jobs)]), [1, 2, 3, 4])));
   tb.open = open;
 }
 
@@ -145,13 +150,12 @@ function milestones(list) {
   if (!tb) { tb = el('details', { class: 'table-view', id: 'milestone-table' }); box.after(tb); }
   const wasOpen = tb.open;
   tb.replaceChildren(el('summary', {}, `All ${data.length} milestones as a table`),
-    table(['Date', 'Kind', 'Company', 'What happened', 'Source'], [...data].sort((a, b) => b.t - a.t)
-      .map(d => [monthName(d.date), d.kind === 'humanoid' ? 'Humanoid' : 'Special-purpose', d.company, d.event, linkTo(d.source_url, hostOf(d.source_url) || 'link')])));
+    el('div', {}, table(['Date', 'Kind', 'Company', 'What happened', 'Source'], [...data].sort((a, b) => b.t - a.t)
+      .map(d => [monthName(d.date), d.kind === 'humanoid' ? 'Humanoid' : 'Special-purpose', d.company, d.event, linkTo(d.source_url, hostOf(d.source_url) || 'link')]))));
   tb.open = wasOpen;
   box.prepend(el('div', { class: 'legend' },
     el('span', {}, el('span', { class: 'ring', style: `background:${SERIES[1]}` }), 'Humanoid'),
-    el('span', {}, el('span', { class: 'ring', style: `background:${SERIES[0]}` }), 'Special-purpose'),
-    el('span', {}, 'Bigger dot: bigger milestone')));
+    el('span', {}, el('span', { class: 'ring', style: `background:${SERIES[0]}` }), 'Special-purpose')));
 }
 
 function prices(list) {
@@ -194,7 +198,7 @@ function industrial(list) {
   const y = d3.scaleLinear([0, d3.max(data, d => d.installations) * 1.12], [H - m.b, m.t]);
   svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(x.domain().filter((d, i) => i % (narrow ? 3 : 2) === 0)).tickSizeOuter(0));
-  svg.append('g').attr('class', 'axis no-line').attr('transform', `translate(${m.l - 6},0)`).call(d3.axisLeft(y).ticks(4, '~s').tickSize(0));
+  svg.append('g').attr('class', 'axis no-line').attr('transform', `translate(${m.l - 6},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v => d3.format('~s')(v).replace('k', 'K')).tickSize(0));
   const bw = Math.min(24, x.bandwidth());
   const g = svg.selectAll('g.b').data(data).join('g').attr('class', 'b focus-ring').attr('tabindex', 0)
     .attr('aria-label', d => `${d.year}: ${d3.format(',')(d.installations)} installed`);
@@ -222,11 +226,10 @@ function deployments(list) {
     const last = s.at(-1);
     const spark = el('div', { class: 'spark' });
     box.append(el('div', { class: 'metric' },
-      el('div', {},
-        el('div', { class: 'mt' }, mtr.metric),
-        el('div', { class: 'mv' }, d3.format(',.3~s')(last.v).replace('G', 'B').replace('k', 'K')),
-        el('div', { class: 'md' }, `${mtr.unit ? `${mtr.unit} · ` : ''}as of ${monthName(last.date)} · `, linkTo((mtr.source_urls || [])[0], 'source'))),
-      spark));
+      el('div', { class: 'mt' }, mtr.metric),
+      el('div', { class: 'mv' }, d3.format(',.3~s')(last.v).replace('G', 'B').replace('k', 'K')),
+      spark,
+      el('div', { class: 'md' }, `${mtr.unit ? `${mtr.unit} · ` : ''}as of ${monthName(last.date)} · `, linkTo((mtr.source_urls || [])[0], 'source'))));
     if (s.length > 1) {
       const W = 120, H = 40;
       const svg = d3.select(spark).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('aria-hidden', 'true');

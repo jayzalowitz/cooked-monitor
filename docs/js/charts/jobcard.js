@@ -62,7 +62,7 @@ export function renderJobCard(box, o, ctx) {
   const why = [
     `${pct(1 - o.phys)} of the tasks happen at a desk, on a screen or in conversation; ${pct(o.phys)} are physical.`,
     `AI can already help with ${pct(r.cogNow)} of the desk work. ${autoShare} of that can be handed over completely today; the rest follows as AI approaches AGI in ${state.agiYear}.`,
-    o.phys >= 0.03 ? `The physical tasks are ${lowerFirst(String(dom.label).replace(/\s*\(.*\)\s*/, '').replace(/\s+work$/i, ''))} work. Robots can do about ${pct(r.robotNow)} of that today and half around ${Math.round(robotY50)}${robotY50 < dom.y50 - 0.5 ? ', pulled forward by AGI' : ''}.` : null,
+    o.phys >= 0.1 && o.dom !== 'office' ? `The physical tasks are ${lowerFirst(String(dom.label).replace(/\s*\(.*\)\s*/, '').replace(/\s+work$/i, ''))} work. Robots can do about ${pct(r.robotNow)} of that today and half around ${Math.round(robotY50)}${robotY50 < dom.y50 - 0.5 ? ', pulled forward by AGI' : ''}.` : null,
     `Adoption lag: about ${lagYrs} years from “a machine can do it” to “the work is actually replaced” (rules, licensing, liability, purchasing).`,
     o.hp >= 0.2 ? `People or the law insist a human does ${pct(o.hp)} of this work${o.why ? ` (${lowerFirst(o.why)})` : ''}, so it never fully cooks.` : null,
     o.chg != null ? `Before the AI boom, the Bureau of Labor Statistics projected ${o.chg >= 0 ? '+' : ''}${o.chg}% employment change for 2022–32.` : null,
@@ -85,7 +85,7 @@ export function renderJobCard(box, o, ctx) {
     size: 'sm',
     markers: [
       { v: r.techNow, label: 'Today', value: pct(r.techNow) },
-      { v: atAgi, label: `When AGI arrives (${state.agiYear})`, value: pct(atAgi), hollow: true },
+      { v: atAgi, label: `When AGI arrives (${state.agiYear})`, short: `At AGI, ${state.agiYear}`, value: pct(atAgi), hollow: true },
     ],
   });
 
@@ -149,13 +149,9 @@ function drawCurves(box, o, dom, r, ctx) {
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
     .call(d3.axisBottom(x).ticks(narrow ? 4 : 7).tickFormat(d3.format('d')).tickSizeOuter(0));
 
-  // reference lines: the two milestones and the AGI year
-  const refH = (v, label) => {
-    svg.append('line').attr('class', 'ref-line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v));
-    svg.append('text').attr('class', 'ref-label halo').attr('x', W - m.r).attr('y', y(v) - 5).attr('text-anchor', 'end').text(label);
-  };
-  refH(0.5, 'Half automated · 50%');
-  refH(0.8, 'Fully cooked · 80%');
+  // reference lines: the two milestones and the AGI year (names added once the direct labels are placed)
+  const refs = [[0.5, 'Half automated · 50%'], [0.8, 'Fully cooked · 80%']];
+  for (const [v] of refs) svg.append('line').attr('class', 'ref-line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v));
   if (state.agiYear >= x0 && state.agiYear <= x1) {
     const ax = x(state.agiYear);
     svg.append('line').attr('class', 'ref-line strong').attr('x1', ax).attr('x2', ax).attr('y1', m.t - 8).attr('y2', H - m.b);
@@ -175,14 +171,22 @@ function drawCurves(box, o, dom, r, ctx) {
 
   // milestones on the "actually replaced" line, labelled directly
   const ms = [[r.wellDone, 'medium', 'Half'], [r.fullyCooked, 'burnt', 'Fully cooked']].filter(([t]) => t != null && t <= x1);
+  const boxes = [];
   ms.forEach(([t, key, label], i) => {
     const cx = x(t), cy = y(M.realisedShare(o, dom, t, p));
     svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 6).attr('fill', tierColor(key)).attr('stroke', PLATE).attr('stroke-width', 2);
     const right = cx < W - 120;
     const dy = i === 0 ? 16 : -10;
-    svg.append('text').attr('class', 'lbl lbl-b halo').attr('x', cx + (right ? 9 : -9)).attr('y', cy + dy)
-      .attr('text-anchor', right ? 'start' : 'end').text(`${label} ${yr(t)}`);
+    const text = `${label} ${yr(t)}`, w = text.length * 7.2, lx = cx + (right ? 9 : -9);
+    boxes.push([right ? lx : lx - w, cy + dy - 12, right ? lx + w : lx, cy + dy + 3]);
+    svg.append('text').attr('class', 'lbl lbl-b halo').attr('x', lx).attr('y', cy + dy)
+      .attr('text-anchor', right ? 'start' : 'end').text(text);
   });
+  for (const [v, label] of refs) {
+    const w = label.length * 6.4, x2 = W - m.r, y2 = y(v) - 5;
+    const hit = boxes.some(([a, b, c, d]) => a < x2 && c > x2 - w && b < y2 + 3 && d > y2 - 12);
+    if (!hit) svg.append('text').attr('class', 'ref-label halo').attr('x', x2).attr('y', y2).attr('text-anchor', 'end').text(label);
+  }
 
   // legend (two series)
   box.prepend(el('div', { class: 'legend' },

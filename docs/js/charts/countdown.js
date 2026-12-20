@@ -79,6 +79,8 @@ export function renderCountdown(ctx) {
 
   svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.b})`)
     .call(d3.axisBottom(x).tickValues(ticks).tickFormat('').tickSize(-(H - m.t - m.b)));
+  let yPos = m.t + 6;
+  for (const r of rows) { const h = r.child ? RHc : RH; r.top = yPos; r.h = h; yPos += h; }
 
   // reference lines: your AGI year + the singularity marker; names sit above the year axis
   const refs = [{ year: state.agiYear, label: narrow ? `AGI ${state.agiYear}` : `AGI ${state.agiYear} · your scenario`, strong: true }, ...(scenarios.refs || [])]
@@ -92,7 +94,14 @@ export function renderCountdown(ctx) {
     const lx = anchorEnd ? xx - 4 : xx + 4;
     const row = (anchorEnd ? lx - wEst : lx) < lastEnd + 8 ? 1 : 0;
     lastEnd = anchorEnd ? lx : lx + wEst;
-    svg.append('line').attr('class', `ref-line${rf.strong ? ' strong' : ''}`).attr('x1', xx).attr('x2', xx).attr('y1', 6 + row * 13).attr('y2', H - m.b);
+    if (narrow) {
+      // on phones the row names sit above the bars, so the line breaks around them
+      svg.append('line').attr('class', `ref-line${rf.strong ? ' strong' : ''}`).attr('x1', xx).attr('x2', xx).attr('y1', 6 + row * 13).attr('y2', m.t - 18);
+      const g = svg.append('g').attr('class', `ref-line${rf.strong ? ' strong' : ''}`);
+      for (const r of rows) g.append('line').attr('x1', xx).attr('x2', xx).attr('y1', r.top + (r.child ? 17 : 21)).attr('y2', r.top + r.h);
+    } else {
+      svg.append('line').attr('class', `ref-line${rf.strong ? ' strong' : ''}`).attr('x1', xx).attr('x2', xx).attr('y1', 6 + row * 13).attr('y2', H - m.b);
+    }
     svg.append('text').attr('class', `ref-label halo${rf.strong ? ' strong' : ''}`).attr('x', lx).attr('y', 14 + row * 13)
       .attr('text-anchor', anchorEnd ? 'end' : 'start').text(label);
   }
@@ -101,8 +110,6 @@ export function renderCountdown(ctx) {
   svg.append('g').attr('class', 'axis no-line haloed').attr('transform', `translate(0,${m.t - 6})`)
     .call(d3.axisTop(x).tickValues(ticks).tickFormat(d3.format('d')).tickSize(0));
 
-  let yPos = m.t + 6;
-  for (const r of rows) { const h = r.child ? RHc : RH; r.top = yPos; r.h = h; yPos += h; }
   // label then bar on phones; label column on wider screens
   for (const r of rows) r.by = narrow ? r.top + r.h - (r.child ? 10 : 12) : r.top + r.h / 2;
 
@@ -119,13 +126,14 @@ export function renderCountdown(ctx) {
   const labelX = d => (d.child ? (narrow ? 18 : 22) : 4);
   const labelY = d => (narrow ? d.top + (d.child ? 13 : 16) : d.by + 4);
   const labelRoom = d => (narrow ? W - m.r - labelX(d) - 60 : m.l - labelX(d) - 56);
-  node.append('text').attr('class', d => (d.child ? 'lbl lbl-sm' : 'lbl lbl-b'))
+  const haloOn = d => (d.child ? ' on-soft' : state.openGroup === d.id ? ' on-wash' : '');
+  node.append('text').attr('class', d => (d.child ? 'lbl lbl-sm halo' : 'lbl lbl-b halo') + haloOn(d))
     .attr('x', labelX).attr('y', labelY)
     .text(d => {
       const base = d.group ? `${state.openGroup === d.id ? '▾' : '▸'} ${d.label}` : d.label;
       return fit(base, labelRoom(d), d.child ? 6.2 : 7);
     });
-  node.append('text').attr('class', 'lbl-2').attr('x', d => (narrow ? W - m.r : m.l - 10)).attr('y', labelY).attr('text-anchor', 'end')
+  node.append('text').attr('class', d => `lbl-2 halo${haloOn(d)}`).attr('x', d => (narrow ? W - m.r : m.l - 10)).attr('y', labelY).attr('text-anchor', 'end')
     .text(d => `${jobsK(d.w)}${narrow ? ' jobs' : ''}`);
 
   // bar: half automated -> fully cooked, shading from medium to burnt
@@ -160,9 +168,9 @@ export function renderCountdown(ctx) {
   });
 
   box.prepend(el('div', { class: 'legend' },
-    el('span', {}, el('span', { class: 'ring', style: `background:${C_HALF}` }), 'Half automated (50% of the work)'),
-    el('span', {}, el('span', { class: 'ring', style: `background:${C_FULL}` }), 'Fully cooked (80%: the job as we know it is gone)'),
-    el('span', {}, el('span', { class: 'ln', style: `background:linear-gradient(90deg, ${C_HALF}, rgba(165,64,42,0))` }), 'Never: people keep part of the job')));
+    el('span', {}, el('span', { class: 'ring', style: `background:${C_HALF}` }), 'Half automated (50%)'),
+    el('span', {}, el('span', { class: 'ring', style: `background:${C_FULL}` }), 'Fully cooked (80%)'),
+    el('span', {}, el('span', { class: 'ln', style: `background:linear-gradient(90deg, ${C_HALF}, rgba(165,64,42,0));width:22px;height:6px` }), 'Never fully cooked')));
 
   document.getElementById('countdown-table').replaceChildren(table(
     ['Job group', 'Jobs', 'Half automated', 'Fully cooked'],
@@ -171,6 +179,8 @@ export function renderCountdown(ctx) {
 
 // ---- US work automated over time ---------------------------------------
 const YEARS = d3.range(2022, 2060.01, 0.5);
+const ANCHOR_NAME = { 'AI 2027': 'AI 2027 scenario' };
+const ANCHOR_NOUN = { 'AI 2027': 'the AI 2027 scenario', Superforecasters: 'the superforecasters', 'AI experts': 'AI experts' };
 let anchorCache = { key: null, series: null };
 
 export function renderAggregate(ctx) {
@@ -187,10 +197,10 @@ export function renderAggregate(ctx) {
   if (anchorCache.key !== key) {
     anchorCache = {
       key,
-      series: anchors.map((a, i) => mk({ ...base, agiYear: a.year }, { key: a.label, label: `${a.label} (AGI ${a.year})`, short: a.label, color: SERIES[i], width: 2 })),
+      series: anchors.map((a, i) => mk({ ...base, agiYear: a.year }, { key: a.label, year: a.year, label: `${ANCHOR_NAME[a.label] || a.label} · AGI ${a.year}`, short: ANCHOR_NAME[a.label] || a.label, noun: ANCHOR_NOUN[a.label] || a.label, color: SERIES[i], width: 2 })),
     };
   }
-  const you = { key: 'you', label: `Your scenario (AGI ${state.agiYear})`, short: 'You', color: INK, width: 3,
+  const you = { key: 'you', label: `Your scenario · AGI ${state.agiYear}`, short: 'You', color: INK, width: 3,
     pts: YEARS.map(t => ({ t, v: M.weightedRealised(occupations, domains, t, base) })), half: ctx.story.halfYear };
   const series = [you, ...anchorCache.series];
 
@@ -198,8 +208,9 @@ export function renderAggregate(ctx) {
   document.getElementById('aggregate-h').textContent = fin(you.half)
     ? `Half of all US work is automated by ${yr(you.half)} in your scenario`
     : 'In your scenario, US work never reaches half automated before 2100';
+  const cmp = anchorCache.series.map((s, i) => (i === 0 ? `with AGI in ${s.year} (${s.noun}), half of US work is automated by ${yr(s.half)}` : `with ${s.year} (${s.noun}), by ${yr(s.half)}`));
   document.getElementById('aggregate-dek').textContent =
-    `Share of today's US work that is actually automated, in your scenario and three published forecasts. ${anchorCache.series.map(s => `${s.label.replace(/ \(AGI (\d+)\)/, ', AGI $1')}: half by ${yr(s.half)}`).join('; ')}. This counts work replaced, not net jobs: new kinds of work are not modeled.`;
+    `Share of today's US work that is actually automated, in your scenario and three published forecasts. For comparison, ${cmp.slice(0, -1).join('; ')}; and ${cmp.at(-1)}. This counts work replaced, not net jobs: new kinds of work are not modeled.`;
 
   const box = document.getElementById('aggregate-chart');
   const W = chartWidth(box);
@@ -214,9 +225,9 @@ export function renderAggregate(ctx) {
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(narrow ? 4 : 8).tickFormat(d3.format('d')).tickSizeOuter(0));
   svg.append('g').attr('class', 'axis no-line').attr('transform', `translate(${m.l - 6},0)`).call(d3.axisLeft(y).tickValues([0, 0.2, 0.4, 0.6, 0.8, 1]).tickFormat(d3.format('.0%')).tickSize(0));
   svg.append('line').attr('class', 'ref-line').attr('x1', x(M.NOW)).attr('x2', x(M.NOW)).attr('y1', m.t).attr('y2', H - m.b);
-  svg.append('text').attr('class', 'ref-label halo').attr('x', x(M.NOW) - 4).attr('y', m.t + 10).attr('text-anchor', 'end').text('Today');
+  svg.append('text').attr('class', 'ref-label halo').attr('x', x(M.NOW) + 5).attr('y', m.t + 10).text('Today');
   svg.append('line').attr('class', 'ref-line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0.5)).attr('y2', y(0.5));
-  svg.append('text').attr('class', 'ref-label halo').attr('x', W - m.r - 4).attr('y', y(0.5) - 7).attr('text-anchor', 'end').text('Half of all US work · 50%');
+  svg.append('text').attr('class', 'ref-label halo').attr('x', W - m.r - 4).attr('y', y(0.5) - 7).attr('text-anchor', 'end').text(narrow ? 'Half · 50%' : 'Half of all US work · 50%');
 
   const line = d3.line().x(d => x(d.t)).y(d => y(d.v)).curve(d3.curveMonotoneX);
   for (const s of [...series].reverse()) {

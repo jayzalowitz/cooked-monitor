@@ -66,7 +66,7 @@ export function renderDoneness(ctx) {
   for (const v of sorted) { acc += v.w; if (acc >= totalW / 2) { med = v.s; break; } }
   const tier = M.tierOf(med);
   const when = state.donenessYear === 'now' ? 'Today' : state.donenessYear === 'agi' ? `When AGI arrives in ${state.agiYear}` : `By ${state.donenessYear}`;
-  const who = minor ? `the typical ${shortTitle(minorBy[minor]?.title || '').toLowerCase()} job`
+  const who = minor ? `the typical job among ${shortTitle(minorBy[minor]?.title || '').toLowerCase()}`
     : major ? `the typical ${groupBy[major].short.toLowerCase()} job` : 'the typical US job';
   const tierWord = tier.label.toLowerCase();
   document.getElementById('doneness-h').textContent = tech
@@ -144,7 +144,6 @@ export function renderDoneness(ctx) {
   // typical job: dashed reference line with name + number, through hill and rows
   const mx = x(med);
   svg.append('line').attr('class', 'ref-line strong').attr('x1', mx).attr('x2', mx).attr('y1', m.t - 10).attr('y2', base);
-  svg.append('line').attr('class', 'ref-line').attr('x1', mx).attr('x2', mx).attr('y1', rowsTop - 6).attr('y2', H - m.b + 6).attr('opacity', 0.6);
   const right = mx < (W - m.r) - 130;
   svg.append('text').attr('class', 'ref-label strong halo').attr('x', mx + (right ? 6 : -6)).attr('y', m.t - 2)
     .attr('text-anchor', right ? 'start' : 'end').text(`Typical job ${pct(med)}`);
@@ -162,7 +161,7 @@ export function renderDoneness(ctx) {
 
   // ---- one row per group: most cooked first ----
   svg.append('text').attr('class', 'lbl-2').attr('x', m.l).attr('y', rowsTop - 12)
-    .text(level === 'job' ? 'Each job, most cooked first' : `Each ${level}, most cooked first · dot size: number of jobs`);
+    .text(level === 'job' ? 'Each job, most cooked first' : narrow ? 'Most cooked first · dot size: jobs' : `Each ${level}, most cooked first · dot size: number of jobs`);
   const rScale = d3.scaleSqrt([0, d3.max(items, d => d.w) || 1], narrow ? [3.5, 8] : [4, 9]);
   const CW = narrow ? 6.6 : 6.9;
   const node = svg.append('g').selectAll('g.mk').data(rows).join('g').attr('class', 'mk row focus-ring clickable')
@@ -185,6 +184,14 @@ export function renderDoneness(ctx) {
     d.shown = fit(d.label, (d.side === 'start' ? roomR : roomL) - 5 * CW, CW);
   });
   tx.attr('x', d => d.tx).attr('text-anchor', d => d.side);
+  // the typical-job line continues through the rows, stepping around labels
+  const segs = svg.insert('g', () => node.node().parentNode).attr('class', 'ref-line').attr('opacity', 0.6).attr('aria-hidden', 'true');
+  rows.forEach((d, i) => {
+    const w = (d.shown.length + 5) * CW;
+    const [a, b] = d.side === 'start' ? [d.tx - 2, d.tx + w] : [d.tx - w, d.tx + 2];
+    if (mx > a && mx < b) return;
+    segs.append('line').attr('x1', mx).attr('x2', mx).attr('y1', rowsTop + i * RH).attr('y2', rowsTop + (i + 1) * RH);
+  });
   tx.append('tspan').attr('class', 'lbl-b').text(d => d.shown);
   tx.append('tspan').attr('class', 'lbl-2').attr('dx', 5).text(d => pct(d.s));
 

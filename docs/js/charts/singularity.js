@@ -1,6 +1,6 @@
 // The AGI clock: forecast dot plot, METR task-length trend, Metaculus history,
 // frontier tests; plus the evidence feed.
-import { INK, SERIES, PLATE, svgIn, chartWidth, tipOn, el, table, linkTo, hostOf, parseYM, isNarrow, fit, monthName } from '../util.js';
+import { INK, SERIES, PLATE, svgIn, chartWidth, tipOn, el, table, linkTo, hostOf, parseYM, isNarrow, fit, monthName, textBoxes, ruleAround } from '../util.js';
 const d3 = window.d3;
 
 // Fold the forecast types into three families (categorical cap for dot plots).
@@ -21,8 +21,22 @@ export function renderSingularity(ctx) {
   benchmarks(A.capability_benchmarks || []);
 }
 
+const SOURCE_SHORT = [
+  [/^Forecasting Research Institute LEAP Wave \d+:\s*(\w+)/i, m => `FRI panel of ${m[1]}`],
+  [/^AI Impacts 2023 Expert Survey/i, () => 'AI Impacts researcher survey'],
+  [/^Existential Risk Persuasion Tournament/i, () => 'XPT superforecasters'],
+  [/^Ajeya Cotra, Biological Anchors/i, () => 'Ajeya Cotra, Bio Anchors'],
+  [/^Ajeya Cotra, two-year update/i, () => 'Ajeya Cotra, update'],
+  [/^AI Futures Project/i, () => 'AI Futures Project'],
+  [/^Epoch AI GATE/i, () => 'Epoch AI GATE model'],
+  [/^Ege Erdil/i, () => 'Ege Erdil (Epoch AI)'],
+  [/^OpenAI \(Sam Altman/i, () => 'OpenAI'],
+  [/^Samotsvety/i, () => 'Samotsvety forecasters'],
+];
 function shortSource(src) {
-  return String(src).split(/\s[(\u2018'"]|, ['\u2018"]|:\s/)[0].trim();
+  const s = String(src);
+  for (const [rx, f] of SOURCE_SHORT) { const m = s.match(rx); if (m) return f(m); }
+  return s.split(/\s[(\u2018'"]|, ['\u2018"]|:\s/)[0].trim();
 }
 
 function forecastChart(ctx, list) {
@@ -51,10 +65,9 @@ function forecastChart(ctx, list) {
   const x = d3.scaleLog([lo - 2023, hi - 2023], [m.l + (narrow ? 4 : 0), W - m.r]);
   const X = yv => x(Math.max(lo, Math.min(hi, yv)) - 2023);
   const ticks = (narrow ? [2027, 2030, 2040, 2060, 2100] : [2026, 2027, 2030, 2035, 2040, 2050, 2060, 2075, 2100]).filter(t => t <= hi);
-  svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.b})`)
-    .call(d3.axisBottom(x).tickValues(ticks.map(t => t - 2023)).tickSize(-(H - m.t - m.b)).tickFormat(''));
+  const grid = svg.append('g').attr('class', 'grid');
+  const refs = svg.append('g');
   const ax = X(state.agiYear);
-  svg.append('line').attr('class', 'ref-line strong').attr('x1', ax).attr('x2', ax).attr('y1', 4).attr('y2', H - m.b);
   const end = ax > W - 140;
   svg.append('text').attr('class', 'ref-label strong halo').attr('x', end ? ax - 4 : ax + 4).attr('y', 12)
     .attr('text-anchor', end ? 'end' : 'start').text(`Your AGI year: ${state.agiYear}`);
@@ -74,15 +87,26 @@ function forecastChart(ctx, list) {
   const label = d => `${shortSource(d.source)}${d.made ? ` (${String(d.made).slice(0, 4)})` : ''} · ${TARGET[d.target] || d.target}`;
   g.append('text').attr('class', 'lbl').attr('x', narrow ? m.l : m.l - 10).attr('y', narrow ? 13 : cy + 4).attr('text-anchor', narrow ? 'start' : 'end')
     .text(d => fit(label(d), narrow ? W - m.l - 8 : m.l - 14, 6.5));
-  g.filter(d => d.p10_year && d.p90_year).append('line')
+  const ranged = d => d.p10_year && d.p90_year;
+  g.filter(ranged).append('line')
     .attr('x1', d => X(d.p10_year)).attr('x2', d => X(d.p90_year)).attr('y1', cy).attr('y2', cy)
     .attr('stroke', d => SERIES[d.fam]).attr('stroke-opacity', 0.3).attr('stroke-width', 6).attr('stroke-linecap', 'round');
   g.append('circle').attr('class', 'mark').attr('cx', d => X(d.median_year)).attr('cy', cy).attr('r', 5.5)
     .attr('fill', d => SERIES[d.fam]).attr('stroke', PLATE).attr('stroke-width', 2);
-  g.append('text').attr('class', 'lbl-2').attr('x', d => X(Math.max(d.median_year, d.p90_year || 0)) + 10).attr('y', cy + 4)
+  // year beside the dot: on the right, unless it would sit across your AGI line and there is room on the left
+  const yearAt = d => {
+    const r = X(ranged(d) ? Math.max(d.median_year, d.p90_year) : d.median_year) + 10;
+    const l = X(ranged(d) ? Math.min(d.median_year, d.p10_year) : d.median_year) - 10;
+    return r - 4 <= ax && ax <= r + 32 && l - 32 > (narrow ? m.l : m.l + 2) ? { x: l, a: 'end' } : { x: r, a: 'start' };
+  };
+  g.append('text').attr('class', 'lbl-2 num').attr('x', d => yearAt(d).x).attr('text-anchor', d => yearAt(d).a).attr('y', cy + 4)
     .text(d => Math.round(d.median_year));
+  // vertical rules stay off every label they would cross
+  const boxes = textBoxes(svg, 'g.f text, g.axis text');
+  ticks.forEach(t => ruleAround(grid, x(t - 2023), m.t, H - m.b, boxes));
+  ruleAround(refs, ax, 4, H - m.b, boxes, 'ref-line strong');
   tipOn(g, d => [
-    { text: `${TARGET[d.target] || d.target}: ${Math.round(d.median_year)}${d.p10_year ? ` (likely range ${d.p10_year}–${d.p90_year})` : ''}`, cls: 'tv' },
+    { text: `${TARGET[d.target] || d.target}: ${Math.round(d.median_year)}${ranged(d) ? ` (likely range ${d.p10_year}–${d.p90_year})` : ''}`, cls: 'tv' },
     { text: d.source },
     ...(d.quote ? [{ text: `“${d.quote}”`, cls: 'tn' }] : []),
     { text: `${d.made ? monthName(d.made) : ''} · ${hostOf(d.source_url)}${d.agiLike ? ' · click to use as your AGI year' : ' · click to open the source'}`, cls: 'tn' },
@@ -101,8 +125,8 @@ function forecastChart(ctx, list) {
   if (!det) { det = el('details', { class: 'table-view', id: 'forecast-table' }); box.after(det); }
   const open = det.open;
   det.replaceChildren(el('summary', {}, 'Show as a table, with sources'),
-    table(['Who', 'Forecast of', 'Definition', 'Median year', 'Made', 'Source'],
-      data.map(d => [d.source, TARGET[d.target] || d.target, d.definition || '', String(Math.round(d.median_year)), d.made ? monthName(d.made) : '', linkTo(d.source_url, hostOf(d.source_url) || 'link')]), [3]));
+    el('div', {}, table(['Who', 'Forecast of', 'Definition', 'Median year', 'Made', 'Source'],
+      data.map(d => [d.source, TARGET[d.target] || d.target, d.definition || '', String(Math.round(d.median_year)), d.made ? monthName(d.made) : '', linkTo(d.source_url, hostOf(d.source_url) || 'link')]), [3])));
   det.open = open;
 }
 
@@ -156,15 +180,15 @@ function metrChart(list, doubling) {
       .attr('aria-label', d => `${d.model}: ${fmtMin(d.v)}`);
     g.append('circle').attr('class', 'hit').attr('cx', d => x(d.t)).attr('cy', d => y(d.v)).attr('r', 12);
     g.append('circle').attr('class', 'mark').attr('cx', d => x(d.t)).attr('cy', d => y(d.v)).attr('r', 4).attr('fill', SERIES[i]).attr('stroke', PLATE).attr('stroke-width', 1.5);
-    tipOn(g, d => [{ text: fmtMin(d.v), cls: 'tv' }, { text: d.model }, { text: `released ${monthName(d.release_date)} · METR task suite ${d.suite}`, cls: 'tn' }]);
+    tipOn(g, d => [{ text: fmtMin(d.v), cls: 'tv' }, { text: d.model }, { text: `released ${monthName(d.release_date)} · METR task set ${d.suite}`, cls: 'tn' }]);
   });
   const best = data.reduce((a, b) => (b.v > a.v ? b : a));
   svg.append('text').attr('class', 'lbl lbl-b halo').attr('x', x(best.t) - 8).attr('y', y(best.v) - 10).attr('text-anchor', 'end').text(`${best.model}: ${fmtMin(best.v)}`);
-  if (suites.length > 1) box.prepend(el('div', { class: 'legend' }, suites.map((su, i) => el('span', {}, el('span', { class: 'ln', style: `background:${SERIES[i]}` }), `METR task suite ${su}`))));
-  let note = document.getElementById('metr-note');
-  if (doubling && doubling.note && !note) {
-    note = el('p', { class: 'fig-note', id: 'metr-note' }, `METR: ${doubling.note} `, linkTo(doubling.source_url, 'Source'));
-    box.after(note);
+  const suiteName = su => (/TH2/.test(su) ? `Harder 2026 task set (${su})` : `Original task set (${su})`);
+  if (suites.length > 1) box.prepend(el('div', { class: 'legend' }, suites.map((su, i) => el('span', {}, el('span', { class: 'ln', style: `background:${SERIES[i]}` }), suiteName(su)))));
+  if (doubling && doubling.note && !document.getElementById('metr-note')) {
+    box.after(el('details', { class: 'table-view', id: 'metr-note' }, el('summary', {}, 'About these measurements'),
+      el('p', { class: 'fig-note' }, `${doubling.note} `, linkTo(doubling.source_url, 'Source'))));
   }
 }
 
@@ -196,7 +220,7 @@ function metaculusChart(list) {
     ends.push({ q, l, y0: y(l.v), y: y(l.v) });
   });
   ends.sort((a, b) => a.y0 - b.y0);
-  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 28) ends[i].y = ends[i - 1].y + 28;
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 32) ends[i].y = ends[i - 1].y + 32;
   for (const e of ends) {
     const t = svg.append('text').attr('class', 'lbl').attr('x', x(e.l.t) + 9).attr('y', e.y - 2);
     t.append('tspan').attr('class', 'lbl-b').text(Math.round(e.l.v));

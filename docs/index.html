@@ -202,13 +202,13 @@
       <div class="grid-2">
         <figure class="plate">
           <figcaption class="fig-head"><h3>When robots can do half the work</h3>
-            <p class="fig-note">Bar: share of the physical tasks robots can do commercially today. Dot: the year they can do half, from published research. Ring: that year pulled forward by your AGI date.</p></figcaption>
+            <p class="fig-note">Bar: how much of this kind of work robots can do commercially today. Ring: the year they can do half, from published research. Dot: that year in your scenario, pulled forward by AGI.</p></figcaption>
           <div class="chart" id="robot-domains"></div>
         </figure>
         <div class="stack">
           <figure class="plate">
-            <figcaption class="fig-head"><h3>Robot milestones, 2004 to now</h3>
-              <p class="fig-note">Bigger dots are landmark events. Hover or tab to a dot for details.</p></figcaption>
+            <figcaption class="fig-head"><h3>Robot milestones since 2004</h3>
+              <p class="fig-note">Bigger dots are bigger milestones. Hover, tap or tab to a dot for the story; click to open its source.</p></figcaption>
             <div class="chart" id="robot-milestones"></div>
           </figure>
           <figure class="plate">
@@ -216,19 +216,16 @@
               <p class="fig-note">Announced prices, log scale.</p></figcaption>
             <div class="chart" id="humanoid-prices"></div>
           </figure>
+          <figure class="plate">
+            <figcaption class="fig-head"><h3>Industrial robots installed worldwide each year</h3>
+              <p class="fig-note">International Federation of Robotics.</p></figcaption>
+            <div class="chart" id="industrial-robots"></div>
+          </figure>
         </div>
       </div>
-      <div class="grid-2">
-        <figure class="plate">
-          <figcaption class="fig-head"><h3>Industrial robots installed worldwide each year</h3>
-            <p class="fig-note">International Federation of Robotics.</p></figcaption>
-          <div class="chart" id="industrial-robots"></div>
-        </figure>
-        <div>
-          <h3 class="list-title">Deployment trackers</h3>
-          <div id="deploy-metrics" class="metric-list"></div>
-        </div>
-      </div>
+      <h3 class="list-title">Where robots already work at scale</h3>
+      <p class="sec-dek small">Deployment trackers: the latest count, and the trend since tracking began.</p>
+      <div id="deploy-metrics" class="metric-list metric-grid"></div>
       <details class="table-view table-wide">
         <summary>Humanoid market forecasts (table)</summary>
         <div id="humanoid-forecasts" class="forecast-table"></div>
@@ -326,9 +323,9 @@
             <tr><td><a href="https://github.com/AIOE-Data/AIOE" target="_blank" rel="noopener">Felten, Raj &amp; Seamans, AI Occupational Exposure</a></td><td>AI exposure percentile (shown for reference)</td></tr>
             <tr><td><a href="https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment" target="_blank" rel="noopener">Frey &amp; Osborne 2013, “The Future of Employment”</a></td><td>2013 odds of computerisation (shown for reference)</td></tr>
             <tr><td><a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">BLS Employment Projections 2022–32</a></td><td>Jobs, median pay, projected change, education</td></tr>
-            <tr><td>Robotics research file (<code>data/manual/robotics.json</code>)</td><td>85 milestones, IFR installations, deployment trackers, humanoid prices and forecasts, and readiness for 25 robot domains. Every item is cited.</td></tr>
+            <tr><td>Robotics research file (<code>data/manual/robotics.json</code>)</td><td>Robot milestones, IFR installations, deployment trackers, humanoid prices and forecasts, and how ready robots are for each kind of physical work. Every item is cited.</td></tr>
             <tr><td>AGI research file (<code>data/manual/agi.json</code>)</td><td>Forecasts, Metaculus history, METR task horizons and labor-market evidence. Every item is cited.</td></tr>
-            <tr><td>Industry tracker (<code>data/tracker/</code>)</td><td>Signals and real-work AI test results for 19 industries. Every item is cited.</td></tr>
+            <tr><td>Industry tracker (<code>data/tracker/</code>)</td><td>News signals and tests of AI on real professional work, industry by industry. Every item is cited.</td></tr>
           </tbody>
         </table>
       </div>

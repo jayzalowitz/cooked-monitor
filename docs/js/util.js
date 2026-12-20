@@ -177,12 +177,23 @@ export function donenessStrip(tiers, { markers = [], size = '', labels = true } 
   const t = tiers.map((x, i) => ({ ...x, max: tiers[i + 1]?.min ?? 1 }));
   const box = el('div', { class: `dstrip ${size}`.trim() });
   if (markers.length) {
-    // place labels on rows so close markers don't collide
+    // Place labels on rows so they never collide. The strip width is estimated
+    // from the viewport (labels are ~7px per character).
+    const vw = window.innerWidth || 1200;
+    const stripW = vw < 640 ? vw - 70 : Math.min(vw, 1240) - 140;
+    const narrow = vw < 560;
+    const ext = m => {
+      const text = `${narrow && m.short ? m.short : m.label} ${m.value}`;
+      const w = text.length * 7 + 8, px = m.v * stripW;
+      const side = m.v > 0.82 ? 'right' : m.v < 0.12 ? 'left' : 'center';
+      return side === 'right' ? [px - w, px] : side === 'left' ? [px, px + w] : [px - w / 2, px + w / 2];
+    };
     const rows = [];
     const placed = [...markers].sort((a, b) => a.v - b.v).map(m => {
+      const [a, b] = ext(m);
       let r = 0;
-      while (rows[r] != null && Math.abs(rows[r] - m.v) < 0.24) r++;
-      rows[r] = m.v;
+      while (rows[r] && rows[r].some(([c, d]) => a < d + 6 && c < b + 6)) r++;
+      (rows[r] = rows[r] || []).push([a, b]);
       return { ...m, row: r };
     });
     const nRows = Math.max(1, rows.length);
@@ -190,7 +201,7 @@ export function donenessStrip(tiers, { markers = [], size = '', labels = true } 
     for (const m of placed) {
       const side = m.v > 0.82 ? ' right' : m.v < 0.12 ? ' left' : '';
       const mk = el('div', { class: `dstrip-mark${side}${m.hollow ? ' hollow' : ''}`, style: `left:${(m.v * 100).toFixed(2)}%;--stem:${8 + m.row * 22}px` },
-        m.label, ' ', el('b', {}, m.value));
+        narrow && m.short ? m.short : m.label, ' ', el('b', {}, m.value));
       marks.append(mk);
     }
     box.append(marks);
@@ -258,6 +269,29 @@ export function chartWidth(container, fallback = 900) {
   return Math.max(260, w > 0 ? Math.floor(w) : fallback);
 }
 export const isNarrow = W => W < 560;
+
+/** Boxes of the text drawn in an SVG, in its own units (for keeping lines off labels). */
+export function textBoxes(svg, selector = 'text') {
+  const node = svg.node ? svg.node() : svg;
+  const r0 = node.getBoundingClientRect();
+  if (!r0.width) return [];
+  const k = (node.viewBox?.baseVal?.width || r0.width) / r0.width;
+  const out = [];
+  for (const t of node.querySelectorAll(selector)) {
+    const r = t.getBoundingClientRect();
+    if (r.width) out.push({ x: (r.left - r0.left) * k, y: (r.top - r0.top) * k, w: r.width * k, h: r.height * k });
+  }
+  return out;
+}
+
+/** A vertical rule from y0 to y1 at x, broken wherever it would cross one of the boxes. */
+export function ruleAround(parent, x, y0, y1, boxes, cls = null, pad = 3) {
+  const cuts = boxes.filter(b => x >= b.x - pad && x <= b.x + b.w + pad && b.y + b.h > y0 && b.y < y1).sort((a, b) => a.y - b.y);
+  const seg = (a, b) => { if (b - a > 2) parent.append('line').attr('class', cls).attr('x1', x).attr('x2', x).attr('y1', a).attr('y2', b); };
+  let s = y0;
+  for (const b of cuts) { seg(s, b.y - 1); s = Math.max(s, b.y + b.h + 1); }
+  seg(s, y1);
+}
 
 export function table(headers, rows, numericCols = []) {
   const t = el('table');
