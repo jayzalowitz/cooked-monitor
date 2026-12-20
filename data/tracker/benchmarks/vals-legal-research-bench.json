@@ -1,0 +1,46 @@
+{
+  "id": "vals-legal-research-bench",
+  "name": "Vals Legal Research Bench (v2)",
+  "org": "Vals AI",
+  "industry": "legal",
+  "occupations": [
+    "23-1011",
+    "23-1012",
+    "23-2011"
+  ],
+  "url": "https://vals.ai/benchmarks/legal_research",
+  "description": "413 lawyer-authored, peer-reviewed US legal research questions (208-question test set) answered by agents with case-law search, web search and retrieval within 3 hours; all-pass scoring against lawyer rubrics (mean 9.3 items) graded by an LLM judge validated against lawyer reviewers. No human answer baseline published.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2026-09",
+      "system": "OpenAI Astra for Law",
+      "score": 0.54,
+      "source_url": "https://openai.com/index/astra-for-law/",
+      "note": "OpenAI-reported on 200-question private validation set; GPT-6 Astra with web search 38.7%."
+    },
+    {
+      "date": "2026-10",
+      "system": "Muse Spark 1.3 Max / Claude Opus 5 (tie)",
+      "score": 0.5529,
+      "source_url": "https://benchlm.ai/md/benchmarks/legalresearchbench.md",
+      "note": "Third-party mirror of Vals leaderboard, Oct 24, 2026 snapshot; medium confidence."
+    },
+    {
+      "date": "2026-11",
+      "system": "OpenAI Astra for Law",
+      "score": 0.538,
+      "source_url": "https://www.lawnext.com/2026/11/openai-opens-astra-for-law-to-all-chatgpt-enterprise-customers-and-releases-new-benchmark-results.html",
+      "note": "112 of 208 test questions, OpenAI-reported."
+    },
+    {
+      "date": "2026-12",
+      "system": "OpenAI Astra for Law",
+      "score": 0.6683,
+      "source_url": "https://vals.ai/benchmarks/legal_research",
+      "note": "Vals leaderboard updated Dec 17, 2026 (now GPT-6.3 Astra-based); Gemini 4 Carbon 63.94%, Claude Opus 5 61.06%."
+    }
+  ]
+}

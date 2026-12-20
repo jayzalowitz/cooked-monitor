@@ -1,0 +1,33 @@
+{
+  "id": "robotaxi-injury-crash-rate",
+  "name": "Robotaxi injury crashes per million driverless miles",
+  "org": "Electrek analysis of NHTSA SGO data",
+  "industry": "transportation",
+  "domain": "driving",
+  "occupations": [
+    "53-3054",
+    "53-3053"
+  ],
+  "url": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/",
+  "description": "Injury crashes per million fully driverless miles, counted under Waymo's rules, compared with a human benchmark (~4.0 per million miles in the Texas comparison).",
+  "unit": "injury crashes per million miles",
+  "human_baseline": 4.0,
+  "higher_is_better": false,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2026-09",
+      "system": "Waymo (339M miles total; 2026 YTD)",
+      "score": 0.63,
+      "source_url": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/",
+      "note": "All NHTSA-reported crashes: 5.2 per million miles (876 in first 9 months of 2026)"
+    },
+    {
+      "date": "2026-10",
+      "system": "Tesla Robotaxi (3.1M driverless miles)",
+      "score": 0.64,
+      "source_url": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/",
+      "note": "95% CI 0.08-2.3; all crashes 10.3 per million (32 crashes) vs Waymo 5.2"
+    }
+  ]
+}

@@ -74,3 +74,11 @@ test('live tracker data produces valid adjustments', () => {
     assert.ok(Math.abs(a.lagAdd) <= T.CAPS.lag_add + 1e-9);
   }
 });
+
+test('domain-tagged signals only touch that domain within the industry', () => {
+  const t = { industries, benchmarks: [], signals: [{ date: '2025-02', industry: 'transportation', domain: 'rail_marine', type: 'regulation', title: 'port deal', effect: { param: 'lag_add', value: 0.4 } }] };
+  const adj = T.adjustmentsAsOf(t, occupations, Infinity);
+  assert.equal(adj.occ.get('53-3032').lagAdd, 0, 'truck drivers untouched');
+  const marine = occupations.find(o => o.dom === 'rail_marine' && T.industryOf(o.soc, industries) === 'transportation');
+  assert.equal(adj.occ.get(marine.soc).lagAdd, 0.4);
+});

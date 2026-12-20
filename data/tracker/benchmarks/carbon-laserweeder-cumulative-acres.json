@@ -1,0 +1,33 @@
+{
+  "id": "carbon-laserweeder-cumulative-acres",
+  "name": "Carbon Robotics LaserWeeder cumulative acres weeded",
+  "org": "Carbon Robotics",
+  "industry": "agriculture",
+  "domain": "agriculture_field",
+  "occupations": [
+    "45-2092",
+    "45-2091"
+  ],
+  "url": "https://businesswire.com/news/home/20250210556114/en/Carbon-Robotics-Introduces-Faster-Lighter-and-Modular-LaserWeeder-G2-Product-Line",
+  "description": "Company-reported cumulative acres laser-weeded by its fleet. This is a proxy for robots taking over hand-weeding crop labor.",
+  "unit": "acres (cumulative)",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-02",
+      "system": "LaserWeeder G1/G2 fleet",
+      "score": 250000,
+      "source_url": "https://businesswire.com/news/home/20250210556114/en/Carbon-Robotics-Introduces-Faster-Lighter-and-Modular-LaserWeeder-G2-Product-Line",
+      "note": ">250,000 acres; >15B weeds eliminated across 100+ crops."
+    },
+    {
+      "date": "2026-05",
+      "system": "LaserWeeder fleet",
+      "score": 500000,
+      "source_url": "https://www.businesswire.com/news/home/20260519266046/en/",
+      "note": "'More than half a million acres', >40B weeds. From the search engine's summary of the release (page returned 403); medium confidence."
+    }
+  ]
+}

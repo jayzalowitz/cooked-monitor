@@ -1,0 +1,45 @@
+{
+  "id": "harvey-lab-vals",
+  "name": "HLAB on Vals AI (Harvey Legal Agent Benchmark v1 / HLAB-Vals-1.1)",
+  "org": "Vals AI / Harvey",
+  "industry": "legal",
+  "occupations": [
+    "23-1011",
+    "23-2011"
+  ],
+  "url": "https://www.vals.ai/benchmarks/hlab",
+  "description": "Vals AI's independent run of Harvey's LAB on Harvey's private 120-task holdout: agent gets file tools plus docx/pptx/xlsx skills, no internet; task passes only if 100% of its rubric criteria pass, averaged across two LLM judges (GPT 5.5, Claude Sonnet 4.6). Top models pass ~94-95% of individual criteria but far fewer whole tasks.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2026-10",
+      "system": "Muse Spark 1.2",
+      "score": 0.2542,
+      "source_url": "https://www.vals.ai/benchmarks/hlab-v1",
+      "note": "HLAB v1 leaderboard (archived), updated 10/18/2026; Claude Opus 4.8 9.58%, GPT 5.5 3.75% on same board."
+    },
+    {
+      "date": "2026-10",
+      "system": "Claude Opus 4.8",
+      "score": 0.0958,
+      "source_url": "https://www.vals.ai/benchmarks/hlab-v1",
+      "note": "HLAB v1."
+    },
+    {
+      "date": "2026-12",
+      "system": "Muse Ember 1.1",
+      "score": 0.2792,
+      "source_url": "https://www.vals.ai/benchmarks/hlab",
+      "note": "HLAB-Vals-1.1 (remediated holdout, updated 12/17/2026); leader. Gemini 4 Argon 27.08%."
+    },
+    {
+      "date": "2026-12",
+      "system": "GPT-6.3 Astra",
+      "score": 0.1708,
+      "source_url": "https://www.vals.ai/benchmarks/hlab",
+      "note": "HLAB-Vals-1.1."
+    }
+  ]
+}

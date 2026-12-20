@@ -1,0 +1,76 @@
+{
+  "id": "vlair-2025-tasks",
+  "name": "Vals Legal AI Report (VLAIR) Feb 2025 - document tasks vs lawyer control",
+  "org": "Vals AI",
+  "industry": "legal",
+  "occupations": [
+    "23-1011",
+    "23-2011",
+    "43-6012"
+  ],
+  "url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+  "description": "Independent blind study of legal AI products (Harvey, CoCounsel, Vincent AI, Oliver) on 7 real law-firm task types (data extraction, document Q&A, summarization, redlining, transcript analysis, chronologies, EDGAR research) scored against rubrics, with a lawyer control group doing the same tasks. Series lists the best AI score per task; lawyer baseline for that task is in the note (baselines differ by task, so human_baseline is null). Tracked here as one number: for each of the 7 tasks, the best product's score divided by the lawyer control group's score (capped at 1), averaged. AI matched or beat lawyers on 5 of 7 tasks; lawyers won redlining and EDGAR research.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2025-02",
+      "system": "Best product per task (Harvey, CoCounsel, Oliver)",
+      "score": 0.943,
+      "source_url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+      "note": "Average of per-task AI / lawyer ratios, capped at 1. Per-task scores are in \"tasks\"."
+    }
+  ],
+  "tasks": [
+    {
+      "date": "2025-02",
+      "system": "Harvey Assistant (Document Q&A)",
+      "score": 0.948,
+      "source_url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+      "note": "Lawyer baseline 0.701."
+    },
+    {
+      "date": "2025-02",
+      "system": "Harvey Assistant (Data Extraction)",
+      "score": 0.751,
+      "source_url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+      "note": "Lawyer baseline 0.711."
+    },
+    {
+      "date": "2025-02",
+      "system": "CoCounsel (Document Summarization)",
+      "score": 0.772,
+      "source_url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+      "note": "Lawyer baseline 0.503."
+    },
+    {
+      "date": "2025-02",
+      "system": "Harvey Assistant (Transcript Analysis)",
+      "score": 0.778,
+      "source_url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+      "note": "Lawyer baseline 0.537."
+    },
+    {
+      "date": "2025-02",
+      "system": "Harvey Assistant (Chronology Generation)",
+      "score": 0.802,
+      "source_url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+      "note": "Lawyer baseline 0.802 (tie)."
+    },
+    {
+      "date": "2025-02",
+      "system": "Harvey Assistant (Redlining)",
+      "score": 0.65,
+      "source_url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+      "note": "Lawyer baseline 0.797 - lawyers won."
+    },
+    {
+      "date": "2025-02",
+      "system": "Oliver (EDGAR Research)",
+      "score": 0.552,
+      "source_url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+      "note": "Lawyer baseline 0.701 - lawyers won."
+    }
+  ]
+}

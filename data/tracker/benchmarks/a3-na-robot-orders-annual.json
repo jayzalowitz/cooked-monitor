@@ -1,0 +1,49 @@
+{
+  "id": "a3-na-robot-orders-annual",
+  "name": "North American industrial robot orders (annual units)",
+  "org": "Association for Advancing Automation (A3)",
+  "industry": "manufacturing",
+  "domain": "manufacturing",
+  "occupations": [
+    "51-2092",
+    "51-4121",
+    "51-9111",
+    "51-9061"
+  ],
+  "url": "https://www.trailer-bodybuilders.com/fabrication/news/55356100/robot-orders-grow-66-in-2025",
+  "description": "A3's annual count of robots ordered by North American companies across all industries; a proxy for how fast factories are taking up automation.",
+  "unit": "robots ordered (units)",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2022-12",
+      "system": "All industrial robots, North America",
+      "score": 44196,
+      "source_url": "https://www.mhlnews.com/technology-automation/article/21282598/north-america-robot-orders-down-30",
+      "note": "Record year; from A3 2023 report (MH&L, 2024-02-13)"
+    },
+    {
+      "date": "2023-12",
+      "system": "All industrial robots, North America",
+      "score": 31159,
+      "source_url": "https://www.mhlnews.com/technology-automation/article/21282598/north-america-robot-orders-down-30",
+      "note": "-30% vs 2022"
+    },
+    {
+      "date": "2024-12",
+      "system": "All industrial robots, North America",
+      "score": 31311,
+      "source_url": "https://www.mmh.com/article/north-american-robotics-market-holds-steady-2024-a3-reports/Automation",
+      "note": "$1.963B; +0.5% units. A3's 2025 release implies 2024 was later restated to about 34,490 (36,766/1.066)."
+    },
+    {
+      "date": "2025-12",
+      "system": "All industrial robots, North America",
+      "score": 36766,
+      "source_url": "https://www.trailer-bodybuilders.com/fabrication/news/55356100/robot-orders-grow-66-in-2025",
+      "note": "$2.25B; +6.6% units and +10.1% value vs restated 2024; cobots 7,212 units (19.6%)"
+    }
+  ]
+}

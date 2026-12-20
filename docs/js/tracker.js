@@ -59,13 +59,17 @@ export function adjustmentsAsOf(tracker, occupations, asOf = Infinity) {
     if (!b.work_sample) continue;
     const par = parity(b, asOf);
     if (par == null) continue;
-    const entry = { id: b.id, name: b.name, par };
+    const entry = { id: b.id, name: b.name, par, w: b.weight || 1 };
     if (b.occupations && b.occupations.length) {
       for (const soc of b.occupations) (bySoc.get(soc) || bySoc.set(soc, []).get(soc)).push(entry);
     }
     (byInd.get(b.industry) || byInd.set(b.industry, []).get(b.industry)).push(entry);
   }
-  const autoFrom = list => clamp(AUTO_AT_PARITY * (list.reduce((s, e) => s + e.par, 0) / list.length), AUTO_MIN, AUTO_AT_PARITY);
+  // Weighted mean parity (benchmarks may carry a "weight", default 1).
+  const autoFrom = list => {
+    const w = list.reduce((s, e) => s + e.w, 0);
+    return clamp(AUTO_AT_PARITY * (list.reduce((s, e) => s + e.par * e.w, 0) / w), AUTO_MIN, AUTO_AT_PARITY);
+  };
   for (const o of occupations) {
     const a = occ.get(o.soc);
     const own = bySoc.get(o.soc) || [];
@@ -85,9 +89,11 @@ export function adjustmentsAsOf(tracker, occupations, asOf = Infinity) {
       dom.set(s.domain, clamp((dom.get(s.domain) || 0) + value, -CAPS.robot_y50_add, CAPS.robot_y50_add));
       continue;
     }
+    // Scope: listed occupations > the industry's occupations in the signal's
+    // robot domain > the whole industry.
     const targets = s.occupations && s.occupations.length
       ? s.occupations.filter(soc => occ.has(soc))
-      : occupations.filter(o => indOf.get(o.soc) === s.industry).map(o => o.soc);
+      : occupations.filter(o => indOf.get(o.soc) === s.industry && (!s.domain || o.dom === s.domain)).map(o => o.soc);
     for (const soc of targets) {
       const a = occ.get(soc);
       if (param === 'exposure_add') a.eAdd = clamp(a.eAdd + value, -CAPS.exposure_add, CAPS.exposure_add);

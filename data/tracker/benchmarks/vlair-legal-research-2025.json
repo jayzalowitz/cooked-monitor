@@ -1,0 +1,32 @@
+{
+  "id": "vlair-legal-research-2025",
+  "name": "Vals Legal AI Report - Legal Research (Oct 2025)",
+  "org": "Vals AI",
+  "industry": "legal",
+  "occupations": [
+    "23-1011",
+    "23-1012",
+    "23-2011"
+  ],
+  "url": "https://www.vals.ai/industry-reports/vlair-10-14-25",
+  "description": "210 US legal research questions across 9 research types answered by legal AI products (Counsel Stack, Alexi, Midpage), ChatGPT, and a lawyer baseline doing manual research; weighted score across accuracy, authoritativeness and appropriateness. Several market leaders (Westlaw, Lexis, Harvey) did not publish results.",
+  "unit": "fraction",
+  "human_baseline": 0.69,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-07",
+      "system": "Best legal AI product (Counsel Stack)",
+      "score": 0.78,
+      "source_url": "https://www.vals.ai/industry-reports/vlair-10-14-25",
+      "note": "Report published Oct 14, 2025 (responses collected July 2025). Text gives AI range 74-78% with Counsel Stack highest; AI beat lawyer baseline on 75% of questions."
+    },
+    {
+      "date": "2025-07",
+      "system": "ChatGPT (accuracy sub-score only)",
+      "score": 0.8,
+      "source_url": "https://www.vals.ai/industry-reports/vlair-10-14-25",
+      "note": "Accuracy criterion only, not weighted overall; not directly comparable to human_baseline."
+    }
+  ]
+}

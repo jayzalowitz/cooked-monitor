@@ -1,0 +1,32 @@
+{
+  "id": "brain-corp-robots-deployed",
+  "name": "BrainOS autonomous robots deployed (mostly floor scrubbers)",
+  "org": "Brain Corp",
+  "industry": "food_hospitality",
+  "domain": "cleaning",
+  "occupations": [
+    "37-2011"
+  ],
+  "url": "https://www.prnewswire.com/news-releases/brain-corp-reports-68-growth-in-global-deployments-as-enterprise-robots-log-more-than-5-3-million-autonomous-hours-in-h1-2026--302842609.html",
+  "description": "Company-reported worldwide count of BrainOS-powered autonomous mobile robots, mainly commercial floor scrubbers in retail, airports, malls and schools.",
+  "unit": "robots (cumulative, global)",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2024-11",
+      "system": "BrainOS fleet",
+      "score": 37000,
+      "source_url": "https://www.robotics247.com/article/brain_corp_amrs_scan_over_250_billion_square_feet",
+      "note": "over 37,000 AMRs; 19M+ autonomous hours cumulative"
+    },
+    {
+      "date": "2026-06",
+      "system": "BrainOS fleet",
+      "score": 50000,
+      "source_url": "https://roboticsandautomationnews.com/2026/08/07/brain-corp-reports-68-growth-and-surpasses-50000-autonomous-robots-worldwide/104006/",
+      "note": "more than 50,000; H1 2026 deployments +68% YoY; 5.3M autonomous hours in H1 2026"
+    }
+  ]
+}

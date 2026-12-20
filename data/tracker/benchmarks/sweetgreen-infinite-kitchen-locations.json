@@ -1,0 +1,48 @@
+{
+  "id": "sweetgreen-infinite-kitchen-locations",
+  "name": "Sweetgreen Infinite Kitchen (automated makeline) locations",
+  "org": "Sweetgreen",
+  "industry": "food_hospitality",
+  "domain": "food_prep",
+  "occupations": [
+    "35-2021",
+    "35-3023",
+    "35-2014"
+  ],
+  "url": "https://www.fool.com/earnings/call-transcripts/2026/02/26/sweetgreen-sg-q4-2025-earnings-call-transcript",
+  "description": "Number of Sweetgreen restaurants running the Spyce-built Infinite Kitchen robotic bowl-assembly system, out of about 281 total restaurants at end-2025.",
+  "unit": "restaurants",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2023-05",
+      "system": "Infinite Kitchen",
+      "score": 1,
+      "source_url": "https://www.businesswire.com/news/home/20251106759339/en/Sweetgreen-Announces-Strategic-Sale-of-Spyce-to-Wonder",
+      "note": "First IK opened in Naperville, IL on May 10, 2023"
+    },
+    {
+      "date": "2025-11",
+      "system": "Infinite Kitchen",
+      "score": 20,
+      "source_url": "https://www.businesswire.com/news/home/20251106759339/en/Sweetgreen-Announces-Strategic-Sale-of-Spyce-to-Wonder",
+      "note": "'more than 20' locations at time of Spyce sale to Wonder"
+    },
+    {
+      "date": "2025-12",
+      "system": "Infinite Kitchen",
+      "score": 30,
+      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/26/sweetgreen-sg-q4-2025-earnings-call-transcript",
+      "note": "Year-end 2025; 8 of 15 Q4 openings were IK"
+    },
+    {
+      "date": "2026-02",
+      "system": "Infinite Kitchen",
+      "score": 32,
+      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/26/sweetgreen-sg-q4-2025-earnings-call-transcript",
+      "note": "Two Q1 2026 openings (Long Beach, Pike 7)"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "biglaw-bench",
+  "name": "BigLaw Bench (core)",
+  "org": "Harvey",
+  "industry": "legal",
+  "occupations": [
+    "23-1011",
+    "23-2011"
+  ],
+  "url": "https://www.harvey.ai/en-US/blog/introducing-biglaw-bench",
+  "description": "Short-horizon tasks derived from BigLaw lawyer time entries (litigation and transactional: drafting, diligence, research, transcript analysis, etc.) graded with bespoke rubrics; 'answer score' = share of a lawyer-quality work product completed, with deductions for hallucinations and errors (partial credit, not all-pass). Vendor-run; near saturation.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2024-08",
+      "system": "Harvey (proprietary)",
+      "score": 0.74,
+      "source_url": "https://www.harvey.ai/en-US/blog/introducing-biglaw-bench",
+      "note": "Launch, Aug 29, 2024."
+    },
+    {
+      "date": "2024-08",
+      "system": "Base models (GPT-4o, Claude 3.5, Gemini 1.5)",
+      "score": 0.6,
+      "source_url": "https://www.harvey.ai/en-US/blog/expanding-big-law-bench",
+      "note": "Approximate 2024 baseline as summarized by Harvey in Feb 2026 ('60%')."
+    },
+    {
+      "date": "2025-08",
+      "system": "o3",
+      "score": 0.8413,
+      "source_url": "https://www.artificiallawyer.com/2025/08/08/gpt-5-tops-harveys-biglaw-bench-eval/"
+    },
+    {
+      "date": "2025-08",
+      "system": "GPT-5",
+      "score": 0.8922,
+      "source_url": "https://www.artificiallawyer.com/2025/08/08/gpt-5-tops-harveys-biglaw-bench-eval/"
+    },
+    {
+      "date": "2026-02",
+      "system": "Base models (GPT-5, Claude 4.5, Gemini 3)",
+      "score": 0.9,
+      "source_url": "https://www.harvey.ai/en-US/blog/expanding-big-law-bench",
+      "note": "Approximate ('90%') per Harvey; Harvey moved to LAB because BLB is saturating and short-horizon."
+    }
+  ]
+}

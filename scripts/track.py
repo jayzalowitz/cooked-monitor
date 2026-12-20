@@ -148,6 +148,9 @@ def validate_benchmark(b, industries):
     hb = b.get("human_baseline")
     if hb is not None and (not isinstance(hb, (int, float)) or (frac and not 0 < hb <= 1)):
         errs.append(f"{where}: human_baseline must be in (0, 1] for fraction units")
+    wt = b.get("weight", 1)
+    if not isinstance(wt, (int, float)) or not 0 < wt <= 5:
+        errs.append(f"{where}: weight must be a number in (0, 5]")
     if b.get("work_sample") and not frac:
         errs.append(f"{where}: work_sample benchmarks must use unit 'fraction'")
     series = b.get("series") or []
