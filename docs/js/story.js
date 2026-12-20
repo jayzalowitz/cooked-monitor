@@ -85,8 +85,27 @@ export function computeStory(ctx) {
   }
   const neverEx = occupations.filter(o => results.get(o.soc).fullyCooked == null)
     .sort((a, b) => emp(b) - emp(a)).slice(0, 3).map(o => shortTitle(o.title).toLowerCase());
-  return { totalK, techNow, atAgi, halfYear, medFC, fc2035, never, neverEx, tiers };
+  // Industries ranked by when they are fully cooked (employment-weighted median).
+  const { T, tracker } = ctx;
+  const byInd = new Map();
+  for (const o of occupations) {
+    const k = T.industryOf(o.soc, tracker.industries);
+    (byInd.get(k) || byInd.set(k, []).get(k)).push({ year: results.get(o.soc).fullyCooked, w: emp(o) });
+  }
+  const industries = tracker.industries
+    .map(i => ({ label: i.label, year: M.weightedMedianYear(byInd.get(i.key) || []) }))
+    .filter(i => isFinite(i.year))
+    .sort((a, b) => a.year - b.year);
+  return { totalK, techNow, atAgi, halfYear, medFC, fc2035, never, neverEx, tiers, industries };
 }
+
+/** 0.36 -> "more than 1 in 3"; 0.25 -> "1 in 4"; 0.56 -> "more than half". */
+const oneIn = f => {
+  if (f >= 0.5) return Math.abs(f - 0.5) < 0.01 ? 'half of them' : 'more than half';
+  const r = Math.round(1 / f);
+  if (Math.abs(f - 1 / r) < 0.01) return `1 in ${r}`;
+  return `more than 1 in ${Math.ceil(1 / f)}`;
+};
 
 const listAnd = xs => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 
@@ -97,14 +116,16 @@ export function renderHero(ctx, S) {
   const dek = document.getElementById('hero-dek');
   const b = t => el('strong', {}, t);
   const as = p ? `, ${presetText(p).as},` : ',';
-  const parts = [
-    'AI and robots can already do ', el('mark', {}, pct(S.techNow)), ' of the work Americans are paid to do. ',
-    `If AGI arrives in `, b(String(state.agiYear)), `${as} `,
-  ];
-  if (S.halfYear) parts.push('half of all US work is actually automated by ', b(yr(S.halfYear)));
-  else parts.push('less than half of US work is ever automated');
-  if (isFinite(S.medFC)) parts.push(' and the typical job is ', el('mark', {}, 'fully cooked'), ', 80% automated, by ', b(yr(S.medFC)), '.');
-  else parts.push('.');
+  const share2035 = S.fc2035 / S.totalK;
+  const parts = [];
+  if (S.fc2035 >= 1) {
+    parts.push(el('mark', {}, upperFirst(jobsWords(S.fc2035))), ` US jobs, ${oneIn(share2035)}, are `,
+      el('mark', {}, 'fully cooked'), ' by ', b('2035'), `: 80% of the work automated. `);
+  }
+  parts.push('AI and robots can already do ', b(pct(S.techNow)), ' of the work Americans are paid to do. ',
+    `If AGI arrives in `, b(String(state.agiYear)), `${as} `);
+  if (S.halfYear) parts.push('half of all US work is actually automated by ', b(yr(S.halfYear)), '.');
+  else parts.push('less than half of US work is ever automated.');
   dek.replaceChildren(...parts);
 
   // the doneness "menu": US jobs by how cooked they are today
@@ -132,15 +153,24 @@ export function renderFindings(ctx, S) {
   const big = (n, unit) => (unit ? [n, el('small', {}, unit)] : [n]);
   const splitWords = s => { const m = String(s).match(/^([\d.,]+) (million)$/); return m ? big(m[1], m[2]) : big(s); };
   const neverEx = S.neverEx.length ? `, such as ${listAnd(S.neverEx)}` : '';
-  const atAgiSay = S.atAgi < 0.4
-    ? `of US work is actually automated by the time AGI arrives in ${state.agiYear}. Adoption lags what machines can do.`
-    : `of US work is already automated by the time AGI arrives in ${state.agiYear}. On a slow AI path, robots and steady progress do much of the work first.`;
   const items = [
+    {
+      tier: 'well-done', big: S.fc2035 >= 1 ? splitWords(jobsWords(S.fc2035)) : big('None'),
+      say: S.fc2035 >= 1 ? `of today's ${jobsWords(S.totalK)} US jobs, ${pct(share2035)}, are fully cooked by 2035.` : `of today's ${jobsWords(S.totalK)} US jobs is fully cooked by 2035.`,
+      q: S.fc2035 >= 1 ? `${upperFirst(jobsWords(S.fc2035))} of today's ${jobsWords(S.totalK)} US jobs (${pct(share2035)}) will be fully cooked, 80% automated, by 2035, ${scen}.` : `None of today's ${jobsWords(S.totalK)} US jobs is fully cooked by 2035, ${scen}.`,
+      note: `Counted at today's employment. ${upperFirst(scen)}.`,
+    },
     {
       tier: M.tierOf(S.techNow).key, big: big(pct(S.techNow)),
       say: 'of the work Americans are paid to do could already be done by AI and robots.',
       q: `AI and robots could already do ${pct(S.techNow)} of the work Americans are paid to do.`,
       note: 'Today, December 2026: what is technically possible, before employers act on it.',
+    },
+    S.industries.length && {
+      tier: 'burnt', big: big(yr(S.industries[0].year)),
+      say: `is when ${S.industries[0].label.toLowerCase()} becomes the first industry to be fully cooked.`,
+      q: `${S.industries[0].label} will be the first US industry to be fully cooked, with 80% of its work automated, by ${yr(S.industries[0].year)}, ${scen}.`,
+      note: `${S.industries.length > 1 ? `Next: ${S.industries.slice(1, 3).map(i => `${i.label.toLowerCase()} (${yr(i.year)})`).join(', ')}. ` : ''}${upperFirst(scen)}.`,
     },
     {
       tier: 'medium', big: big(S.halfYear ? yr(S.halfYear) : 'Never'),
@@ -155,24 +185,12 @@ export function renderFindings(ctx, S) {
       note: `Middle job of ${ctx.occupations.length} occupations, weighted by how many people do each. ${upperFirst(scen)}.`,
     },
     {
-      tier: 'well-done', big: S.fc2035 >= 1 ? splitWords(jobsWords(S.fc2035)) : big('None'),
-      say: S.fc2035 >= 1 ? `of today's ${jobsWords(S.totalK)} US jobs, ${pct(share2035)}, are fully cooked by 2035.` : `of today's ${jobsWords(S.totalK)} US jobs is fully cooked by 2035.`,
-      q: S.fc2035 >= 1 ? `${upperFirst(jobsWords(S.fc2035))} of today's ${jobsWords(S.totalK)} US jobs (${pct(share2035)}) will be fully cooked, 80% automated, by 2035, ${scen}.` : `None of today's ${jobsWords(S.totalK)} US jobs is fully cooked by 2035, ${scen}.`,
-      note: `Counted at today's employment. ${upperFirst(scen)}.`,
-    },
-    {
-      tier: M.tierOf(S.atAgi).key, big: big(pct(S.atAgi)),
-      say: atAgiSay,
-      q: `${upperFirst(scen)}, ${pct(S.atAgi)} of US work will ${S.atAgi < 0.4 ? 'actually' : 'already'} be automated by the time it arrives.`,
-      note: `${upperFirst(scen)}.`,
-    },
-    {
       tier: 'raw', big: splitWords(jobsWords(S.never)),
       say: `jobs never fully cook, because people or the law insist a human does a big part of the work${neverEx}.`,
       q: `${upperFirst(jobsWords(S.never))} US jobs never fully cook, because people or the law insist a human does a big part of the work${neverEx}.`,
       note: 'Jobs where at least 20% of the work stays human by preference or law.',
     },
-  ];
+  ].filter(Boolean);
   const grid = document.getElementById('findings-grid');
   grid.replaceChildren(...items.map(f => el('article', { class: 'finding' },
     el('span', { class: 'tick', style: `background:${tierColor(f.tier)}`, 'aria-hidden': 'true' }),

@@ -164,13 +164,23 @@ function syncURL() {
   history.replaceState(null, '', `${location.pathname}?${q}${location.hash}`);
 }
 
-// The compact bar appears once the full scenario panel has scrolled away.
+// The compact scenario bar shows once the hero has scrolled away, except while
+// the full scenario panel is itself on screen.
 minibar.hidden = false;
-new IntersectionObserver(([e]) => {
-  const past = !e.isIntersecting && e.boundingClientRect.top < 0;
-  minibar.classList.toggle('on', past);
-  minibar.toggleAttribute('inert', !past);
-}, { threshold: 0 }).observe(document.getElementById('scenario'));
+{
+  const seen = { top: true, scenario: false };
+  const sync = () => {
+    const on = !seen.top && !seen.scenario;
+    minibar.classList.toggle('on', on);
+    minibar.toggleAttribute('inert', !on);
+  };
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) seen[e.target.id] = e.isIntersecting;
+    sync();
+  }, { threshold: 0 });
+  io.observe(document.getElementById('top'));
+  io.observe(document.getElementById('scenario'));
+}
 
 // ------------------------------------------------------------------ search
 const search = document.getElementById('job-search');

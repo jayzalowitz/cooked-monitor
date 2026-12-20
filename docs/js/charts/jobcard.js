@@ -96,7 +96,7 @@ export function renderJobCard(box, o, ctx) {
         el('h3', { class: 'jc-title', id: 'jc-title' }, o.title)),
       badge,
       el('p', { class: 'jc-summary' }, ...sum),
-      el('p', { class: 'jc-assume' }, `${upperFirst(ctx.scenarioPhrase())}. Change it in the scenario panel above.`),
+      el('p', { class: 'jc-assume' }, `${upperFirst(ctx.scenarioPhrase())}. Change it with the AGI slider.`),
       el('div', { class: 'actions' },
         copyButton(() => quote(sentence(), url()), { label: 'Copy this summary', title: 'Copies the sentence, its source and a link' }),
         copyButton(url, { label: 'Copy link to this job', iconName: 'link', toastMsg: 'Link copied' }))),

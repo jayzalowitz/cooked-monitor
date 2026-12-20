@@ -2,6 +2,8 @@
 
 **How cooked is your job by AI and robots, and when will it be done?**
 
+**Live site: https://jayzalowitz.github.io/cooked-monitor/**
+
 An open-source, interactive look at 832 US occupations (164M jobs). It scores how much of each job AI software and robots can do **today**, then runs a transparent model of **when** each one is *well done* (half the work automated) and *fully cooked* (80% automated: the job as we know it is gone). Every timeline is tied to a date for AGI that you choose, with presets from Metaculus, prediction markets, the AI 2027 scenario, Kurzweil, superforecasters and expert surveys.
 
 ![Cooked Monitor screenshot](docs/assets/screenshot.png)

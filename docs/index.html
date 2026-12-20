@@ -10,13 +10,17 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cooked Monitor">
   <meta property="og:title" content="How cooked is your job?">
-  <meta property="og:description" content="832 US occupations, 164 million jobs: how much of each job AI and robots can do today, and when each one is fully cooked, under the AGI date you choose.">
-  <meta property="og:image" content="assets/screenshot.png">
+  <meta property="og:description" content="If AGI arrives in 2030, 60 million US jobs are fully cooked by 2035. Look up any of 832 occupations and see when AI and robots take 80% of the work.">
+  <meta property="og:url" content="https://jayzalowitz.github.io/cooked-monitor/">
+  <meta property="og:image" content="https://jayzalowitz.github.io/cooked-monitor/assets/screenshot.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Cooked Monitor: the doneness scale for US jobs, from raw to burnt, with headline numbers.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How cooked is your job?">
-  <meta name="twitter:description" content="AI and robot automation timelines for 832 US occupations, tied to the AGI date you choose.">
-  <meta name="twitter:image" content="assets/screenshot.png">
+  <meta name="twitter:description" content="If AGI arrives in 2030, 60 million US jobs are fully cooked by 2035. Look up any of 832 occupations.">
+  <meta name="twitter:image" content="https://jayzalowitz.github.io/cooked-monitor/assets/screenshot.png">
+  <link rel="canonical" href="https://jayzalowitz.github.io/cooked-monitor/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -29,9 +33,10 @@
       <nav class="topnav" aria-label="Sections">
         <a class="brand" href="#top" aria-label="Cooked Monitor, back to top"><img src="assets/favicon.svg" alt="" width="26" height="26"> Cooked Monitor</a>
         <div class="topnav-links">
-          <a href="#findings">Key findings</a>
           <a href="#your-job">Your job</a>
+          <a href="#findings">Key findings</a>
           <a href="#countdown">Countdown</a>
+          <a href="#evidence">Already happening</a>
           <a href="#tracker">Industries</a>
           <a href="#robots">Robots</a>
           <a href="#singularity">AGI clock</a>
@@ -63,70 +68,8 @@
   </header>
 
   <!-- The scenario: one control panel scopes every number below it -->
-  <section class="scenario" id="scenario" aria-labelledby="scenario-title">
-    <div class="wrap scn">
-      <div class="scn-head">
-        <p class="eyebrow eyebrow-inv">The big assumption</p>
-        <h2 class="scn-title" id="scenario-title"><label for="agi-year">When does AGI arrive?</label></h2>
-        <p class="scn-help">AGI means AI that can do any task a remote worker can. Nobody knows when it comes, so every number on this page is tied to the year you pick. <strong>Drag to change the future,</strong> or choose a forecast.</p>
-      </div>
-      <div class="scn-main">
-        <div class="scn-readout">
-          <output id="agi-out" for="agi-year">2030</output>
-          <span class="scn-name" id="agi-name">Metaculus community forecast</span>
-        </div>
-        <div class="range-wrap">
-          <input type="range" id="agi-year" min="2027" max="2070" step="1" value="2030" aria-describedby="agi-name">
-          <div class="range-ticks" id="agi-ticks" aria-hidden="true"></div>
-          <div class="range-ends" aria-hidden="true"><span>2027 · sooner</span><span>later · 2070</span></div>
-        </div>
-        <div class="presets" id="agi-presets" role="group" aria-label="Forecast presets"></div>
-      </div>
-      <div class="scn-opts">
-        <div class="ctl">
-          <span class="ctl-label" id="adopt-label">How fast do employers act?</span>
-          <div class="seg seg-inv" role="radiogroup" aria-labelledby="adopt-label" aria-describedby="adopt-help" id="adopt">
-            <button type="button" role="radio" data-v="0.5">Fast</button>
-            <button type="button" role="radio" data-v="1" aria-checked="true">Normal</button>
-            <button type="button" role="radio" data-v="1.75">Slow</button>
-          </div>
-          <p class="ctl-help" id="adopt-help">The years between “a machine can do it” and “the work is actually replaced”: rules, licensing, liability, unions, habit.</p>
-        </div>
-        <div class="ctl">
-          <span class="ctl-label" id="signals-label">Use tracked evidence?</span>
-          <div class="seg seg-inv" role="radiogroup" aria-labelledby="signals-label" aria-describedby="signals-help" id="signals-toggle">
-            <button type="button" role="radio" data-v="on" aria-checked="true">Included</button>
-            <button type="button" role="radio" data-v="off">Baseline only</button>
-          </div>
-          <p class="ctl-help" id="signals-help">Results of AI tests on real professional work, plus industry news, from the industry tracker below.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Compact bar that follows you down the page -->
-  <div class="minibar" id="minibar" role="region" aria-label="Scenario, compact" hidden>
-    <div class="wrap minibar-inner">
-      <label class="mini-label" for="mini-agi">AGI</label>
-      <output class="mini-year" id="mini-out" for="mini-agi">2030</output>
-      <input type="range" id="mini-agi" min="2027" max="2070" step="1" value="2030">
-      <label class="visually-hidden" for="mini-preset">Forecast preset</label>
-      <select id="mini-preset" class="mini-select"></select>
-      <a class="mini-more" href="#scenario" id="mini-summary">Normal adoption · evidence on</a>
-    </div>
-  </div>
-
   <main id="main">
     <div class="wrap print-only"><p class="print-scenario" id="print-scenario"></p></div>
-
-    <section class="wrap block findings" id="findings" aria-labelledby="findings-h">
-      <header class="sec-head">
-        <p class="eyebrow">By the numbers</p>
-        <h2 id="findings-h">Six numbers to know</h2>
-        <p class="sec-dek" id="findings-dek">Each number is computed live for the scenario above. Copy any of them with its source.</p>
-      </header>
-      <div class="findings-grid" id="findings-grid"></div>
-    </section>
 
     <section class="wrap block" id="your-job" aria-labelledby="job-h">
       <header class="sec-head">
@@ -143,29 +86,71 @@
       <div id="job-card" class="job-card"></div>
     </section>
 
-    <section class="wrap block" id="doneness" aria-labelledby="doneness-h">
+    <section class="wrap block findings" id="findings" aria-labelledby="findings-h">
       <header class="sec-head">
-        <p class="eyebrow"><span class="sec-num">02</span> How cooked is America</p>
-        <h2 id="doneness-h">How cooked US work is today</h2>
-        <p class="sec-dek" id="doneness-dek">The curve shows where US jobs sit on the doneness scale. Each dot is a job category; click one to open its sub-groups and then single jobs.</p>
+        <p class="eyebrow">By the numbers</p>
+        <h2 id="findings-h">Six numbers to know</h2>
+        <p class="sec-dek" id="findings-dek">Each number is computed live for the scenario above. Copy any of them with its source.</p>
       </header>
-      <div class="chart-toolbar">
-        <div class="seg" role="radiogroup" aria-label="Year" id="doneness-year"></div>
-        <div class="seg" role="radiogroup" aria-label="Measure" id="doneness-measure">
-          <button type="button" role="radio" data-v="tech" aria-checked="true">What machines could do</button>
-          <button type="button" role="radio" data-v="real">What's actually replaced</button>
-        </div>
-        <nav class="crumbs" id="doneness-crumbs" aria-label="Drill-down path"></nav>
-      </div>
-      <figure class="plate">
-        <div class="chart" id="doneness-chart"></div>
-        <details class="table-view"><summary>Show as a table</summary><div id="doneness-table"></div></details>
-      </figure>
+      <div class="findings-grid" id="findings-grid"></div>
     </section>
+
+    <section class="scenario" id="scenario" aria-labelledby="scenario-title">
+      <div class="wrap scn">
+        <div class="scn-head">
+          <p class="eyebrow eyebrow-inv">Don't like these numbers?</p>
+          <h2 class="scn-title" id="scenario-title"><label for="agi-year">When does AGI arrive?</label></h2>
+          <p class="scn-help">AGI means AI that can do any task a remote worker can. Nobody knows when it comes, so every number on this page hangs on the year you pick. Think the forecasters are wrong? <strong>Drag to change the future,</strong> or choose a forecast.</p>
+        </div>
+        <div class="scn-main">
+          <div class="scn-readout">
+            <output id="agi-out" for="agi-year">2030</output>
+            <span class="scn-name" id="agi-name">Metaculus community forecast</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="agi-year" min="2027" max="2070" step="1" value="2030" aria-describedby="agi-name">
+            <div class="range-ticks" id="agi-ticks" aria-hidden="true"></div>
+            <div class="range-ends" aria-hidden="true"><span>2027 · sooner</span><span>later · 2070</span></div>
+          </div>
+          <div class="presets" id="agi-presets" role="group" aria-label="Forecast presets"></div>
+        </div>
+        <div class="scn-opts">
+          <div class="ctl">
+            <span class="ctl-label" id="adopt-label">How fast do employers act?</span>
+            <div class="seg seg-inv" role="radiogroup" aria-labelledby="adopt-label" aria-describedby="adopt-help" id="adopt">
+              <button type="button" role="radio" data-v="0.5">Fast</button>
+              <button type="button" role="radio" data-v="1" aria-checked="true">Normal</button>
+              <button type="button" role="radio" data-v="1.75">Slow</button>
+            </div>
+            <p class="ctl-help" id="adopt-help">The years between “a machine can do it” and “the work is actually replaced”: rules, licensing, liability, unions, habit.</p>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="signals-label">Use tracked evidence?</span>
+            <div class="seg seg-inv" role="radiogroup" aria-labelledby="signals-label" aria-describedby="signals-help" id="signals-toggle">
+              <button type="button" role="radio" data-v="on" aria-checked="true">Included</button>
+              <button type="button" role="radio" data-v="off">Baseline only</button>
+            </div>
+            <p class="ctl-help" id="signals-help">Results of AI tests on real professional work, plus industry news, from the industry tracker below.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact bar that follows you down the page -->
+    <div class="minibar" id="minibar" role="region" aria-label="Scenario, compact" hidden>
+      <div class="wrap minibar-inner">
+        <label class="mini-label" for="mini-agi">AGI</label>
+        <output class="mini-year" id="mini-out" for="mini-agi">2030</output>
+        <input type="range" id="mini-agi" min="2027" max="2070" step="1" value="2030">
+        <label class="visually-hidden" for="mini-preset">Forecast preset</label>
+        <select id="mini-preset" class="mini-select"></select>
+        <a class="mini-more" href="#scenario" id="mini-summary">Normal adoption · evidence on</a>
+      </div>
+    </div>
 
     <section class="wrap block" id="countdown" aria-labelledby="countdown-h">
       <header class="sec-head">
-        <p class="eyebrow"><span class="sec-num">03</span> Countdown</p>
+        <p class="eyebrow"><span class="sec-num">02</span> Countdown</p>
         <h2 id="countdown-h">Desk jobs cook first; hands-on jobs last</h2>
         <p class="sec-dek" id="countdown-dek">Each bar runs from the year half a category's work is automated to the year it is fully cooked.</p>
       </header>
@@ -181,6 +166,15 @@
         <div class="chart" id="aggregate-chart"></div>
         <details class="table-view"><summary>Show as a table</summary><div id="aggregate-table"></div></details>
       </figure>
+    </section>
+
+    <section class="wrap block" id="evidence" aria-labelledby="evidence-h">
+      <header class="sec-head">
+        <p class="eyebrow"><span class="sec-num">03</span> Already happening</p>
+        <h2 id="evidence-h">The first effects are showing up in jobs data</h2>
+        <p class="sec-dek" id="evidence-dek">Studies, data releases and company actions on AI and work, newest first.</p>
+      </header>
+      <div id="evidence-list" class="evidence"></div>
     </section>
 
     <section class="wrap block" id="tracker" aria-labelledby="tracker-h">
@@ -232,9 +226,29 @@
       </details>
     </section>
 
+    <section class="wrap block" id="doneness" aria-labelledby="doneness-h">
+      <header class="sec-head">
+        <p class="eyebrow"><span class="sec-num">06</span> How cooked is America</p>
+        <h2 id="doneness-h">How cooked US work is today</h2>
+        <p class="sec-dek" id="doneness-dek">The curve shows where US jobs sit on the doneness scale. Each dot is a job category; click one to open its sub-groups and then single jobs.</p>
+      </header>
+      <div class="chart-toolbar">
+        <div class="seg" role="radiogroup" aria-label="Year" id="doneness-year"></div>
+        <div class="seg" role="radiogroup" aria-label="Measure" id="doneness-measure">
+          <button type="button" role="radio" data-v="tech" aria-checked="true">What machines could do</button>
+          <button type="button" role="radio" data-v="real">What's actually replaced</button>
+        </div>
+        <nav class="crumbs" id="doneness-crumbs" aria-label="Drill-down path"></nav>
+      </div>
+      <figure class="plate">
+        <div class="chart" id="doneness-chart"></div>
+        <details class="table-view"><summary>Show as a table</summary><div id="doneness-table"></div></details>
+      </figure>
+    </section>
+
     <section class="wrap block" id="singularity" aria-labelledby="singularity-h">
       <header class="sec-head">
-        <p class="eyebrow"><span class="sec-num">06</span> The AGI clock</p>
+        <p class="eyebrow"><span class="sec-num">07</span> The AGI clock</p>
         <h2 id="singularity-h">When forecasters expect AGI</h2>
         <p class="sec-dek" id="singularity-dek">Published forecasts of when AGI, superintelligence or the singularity arrives. Click any AGI forecast to make it your scenario.</p>
       </header>
@@ -256,15 +270,6 @@
       <h3 class="list-title">Frontier AI tests, best score so far</h3>
       <p class="sec-dek small">From Epoch AI and the test owners. GDPval and the Remote Labor Index grade real, paid professional work.</p>
       <div id="bench-grid" class="bench-grid"></div>
-    </section>
-
-    <section class="wrap block" id="evidence" aria-labelledby="evidence-h">
-      <header class="sec-head">
-        <p class="eyebrow"><span class="sec-num">07</span> Already happening</p>
-        <h2 id="evidence-h">The first effects are showing up in jobs data</h2>
-        <p class="sec-dek" id="evidence-dek">Studies, data releases and company actions on AI and work, newest first.</p>
-      </header>
-      <div id="evidence-list" class="evidence"></div>
     </section>
 
     <section class="wrap block method" id="method" aria-labelledby="method-h">
@@ -331,6 +336,7 @@
       </div>
       <p class="credit">Inspired by the viral “How cooked is your job by AI?” chart (@LearningToan), built on Microsoft's AI applicability data. Cooked Monitor extends it to all 832 BLS occupations, adds robots, and turns a snapshot into a timeline.</p>
     </section>
+
   </main>
 
   <footer class="foot">

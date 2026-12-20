@@ -11,9 +11,10 @@ permissions:
   pages: write
   id-token: write
 
+# PR checks never cancel a deploy from main; a newer deploy waits for the current one.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -29,7 +30,7 @@ jobs:
       - name: Validate tracker data
         run: python3 scripts/track.py validate
       - name: Model tests
-        run: node --test tests/
+        run: node --test tests/*.test.mjs
 
   deploy:
     needs: test

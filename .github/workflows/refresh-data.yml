@@ -24,7 +24,7 @@ jobs:
           node-version: 22
       - run: ./scripts/fetch_data.sh
       - run: python3 scripts/build_data.py
-      - run: node --test tests/
+      - run: node --test tests/*.test.mjs
       - uses: peter-evans/create-pull-request@v7
         with:
           title: "data: refresh source datasets"
