@@ -219,6 +219,7 @@ function renderDetail(ctx, stats, info) {
     ? [`On average AI reaches `, el('strong', {}, `${pct(i.par)} of expert level`), ` on the ${i.ws.length} test${i.ws.length > 1 ? 's' : ''} marked “drives the model”, so the model treats `,
       el('strong', {}, pct(Math.min(T.AUTO_AT_PARITY, Math.max(T.AUTO_MIN, T.AUTO_AT_PARITY * i.par)))), ' of this industry\'s AI-exposed work as automatable today, instead of the default 50%. Tests that list specific jobs apply to those jobs.']
     : ['None of these tests grades AI on finished professional work yet, so the model uses its default: half of AI-exposed work counts as automatable today.'];
+  if (!state.useSignals) autoNote.push(' Evidence is switched off in your settings, so the rest of the page uses the defaults; this file shows what the evidence would change.');
   const list = el('ul', { class: 'bench-list' });
   const benchShown = showAllBench ? benches : benches.slice(0, 5);
   for (const d of benchShown) list.append(benchRow(d));
@@ -392,7 +393,9 @@ export function renderJobPreview(cardRoot, occ, ctx) {
   const box = el('section', { class: 'job-preview', 'aria-label': `${ind.label} preview` },
     el('p', { class: 'eyebrow' }, `Preview from the industry tracker: ${ind.label}`),
     adj && adj.auto != null
-      ? el('p', { class: 'say' }, `Tests of AI on real work in this field put it at about ${pct(adj.auto / T.AUTO_AT_PARITY)} of expert level, so the model treats ${pct(adj.auto)} of this job's AI-exposed tasks as automatable today, instead of the default 50%.`)
+      ? el('p', { class: 'say' }, ctx.state.useSignals
+        ? `Tests of AI on real work in this field put it at about ${pct(adj.auto / T.AUTO_AT_PARITY)} of expert level, so the model treats ${pct(adj.auto)} of this job's AI-exposed tasks as automatable today, instead of the default 50%.`
+        : `Evidence is switched off, so this job uses the default: 50% of its AI-exposed tasks count as automatable today. With evidence on, tests of AI on real work in this field (about ${pct(adj.auto / T.AUTO_AT_PARITY)} of expert level) would make it ${pct(adj.auto)}.`)
       : el('p', { class: 'say' }, 'No test of AI on finished work in this field yet; the model uses its default.'),
     benches.length ? el('ul', {}, benches.map(b => {
       const best = T.bestAsOf(b);

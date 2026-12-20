@@ -152,7 +152,7 @@ export function renderFindings(ctx, S) {
       tier: 'burnt', big: big(yr(S.medFC)),
       say: 'is the year the typical US job is fully cooked: 80% of its work automated.',
       q: `The typical US job will be fully cooked, with 80% of its work automated, by ${yr(S.medFC)}, ${scen}.`,
-      note: `Middle job of 832 occupations, weighted by how many people do each. ${upperFirst(scen)}.`,
+      note: `Middle job of ${ctx.occupations.length} occupations, weighted by how many people do each. ${upperFirst(scen)}.`,
     },
     {
       tier: 'well-done', big: S.fc2035 >= 1 ? splitWords(jobsWords(S.fc2035)) : big('None'),
@@ -163,7 +163,7 @@ export function renderFindings(ctx, S) {
     {
       tier: M.tierOf(S.atAgi).key, big: big(pct(S.atAgi)),
       say: atAgiSay,
-      q: `${pct(S.atAgi)} of US work will actually be automated by the time AGI arrives in ${state.agiYear}, ${scen}.`,
+      q: `${upperFirst(scen)}, ${pct(S.atAgi)} of US work will ${S.atAgi < 0.4 ? 'actually' : 'already'} be automated by the time it arrives.`,
       note: `${upperFirst(scen)}.`,
     },
     {
