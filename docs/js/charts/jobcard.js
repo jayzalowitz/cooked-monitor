@@ -1,138 +1,204 @@
-// Job card: one occupation's doneness, timeline curves and source scores.
-import { TIER_COLORS, TIER_INK, INK, SERIES, svgIn, chartWidth, showTip, hideTip, el, pct, yr, jobsK, usd } from '../util.js';
+// Job card: one occupation's doneness, timeline and the evidence behind it.
+import {
+  TIER_INK, SERIES, ACCENT, INK, PLATE, svgIn, chartWidth, showTip, hideTip, el, pct, yr, jobsK, usd,
+  copyButton, quote, donenessStrip, tierColor, isNarrow, shortTitle, lowerFirst, upperFirst,
+} from '../util.js';
 const d3 = window.d3;
 
+const ordinal = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`; };
 const SOURCES = [
-  { key: 'beta', label: 'OpenAI/UPenn LLM exposure (β)', href: 'https://arxiv.org/abs/2303.10130', max: 1 },
-  { key: 'ms', label: 'Microsoft AI applicability', href: 'https://arxiv.org/abs/2507.07935', max: 0.5 },
-  { key: 'aei', label: 'Anthropic observed exposure', href: 'https://huggingface.co/datasets/Anthropic/EconomicIndex', max: 0.75 },
-  { key: 'aioe', label: 'Felten AIOE (percentile)', href: 'https://github.com/AIOE-Data/AIOE', max: 1 },
-  { key: 'fo', label: 'Frey & Osborne 2013 P(computerisation)', href: 'https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment', max: 1 },
-  { key: 'phys', label: 'Physical share of tasks (O*NET)', href: 'https://github.com/microsoft/working-with-ai', max: 1 },
+  { key: 'beta', label: 'Tasks an AI chatbot plus tools could speed up', src: 'OpenAI & University of Pennsylvania, 2023', href: 'https://arxiv.org/abs/2303.10130', fmt: v => pct(v), bar: v => v },
+  { key: 'ms', label: 'How much people use Copilot for this work', src: 'Microsoft Research, 2025 (score; highest jobs ≈ 0.5)', href: 'https://arxiv.org/abs/2507.07935', fmt: v => v.toFixed(2), bar: v => v / 0.5 },
+  { key: 'aei', label: 'Tasks seen in real Claude conversations', src: 'Anthropic Economic Index, 2026', href: 'https://huggingface.co/datasets/Anthropic/EconomicIndex', fmt: v => pct(v), bar: v => v },
+  { key: 'aioe', label: 'AI exposure compared with all jobs', src: 'Felten, Raj & Seamans (percentile)', href: 'https://github.com/AIOE-Data/AIOE', fmt: v => ordinal(Math.round(v * 100)), bar: v => v },
+  { key: 'fo', label: '2013 odds this job gets computerised', src: 'Frey & Osborne, 2013', href: 'https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment', fmt: v => pct(v), bar: v => v },
+  { key: 'phys', label: 'Share of the tasks that are physical', src: 'O*NET, classified by Microsoft Research', href: 'https://github.com/microsoft/working-with-ai', fmt: v => pct(v), bar: v => v },
 ];
+
+/** The shareable one-sentence summary (plain text) for a job. */
+export function jobSentence(o, r, ctx) {
+  const name = shortTitle(o.title);
+  let s = `${name}: ${pct(r.techNow)} of the work is automatable today.`;
+  if (r.wellDone != null) s += ` Half of the job will actually be automated by ${yr(r.wellDone)}`;
+  else s += ' Less than half of the job is ever automated';
+  if (r.fullyCooked != null) s += `, and it will be fully cooked, 80% automated, by ${yr(r.fullyCooked)}`;
+  else if (o.hp >= 0.2) s += `${r.wellDone != null ? ', but the job never fully cooks' : ''}: people insist a human does at least ${pct(o.hp)} of it`;
+  else s += ', and it is not fully cooked before 2100';
+  return `${s}, ${ctx.scenarioPhrase()}.`;
+}
 
 export function renderJobCard(box, o, ctx) {
   const { M, domains, groupBy, results, state } = ctx;
   const p = ctx.params();
   const r = results.get(o.soc);
   const dom = domains[o.dom] || domains.general;
-  const tierKey = r.tierNow.key;
+  const tier = r.tierNow;
+  const atAgi = M.techShare(o, dom, state.agiYear, p);
+  const url = () => ctx.shareURL({ job: o.soc }, 'your-job');
+  const sentence = () => jobSentence(o, results.get(o.soc), ctx);
 
-  const badge = el('span', { class: `badge${TIER_INK[tierKey] ? ' light' : ''}`, style: `background:${TIER_COLORS[tierKey]}` },
-    `${r.tierNow.label} today · ${pct(r.techNow)}`);
+  const badge = el('span', { class: `badge${TIER_INK[tier.key] ? ' light' : ''}`, style: `background:${tierColor(tier.key)}` }, `${tier.label} today`);
 
-  const lagYrs = (o.lag * p.adoption).toFixed(1).replace(/\.0$/, '');
-  const robotY50 = M.robotY50(dom, p);
-  const why = [
-    `${pct(1 - o.phys)} of the tasks are cognitive (screen, paper, talk) and ${pct(o.phys)} are physical.`,
-    `AI exposure of the cognitive work today: ${pct(r.cogNow)}. About half of the exposed tasks can be fully done by AI now, and the rest get there as AI approaches AGI (${state.agiYear}).`,
-    `Robot domain: ${dom.label}. About ${pct(dom.readiness_2026)} of these physical tasks are robot-ready today, reaching 50% around ${Math.round(robotY50)}${robotY50 < dom.y50 ? ' (pulled forward by AGI)' : ''}.`,
-    `Adoption lag: ${lagYrs} years from "technically possible" to "actually replaced" (regulation, licensing, liability, procurement).`,
-    o.hp >= 0.2 ? `Human premium: ${pct(o.hp)} of the work stays human by preference or law${o.why ? ` (${o.why})` : ''}.` : null,
-    o.chg != null ? `BLS projected ${o.chg >= 0 ? '+' : ''}${o.chg}% employment change for 2022–32 (made before the AI boom).` : null,
-  ].filter(Boolean);
+  // summary with emphasis on the numbers
+  const b = t => el('strong', {}, t);
+  const sum = [el('strong', {}, shortTitle(o.title)), ': ', b(pct(r.techNow)), ' of the work is automatable today. '];
+  if (r.wellDone != null) sum.push('Half of the job will actually be automated by ', b(yr(r.wellDone)));
+  else sum.push('Less than half of the job is ever automated');
+  if (r.fullyCooked != null) sum.push(', and it will be ', el('mark', {}, 'fully cooked'), ', 80% automated, by ', b(yr(r.fullyCooked)), '.');
+  else if (o.hp >= 0.2) sum.push(r.wellDone != null ? ', but the job never fully cooks' : '', `: people insist a human does at least ${pct(o.hp)} of it.`);
+  else sum.push(', and it is not fully cooked before 2100.');
 
-  const stats = el('div', { class: 'job-stats' },
-    stat('Technically automatable today', pct(r.techNow), `AI exposure ${pct(o.x)} · robots ${pct(r.robotNow)}`),
-    stat('Well done (50% replaced)', yr(r.wellDone), r.wellDone ? `${Math.max(0, Math.round(r.wellDone - M.NOW))} years from now` : 'human floor'),
-    stat('Fully cooked (job gone)', yr(r.fullyCooked), r.fullyCooked ? `${Math.max(0, Math.round(r.fullyCooked - M.NOW))} years from now` : 'human premium keeps >20%'),
-    stat('Workers (2022)', jobsK(o.emp), `median pay ${usd(o.wage)}`),
+  const yearsFrom = t => { const n = Math.round(t - M.NOW); return n <= 0 ? 'already' : `in ${n} year${n === 1 ? '' : 's'}`; };
+  const stats = el('div', { class: 'jc-stats' },
+    stat('Automatable today', pct(r.techNow), null, `AI: ${pct(r.cogNow)} of desk work · robots: ${pct(r.robotNow)} of physical work`),
+    stat('Half automated', yr(r.wellDone), r.wellDone != null ? tierColor('medium') : null, r.wellDone != null ? yearsFrom(r.wellDone) : 'too much stays human'),
+    stat('Fully cooked', yr(r.fullyCooked), r.fullyCooked != null ? tierColor('burnt') : null, r.fullyCooked != null ? yearsFrom(r.fullyCooked) : o.hp >= 0.2 ? `${pct(o.hp)} stays human` : 'not before 2100'),
+    stat('Workers', jobsK(o.emp), null, `median pay ${usd(o.wage)} a year`),
   );
 
-  const chartBox = el('div', { class: 'chart' });
-  const scores = el('table', { class: 'scorelist' });
+  const lagYrs = (Math.max(0.5, o.lag + (o.lagAdd || 0)) * p.adoption).toFixed(1).replace(/\.0$/, '');
+  const robotY50 = M.robotY50(dom, p);
+  const autoShare = o.auto != null ? `Tests of AI on real work in this field suggest ${pct(o.auto)}` : 'About half';
+  const why = [
+    `${pct(1 - o.phys)} of the tasks happen at a desk, on a screen or in conversation; ${pct(o.phys)} are physical.`,
+    `AI can already help with ${pct(r.cogNow)} of the desk work. ${autoShare} of that can be handed over completely today; the rest follows as AI approaches AGI in ${state.agiYear}.`,
+    o.phys >= 0.03 ? `The physical tasks are ${lowerFirst(String(dom.label).replace(/\s*\(.*\)\s*/, '').replace(/\s+work$/i, ''))} work. Robots can do about ${pct(r.robotNow)} of that today and half around ${Math.round(robotY50)}${robotY50 < dom.y50 - 0.5 ? ', pulled forward by AGI' : ''}.` : null,
+    `Adoption lag: about ${lagYrs} years from “a machine can do it” to “the work is actually replaced” (rules, licensing, liability, purchasing).`,
+    o.hp >= 0.2 ? `People or the law insist a human does ${pct(o.hp)} of this work${o.why ? ` (${lowerFirst(o.why)})` : ''}, so it never fully cooks.` : null,
+    o.chg != null ? `Before the AI boom, the Bureau of Labor Statistics projected ${o.chg >= 0 ? '+' : ''}${o.chg}% employment change for 2022–32.` : null,
+  ].filter(Boolean);
+
+  const scores = el('ul', { class: 'research' });
   for (const s of SOURCES) {
     const v = o[s.key];
-    const w = v == null ? 0 : Math.min(1, v / s.max);
-    scores.append(el('tr', {},
-      el('td', { style: 'width:52%' }, el('a', { href: s.href, target: '_blank', rel: 'noopener' }, s.label)),
-      el('td', {}, el('div', { class: 'bar' }, el('span', { style: `width:${w * 100}%` }))),
-      el('td', { class: 'num' }, v == null ? 'n/a' : s.max === 1 ? pct(v) : v.toFixed(2))));
+    const w = v == null ? 0 : Math.max(0, Math.min(1, s.bar(v)));
+    scores.append(el('li', {},
+      el('a', { class: 'r-label', href: s.href, target: '_blank', rel: 'noopener' }, s.label),
+      el('span', { class: 'r-src' }, s.src),
+      el('span', { class: 'r-val' },
+        el('span', { class: 'bar', 'aria-hidden': 'true' }, el('span', { style: `width:${w * 100}%` })),
+        el('span', { class: 'num' }, v == null ? 'n/a' : s.fmt(v)))));
   }
 
-  const share = el('button', { class: 'chip', type: 'button', onclick: async () => {
-    try { await navigator.clipboard.writeText(location.href); share.textContent = 'Link copied'; } catch { share.textContent = location.href; }
-  } }, 'Copy link to this result');
+  const chartBox = el('div', { class: 'chart' });
+  const strip = donenessStrip(M.TIERS, {
+    size: 'sm',
+    markers: [
+      { v: r.techNow, label: 'Today', value: pct(r.techNow) },
+      { v: atAgi, label: `When AGI arrives (${state.agiYear})`, value: pct(atAgi), hollow: true },
+    ],
+  });
 
-  box.replaceChildren(el('div', { class: 'card' },
-    el('div', { class: 'job-head' },
-      el('div', {}, el('h3', {}, o.title),
-        el('div', { class: 'soc' }, `SOC ${o.soc} · ${groupBy[o.major].title} · typical entry: ${o.edu || 'n/a'}`)),
-      el('div', {}, badge)),
-    stats,
-    el('div', { class: 'job-grid' },
-      el('div', {}, chartBox),
+  box.replaceChildren(el('article', { class: 'jc', 'aria-labelledby': 'jc-title' },
+    el('div', { class: 'jc-top' },
       el('div', {},
-        el('ul', { class: 'why' }, why.map(w => el('li', {}, w))),
-        el('h3', { style: 'margin-top:12px' }, 'What the source datasets say'),
-        scores, el('p', {}, share))),
+        el('p', { class: 'jc-eyebrow' }, groupBy[o.major].title, ' · ', el('span', { class: 'code' }, `SOC ${o.soc}`), o.edu ? ` · usually needs: ${lowerFirst(o.edu)}` : ''),
+        el('h3', { class: 'jc-title', id: 'jc-title' }, o.title)),
+      badge,
+      el('p', { class: 'jc-summary' }, ...sum),
+      el('p', { class: 'jc-assume' }, `${upperFirst(ctx.scenarioPhrase())}. Change it in the scenario panel above.`),
+      el('div', { class: 'actions' },
+        copyButton(() => quote(sentence(), url()), { label: 'Copy this summary', title: 'Copies the sentence, its source and a link' }),
+        copyButton(url, { label: 'Copy link to this job', iconName: 'link', toastMsg: 'Link copied' }))),
+    el('div', { class: 'jc-strip' },
+      el('p', { class: 'fig-note', style: 'margin:0 0 4px' }, 'How cooked: the share of this job\'s work machines could do'), strip),
+    stats,
+    el('div', { class: 'jc-body' },
+      el('div', {}, el('h4', {}, 'When the work goes'), chartBox),
+      el('div', {},
+        el('h4', {}, 'Why it scores this way'),
+        el('ul', { class: 'why' }, why.map(w => el('li', {}, w))))),
+    el('section', { class: 'jc-research', 'aria-label': 'What the research says' },
+      el('h4', {}, 'What the research says about this job'),
+      scores),
   ));
 
   drawCurves(chartBox, o, dom, r, ctx);
 }
 
-function stat(k, v, s) {
-  return el('div', {}, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v), el('div', { class: 's' }, s));
+function stat(k, v, dot, s) {
+  return el('div', { class: 'jc-stat' }, el('div', { class: 'k' }, k),
+    el('div', { class: 'v' }, dot ? el('span', { class: 'mk', style: `background:${dot}`, 'aria-hidden': 'true' }) : null, v),
+    el('div', { class: 's' }, s));
 }
 
 function drawCurves(box, o, dom, r, ctx) {
   const { M, state } = ctx;
   const p = ctx.params();
-  const W = Math.max(320, chartWidth(box, 620)), H = 280;
-  const m = { t: 18, r: 18, b: 30, l: 42 };
-  const svg = svgIn(box, W, H).attr('aria-label', `Automation timeline for ${o.title}`);
-  const x = d3.scaleLinear([2022, 2060], [m.l, W - m.r]);
+  const W = chartWidth(box, 620);
+  const narrow = isNarrow(W);
+  const H = narrow ? 250 : 300;
+  const m = { t: 22, r: narrow ? 10 : 16, b: 28, l: narrow ? 46 : 52 };
+  const x0 = 2022, x1 = narrow ? 2055 : 2060;
+  const svg = svgIn(box, W, H).attr('aria-label', `Timeline for ${o.title}: what machines could do and what is actually replaced, ${x0} to ${x1}`);
+  const x = d3.scaleLinear([x0, x1], [m.l, W - m.r]);
   const y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
-  const ts = d3.range(2022, 2060.01, 0.25);
+  const ts = d3.range(x0, x1 + 0.01, 0.25);
   const tech = ts.map(t => ({ t, v: M.techShare(o, dom, t, p) }));
   const real = ts.map(t => ({ t, v: M.realisedShare(o, dom, t, p) }));
 
+  // doneness scale along the y axis
+  const tiers = M.TIERS.map((t, i) => ({ ...t, max: M.TIERS[i + 1]?.min ?? 1 }));
+  svg.append('g').selectAll('rect').data(tiers).join('rect')
+    .attr('x', m.l - 9).attr('width', 5).attr('y', d => y(d.max) + 1).attr('height', d => Math.max(0, y(d.min) - y(d.max) - 2))
+    .attr('rx', 1.5).attr('fill', d => tierColor(d.key));
   svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
-    .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
-  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(7).tickFormat(d3.format('d')).tickSizeOuter(0));
-  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%')).tickSizeOuter(0));
+    .call(d3.axisLeft(y).tickValues([0.2, 0.4, 0.6, 0.8, 1]).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('g').attr('class', 'axis no-line').attr('transform', `translate(${m.l - 12},0)`)
+    .call(d3.axisLeft(y).tickValues([0, 0.2, 0.4, 0.6, 0.8, 1]).tickFormat(d3.format('.0%')).tickSize(0));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).ticks(narrow ? 4 : 7).tickFormat(d3.format('d')).tickSizeOuter(0));
 
+  // reference lines: the two milestones and the AGI year
   const refH = (v, label) => {
     svg.append('line').attr('class', 'ref-line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v));
-    svg.append('text').attr('class', 'ref-label').attr('x', m.l + 4).attr('y', y(v) - 4).text(label);
+    svg.append('text').attr('class', 'ref-label halo').attr('x', W - m.r).attr('y', y(v) - 5).attr('text-anchor', 'end').text(label);
   };
-  refH(0.5, 'Well done 50%');
-  refH(0.8, 'Fully cooked 80%');
-  const refV = (t, label) => {
-    if (t < 2022 || t > 2060) return;
-    svg.append('line').attr('class', 'ref-line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', m.t).attr('y2', H - m.b);
-    svg.append('text').attr('class', 'ref-label').attr('x', x(t) + 4).attr('y', H - m.b - 6).text(label);
-  };
-  refV(state.agiYear, `AGI ${state.agiYear}`);
+  refH(0.5, 'Half automated · 50%');
+  refH(0.8, 'Fully cooked · 80%');
+  if (state.agiYear >= x0 && state.agiYear <= x1) {
+    const ax = x(state.agiYear);
+    svg.append('line').attr('class', 'ref-line strong').attr('x1', ax).attr('x2', ax).attr('y1', m.t - 8).attr('y2', H - m.b);
+    svg.append('text').attr('class', 'ref-label strong halo').attr('x', ax + 5).attr('y', m.t - 10).text(`AGI ${state.agiYear}`);
+  }
 
   const line = d3.line().x(d => x(d.t)).y(d => y(d.v)).curve(d3.curveMonotoneX);
   svg.append('path').attr('d', d3.area().x(d => x(d.t)).y0(y(0)).y1(d => y(d.v)).curve(d3.curveMonotoneX)(real))
-    .attr('fill', SERIES[1]).attr('fill-opacity', 0.1);
-  svg.append('path').attr('d', line(tech)).attr('fill', 'none').attr('stroke', SERIES[0]).attr('stroke-width', 2);
-  svg.append('path').attr('d', line(real)).attr('fill', 'none').attr('stroke', SERIES[1]).attr('stroke-width', 2);
+    .attr('fill', ACCENT).attr('fill-opacity', 0.1);
+  svg.append('path').attr('d', line(tech)).attr('fill', 'none').attr('stroke', SERIES[0]).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+  svg.append('path').attr('d', line(real)).attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
 
-  for (const [t, c] of [[r.wellDone, '--d-medium'], [r.fullyCooked, '--d-burnt']]) {
-    if (t && t <= 2060) svg.append('circle').attr('cx', x(t)).attr('cy', y(M.realisedShare(o, dom, t, p)))
-      .attr('r', 5).attr('fill', getComputedStyle(document.documentElement).getPropertyValue(c)).attr('stroke', '#fff').attr('stroke-width', 2);
-  }
-  // today marker
-  svg.append('circle').attr('cx', x(M.NOW)).attr('cy', y(r.techNow)).attr('r', 4.5).attr('fill', SERIES[0]).attr('stroke', '#fff').attr('stroke-width', 2);
+  // today marker on the "could do" line
+  svg.append('circle').attr('cx', x(M.NOW)).attr('cy', y(r.techNow)).attr('r', 5).attr('fill', SERIES[0]).attr('stroke', PLATE).attr('stroke-width', 2);
+  svg.append('text').attr('class', 'lbl halo').attr('x', x(M.NOW) - 8).attr('y', y(r.techNow) + 4).attr('text-anchor', 'end')
+    .text(narrow ? pct(r.techNow) : `Today ${pct(r.techNow)}`);
 
-  // legend (2 series)
-  const lg = el('div', { class: 'legend' },
-    el('span', {}, el('span', { class: 'ln', style: `background:${SERIES[0]}` }), 'Technically doable by AI + robots'),
-    el('span', {}, el('span', { class: 'ln', style: `background:${SERIES[1]}` }), 'Actually replaced (after adoption lag)'));
-  box.prepend(lg);
+  // milestones on the "actually replaced" line, labelled directly
+  const ms = [[r.wellDone, 'medium', 'Half'], [r.fullyCooked, 'burnt', 'Fully cooked']].filter(([t]) => t != null && t <= x1);
+  ms.forEach(([t, key, label], i) => {
+    const cx = x(t), cy = y(M.realisedShare(o, dom, t, p));
+    svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 6).attr('fill', tierColor(key)).attr('stroke', PLATE).attr('stroke-width', 2);
+    const right = cx < W - 120;
+    const dy = i === 0 ? 16 : -10;
+    svg.append('text').attr('class', 'lbl lbl-b halo').attr('x', cx + (right ? 9 : -9)).attr('y', cy + dy)
+      .attr('text-anchor', right ? 'start' : 'end').text(`${label} ${yr(t)}`);
+  });
+
+  // legend (two series)
+  box.prepend(el('div', { class: 'legend' },
+    el('span', {}, el('span', { class: 'ln', style: `background:${SERIES[0]}` }), 'What machines could do'),
+    el('span', {}, el('span', { class: 'ln', style: `background:${ACCENT};height:3px` }), 'Actually replaced (after the adoption lag)')));
 
   const cross = svg.append('line').attr('stroke', '#bdb3aa').attr('y1', m.t).attr('y2', H - m.b).attr('opacity', 0);
   svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
     .on('pointermove', e => {
       const [px] = d3.pointer(e);
-      const i = Math.max(0, Math.min(ts.length - 1, Math.round((x.invert(px) - 2022) * 4)));
+      const i = Math.max(0, Math.min(ts.length - 1, Math.round((x.invert(px) - x0) * 4)));
       cross.attr('x1', x(ts[i])).attr('x2', x(ts[i])).attr('opacity', 1);
       showTip(e, [{ text: String(Math.floor(ts[i])), cls: 'tv' },
-        { key: SERIES[0], text: `${pct(tech[i].v)} technically doable` },
-        { key: SERIES[1], text: `${pct(real[i].v)} actually replaced` }]);
+        { key: SERIES[0], text: `${pct(tech[i].v)} machines could do` },
+        { key: ACCENT, text: `${pct(real[i].v)} actually replaced` },
+        { text: `${M.tierOf(real[i].v).label}`, cls: 'tn' }]);
     })
     .on('pointerleave', () => { cross.attr('opacity', 0); hideTip(); });
 }

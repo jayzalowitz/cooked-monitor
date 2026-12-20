@@ -1,12 +1,13 @@
 import * as M from './model.js';
 import * as T from './tracker.js';
 import { renderTracker, renderJobPreview } from './charts/tracker.js';
-import { el, pct, yr, jobsK } from './util.js';
+import { el, pct, jobsK, tierChip, copyButton, quote, pageURL, donenessStrip, shortTitle, SITE } from './util.js';
 import { renderDoneness } from './charts/doneness.js';
 import { renderCountdown, renderAggregate } from './charts/countdown.js';
 import { renderJobCard } from './charts/jobcard.js';
 import { renderRobots } from './charts/robots.js';
 import { renderSingularity, renderEvidence } from './charts/singularity.js';
+import { computeStory, renderHero, renderFindings, scenarioName, scenarioPhrase, scenarioParams, settingsSummary } from './story.js';
 
 const fetchJSON = (path, fallback = null) =>
   fetch(path).then(r => (r.ok ? r.json() : fallback)).catch(() => fallback);
@@ -32,11 +33,13 @@ const industryBy = Object.fromEntries(tracker.industries.map(i => [i.key, i]));
 const groupBy = Object.fromEntries(groups.map(g => [g.code, g]));
 const minorBy = Object.fromEntries(minors.map(m => [m.code, m]));
 
+const AGI_MIN = 2027, AGI_MAX = 2070;
+
 // ------------------------------------------------------------------ state
 const url = new URLSearchParams(location.search);
 const state = {
-  agiYear: +url.get('agi') || scenarios.default || 2030,
-  adoption: +url.get('adopt') || 1,
+  agiYear: clampYear(+url.get('agi') || scenarios.default || 2030),
+  adoption: [0.5, 1, 1.75].includes(+url.get('adopt')) ? +url.get('adopt') : 1,
   job: url.get('job') || '15-1252',
   donenessYear: 'now',
   measure: 'tech',
@@ -45,6 +48,7 @@ const state = {
   useSignals: url.get('signals') !== 'off',
   industry: url.get('ind') || 'legal',
 };
+function clampYear(y) { return Math.round(Math.max(AGI_MIN, Math.min(AGI_MAX, y))); }
 
 function parseDrill(cat) {
   if (!cat) return [];
@@ -57,11 +61,13 @@ const params = () => ({ ...M.DEFAULT_PARAMS, agiYear: state.agiYear, adoption: s
 
 // Results cache: recomputed whenever scenario changes.
 let results = new Map();
+let story = null;
 function compute() {
   occupations = state.useSignals ? adjusted.occs : baseOccupations;
   domains = state.useSignals ? adjusted.doms : baseDomains;
   const p = params();
   results = new Map(occupations.map(o => [o.soc, M.analyse(o, domains, p)]));
+  story = computeStory(ctx);
 }
 
 const ctx = {
@@ -69,55 +75,81 @@ const ctx = {
   baseOccupations, baseDomains, adjusted, trackerAdj,
   get occupations() { return occupations; },
   get domains() { return domains; },
+  get story() { return story; },
   params, get results() { return results; },
-  selectIndustry: key => { state.industry = key; syncURL(); renderTracker(ctx); document.getElementById('tracker').scrollIntoView({ behavior: 'smooth' }); },
-  setAgi: y => { setAgi(y); },
-  selectJob: soc => { state.job = soc; syncURL(); renderJob(); document.getElementById('your-job').scrollIntoView({ behavior: 'smooth' }); },
+  scenarioPhrase: opts => scenarioPhrase(ctx, opts),
+  scenarioName: () => scenarioName(ctx),
+  scenarioParams: extra => scenarioParams(ctx, extra),
+  shareURL: (extra = {}, hash = '') => pageURL(scenarioParams(ctx, extra), hash),
+  selectIndustry: key => {
+    state.industry = key; syncURL(); renderTracker(ctx);
+    document.getElementById('tracker').scrollIntoView({ behavior: smooth() });
+  },
+  setAgi: y => setAgi(y),
+  selectJob: soc => { state.job = soc; syncURL(); renderJob(); document.getElementById('your-job').scrollIntoView({ behavior: smooth() }); },
   rerender: () => renderAll(),
+  rerenderSection: id => { renderSection(id); syncURL(); },
 };
+const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 // --------------------------------------------------------------- controls
 const agiInput = document.getElementById('agi-year');
 const agiOut = document.getElementById('agi-out');
+const agiName = document.getElementById('agi-name');
 const presetBox = document.getElementById('agi-presets');
+const ticks = document.getElementById('agi-ticks');
+const miniInput = document.getElementById('mini-agi');
+const miniOut = document.getElementById('mini-out');
+const miniPreset = document.getElementById('mini-preset');
+const miniSummary = document.getElementById('mini-summary');
+const minibar = document.getElementById('minibar');
+const frac = y => (y - AGI_MIN) / (AGI_MAX - AGI_MIN);
 
 for (const p of scenarios.presets || []) {
   presetBox.append(el('button', {
-    type: 'button', 'data-y': p.year, title: p.note || '',
+    type: 'button', 'data-y': p.year, title: p.note || '', 'aria-pressed': 'false',
     onclick: () => setAgi(p.year),
   }, p.label, el('span', { class: 'py' }, p.year)));
+  ticks.append(el('span', { 'data-y': p.year, style: `left:${(frac(p.year) * 100).toFixed(2)}%` }));
+  miniPreset.append(el('option', { value: p.year }, `${p.label} · ${p.year}`));
 }
+miniPreset.append(el('option', { value: 'custom', disabled: true }, 'Your own year'));
+miniPreset.addEventListener('change', () => { if (miniPreset.value !== 'custom') setAgi(+miniPreset.value); });
 
-function setAgi(y) {
-  state.agiYear = Math.round(Math.max(2027, Math.min(2070, y)));
-  agiInput.value = state.agiYear;
-  scheduleRender();
+function setAgi(y, mode = 'full') {
+  state.agiYear = clampYear(y);
+  syncControls();
+  scheduleRender(mode);
 }
-agiInput.addEventListener('input', () => setAgi(+agiInput.value));
+for (const input of [agiInput, miniInput]) {
+  input.addEventListener('input', () => setAgi(+input.value, 'drag'));
+  input.addEventListener('change', () => setAgi(+input.value, 'full'));
+}
 
 for (const b of document.querySelectorAll('#signals-toggle button')) {
-  b.addEventListener('click', () => { state.useSignals = b.dataset.v === 'on'; scheduleRender(); });
+  b.addEventListener('click', () => { state.useSignals = b.dataset.v === 'on'; syncControls(); scheduleRender(); });
 }
-
 for (const b of document.querySelectorAll('#adopt button')) {
-  b.addEventListener('click', () => {
-    state.adoption = +b.dataset.v;
-    scheduleRender();
-  });
-}
-
-let raf = null;
-function scheduleRender() {
-  if (raf) cancelAnimationFrame(raf);
-  raf = requestAnimationFrame(() => { raf = null; renderAll(); });
+  b.addEventListener('click', () => { state.adoption = +b.dataset.v; syncControls(); scheduleRender(); });
 }
 
 function syncControls() {
-  agiOut.textContent = state.agiYear;
-  agiInput.value = state.agiYear;
-  for (const b of presetBox.querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.y === state.agiYear));
+  const y = state.agiYear;
+  const name = scenarioName(ctx);
+  for (const o of [agiOut, miniOut]) o.textContent = y;
+  agiName.textContent = name;
+  for (const input of [agiInput, miniInput]) {
+    if (+input.value !== y) input.value = y;
+    input.style.setProperty('--fill', `${(frac(y) * 100).toFixed(2)}%`);
+    input.setAttribute('aria-valuetext', `AGI in ${y}: ${name}`);
+  }
+  for (const b of presetBox.querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.y === y));
+  for (const t of ticks.children) t.classList.toggle('on', +t.dataset.y === y);
+  const match = (scenarios.presets || []).some(p => p.year === y);
+  miniPreset.value = match ? String(y) : 'custom';
   for (const b of document.querySelectorAll('#adopt button')) b.setAttribute('aria-checked', String(+b.dataset.v === state.adoption));
   for (const b of document.querySelectorAll('#signals-toggle button')) b.setAttribute('aria-checked', String((b.dataset.v === 'on') === state.useSignals));
+  miniSummary.textContent = settingsSummary(ctx);
 }
 
 function syncURL() {
@@ -132,40 +164,20 @@ function syncURL() {
   history.replaceState(null, '', `${location.pathname}?${q}${location.hash}`);
 }
 
-// ------------------------------------------------------------------ tiles
-function renderTiles() {
-  const p = params();
-  const totalK = occupations.reduce((s, o) => s + (o.emp || 0), 0);
-  const techNow = M.weightedTech(occupations, domains, M.NOW, p);
-  const realNow = M.weightedRealised(occupations, domains, M.NOW, p);
-  const atAgi = M.weightedRealised(occupations, domains, state.agiYear, p);
-  const at2035 = M.weightedRealised(occupations, domains, 2035, p);
-  const medFC = M.weightedMedianYear(occupations.map(o => ({ year: results.get(o.soc).fullyCooked, w: o.emp })));
-  const neverK = occupations.filter(o => results.get(o.soc).fullyCooked == null).reduce((s, o) => s + o.emp, 0);
-
-  const box = document.getElementById('tiles');
-  box.replaceChildren(
-    el('div', { class: 'tile hero' },
-      el('div', { class: 'label' }, `US work actually automated by the time AGI arrives (${state.agiYear})`),
-      el('div', { class: 'value' }, pct(atAgi)),
-      el('div', { class: 'sub' }, `≈ ${jobsK(atAgi * totalK)} full-time-job equivalents of today's ${jobsK(totalK)} jobs. Already replaced today: ${pct(realNow)}.`)),
-    el('div', { class: 'tile' },
-      el('div', { class: 'label' }, 'Technically automatable today'),
-      el('div', { class: 'value' }, pct(techNow)),
-      el('div', { class: 'sub' }, 'share of all US work hours, AI + robots')),
-    el('div', { class: 'tile' },
-      el('div', { class: 'label' }, 'Median US job fully cooked'),
-      el('div', { class: 'value' }, yr(medFC)),
-      el('div', { class: 'sub' }, `by 2035: ${pct(at2035)} automated · ${jobsK(neverK)} jobs never fully cook`)),
-  );
-}
+// The compact bar appears once the full scenario panel has scrolled away.
+minibar.hidden = false;
+new IntersectionObserver(([e]) => {
+  const past = !e.isIntersecting && e.boundingClientRect.top < 0;
+  minibar.classList.toggle('on', past);
+  minibar.toggleAttribute('inert', !past);
+}, { threshold: 0 }).observe(document.getElementById('scenario'));
 
 // ------------------------------------------------------------------ search
 const search = document.getElementById('job-search');
 const list = document.getElementById('job-results');
 let active = -1, matches = [];
 const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ');
-const index = occupations.map(o => ({ o, k: norm(`${o.title} ${o.soc} ${groupBy[o.major].title}`) }));
+const index = baseOccupations.map(o => ({ o, k: norm(`${o.title} ${o.soc} ${groupBy[o.major].title}`) }));
 
 function doSearch() {
   const q = norm(search.value).trim();
@@ -177,13 +189,14 @@ function doSearch() {
   list.replaceChildren(...matches.map((o, i) => {
     const r = results.get(o.soc);
     return el('li', { role: 'option', id: `opt-${i}`, 'aria-selected': String(i === active), onmousedown: e => { e.preventDefault(); pick(o); } },
-      el('span', {}, o.title), el('span', { class: 'meta' }, `${r.tierNow.label} · ${jobsK(o.emp)} jobs`));
+      el('span', {}, o.title), el('span', { class: 'meta' }, tierChip(r.tierNow, r.techNow), `${jobsK(o.emp)} jobs`));
   }));
-  if (!matches.length) list.replaceChildren(el('li', { class: 'meta' }, 'No match. Try a broader word.'));
+  if (!matches.length) list.replaceChildren(el('li', { class: 'meta', role: 'option', 'aria-disabled': 'true' }, 'No match. Try a broader word, like “teacher” or “driver”.'));
   list.hidden = false;
   search.setAttribute('aria-expanded', 'true');
+  if (active >= 0) search.setAttribute('aria-activedescendant', `opt-${active}`); else search.removeAttribute('aria-activedescendant');
 }
-function closeList() { list.hidden = true; active = -1; search.setAttribute('aria-expanded', 'false'); }
+function closeList() { list.hidden = true; active = -1; search.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant'); }
 function pick(o) { closeList(); search.value = o.title; state.job = o.soc; syncURL(); renderJob(); }
 search.addEventListener('input', () => { active = -1; doSearch(); });
 search.addEventListener('keydown', e => {
@@ -195,28 +208,82 @@ search.addEventListener('keydown', e => {
 });
 search.addEventListener('blur', () => setTimeout(closeList, 100));
 
+const QUICK = ['29-1141', '15-1252', '53-3032', '41-2011', '43-4051', '13-2011', '23-1011', '25-2021', '47-2181', '35-2014'];
+const quickBox = document.getElementById('quick-picks');
+quickBox.append(el('span', {}, 'Try:'), ...QUICK.map(soc => baseOccupations.find(o => o.soc === soc)).filter(Boolean)
+  .map(o => el('button', { type: 'button', class: 'chip', onclick: () => { state.job = o.soc; search.value = ''; syncURL(); renderJob(); } }, shortTitle(o.title))));
+
 function renderJob() {
   const o = occupations.find(x => x.soc === state.job) || occupations.find(x => x.soc === '15-1252');
   renderJobCard(document.getElementById('job-card'), o, ctx);
   renderJobPreview(document.getElementById('job-card'), o, ctx);
+  for (const b of quickBox.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.textContent === shortTitle(o.title)));
+}
+
+// ------------------------------------------------------------------ method & cite
+document.getElementById('method-scale').append(donenessStrip(M.TIERS));
+const citeActions = document.getElementById('cite-actions');
+const citeText = document.getElementById('cite-text');
+const citation = () => `${SITE.name} (2026). “How cooked is your job? AI and robot automation timelines for 832 US occupations.” Data as of ${SITE.asOfLong}. Scenario: ${scenarioPhrase(ctx)}. ${ctx.shareURL()}`;
+citeActions.append(el('div', { class: 'actions' }, copyButton(citation, { label: 'Copy citation', toastMsg: 'Citation copied' }),
+  copyButton(() => ctx.shareURL(), { label: 'Copy link to this scenario', iconName: 'link', toastMsg: 'Link copied' })));
+function renderCite() {
+  citeText.textContent = citation();
+  document.getElementById('print-scenario').textContent = `Scenario shown: ${scenarioPhrase(ctx)}. ${SITE.name}, data as of ${SITE.asOfLong}.`;
 }
 
 // ------------------------------------------------------------------ render
-function renderAll() {
+// Visible sections render on every slider tick; the rest catch up when it rests.
+const SECTIONS = {
+  top: () => renderHero(ctx, story),
+  findings: () => renderFindings(ctx, story),
+  'your-job': () => renderJob(),
+  doneness: () => renderDoneness(ctx),
+  countdown: () => { renderCountdown(ctx); renderAggregate(ctx); },
+  tracker: () => renderTracker(ctx),
+  robots: () => renderRobots(ctx),
+  singularity: () => renderSingularity(ctx),
+};
+const visible = new Set();
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (e.isIntersecting) {
+      visible.add(e.target.id);
+      if (dirty.has(e.target.id)) { renderSection(e.target.id); }
+    } else visible.delete(e.target.id);
+  }
+}, { rootMargin: '400px 0px' });
+for (const id of Object.keys(SECTIONS)) { const n = document.getElementById(id); if (n) io.observe(n); }
+
+const dirty = new Set();
+function renderSection(id) { dirty.delete(id); SECTIONS[id](); }
+
+let raf = null, pendingMode = null, idle = null;
+function scheduleRender(mode = 'full') {
+  pendingMode = pendingMode === 'full' || mode === 'full' ? 'full' : 'drag';
+  if (raf) return;
+  raf = requestAnimationFrame(() => { raf = null; const m = pendingMode; pendingMode = null; renderAll(m); });
+}
+
+function renderAll(mode = 'full') {
   compute();
   syncControls();
   syncURL();
-  renderTiles();
-  renderJob();
-  renderTracker(ctx);
-  renderDoneness(ctx);
-  renderCountdown(ctx);
-  renderAggregate(ctx);
-  renderRobots(ctx);
-  renderSingularity(ctx);
+  renderCite();
+  for (const id of Object.keys(SECTIONS)) {
+    if (mode === 'full' || visible.has(id)) renderSection(id);
+    else dirty.add(id);
+  }
+  clearTimeout(idle);
+  if (dirty.size) idle = setTimeout(() => { for (const id of [...dirty]) renderSection(id); }, 350);
 }
 
-renderAll();
+renderAll('full');
 renderEvidence(ctx);
-let rw;
-window.addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(renderAll, 150); });
+document.documentElement.classList.add('ready');
+let rw, lastW = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === lastW) return; // ignore mobile URL-bar height changes
+  lastW = window.innerWidth;
+  clearTimeout(rw); rw = setTimeout(() => renderAll('full'), 150);
+});
