@@ -1,0 +1,52 @@
+{
+  "id": "vals-finance-agent-v1",
+  "name": "Vals AI Finance Agent (v1 / v1.1)",
+  "org": "Vals AI",
+  "industry": "finance",
+  "occupations": [
+    "13-2051",
+    "13-2011"
+  ],
+  "url": "https://www.vals.ai/benchmarks/finance_agent",
+  "description": "537 expert-written financial-analyst research questions answered by an agent using SEC EDGAR search, web search and document tools; final answers graded for accuracy against expert answers by an LLM judge.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2025-04",
+      "system": "OpenAI o3",
+      "score": 0.483,
+      "source_url": "https://the-decoder.com/benchmark-shows-ai-agents-cant-yet-replace-human-analysts-in-finance/",
+      "note": "Launch leaderboard; $3.69 avg cost/query. Paper (arXiv 2508.00828) reports 46.8%."
+    },
+    {
+      "date": "2025-09",
+      "system": "Claude Sonnet 4.5 (Thinking)",
+      "score": 0.5532,
+      "source_url": "https://www.vals.ai/benchmarks/finance_agent_v1",
+      "note": "Archived v1 leaderboard"
+    },
+    {
+      "date": "2025-11",
+      "system": "GPT 5.1",
+      "score": 0.5655,
+      "source_url": "https://www.vals.ai/benchmarks/finance_agent_v1",
+      "note": "Archived v1 leaderboard"
+    },
+    {
+      "date": "2026-02",
+      "system": "Claude Opus 4.6 (Thinking)",
+      "score": 0.6065,
+      "source_url": "https://www.vals.ai/benchmarks/finance_agent_v1",
+      "note": "Archived v1 leaderboard, updated 2026-02-10; v1 archived as saturated"
+    },
+    {
+      "date": "2026-06",
+      "system": "Claude Opus 4.7",
+      "score": 0.6437,
+      "source_url": "https://www.vals.ai/benchmarks/finance_agent",
+      "note": "v1.1 harness (all models re-run); not strictly comparable with v1"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "mle-bench",
+  "name": "MLE-bench (any medal)",
+  "org": "OpenAI",
+  "industry": "software",
+  "occupations": [
+    "15-2051"
+  ],
+  "url": "https://github.com/openai/mle-bench",
+  "description": "75 Kaggle ML-engineering competitions run offline; score = share of competitions where the agent's submission would earn at least a bronze medal against the historical human Kaggle leaderboard.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2024-10",
+      "system": "AIDE + o1-preview",
+      "score": 0.1712,
+      "source_url": "https://github.com/openai/mle-bench"
+    },
+    {
+      "date": "2025-05",
+      "system": "AIRA-dojo + o3",
+      "score": 0.316,
+      "source_url": "https://github.com/openai/mle-bench"
+    },
+    {
+      "date": "2025-07",
+      "system": "Neo multi-agent",
+      "score": 0.3422,
+      "source_url": "https://github.com/openai/mle-bench"
+    },
+    {
+      "date": "2025-10",
+      "system": "Famou-Agent + Gemini 2.5 Pro",
+      "score": 0.4356,
+      "source_url": "https://github.com/openai/mle-bench"
+    },
+    {
+      "date": "2025-11",
+      "system": "Thesis + gpt-5-codex",
+      "score": 0.4844,
+      "source_url": "https://github.com/openai/mle-bench"
+    },
+    {
+      "date": "2025-12",
+      "system": "Famou-Agent 2.0 + Gemini 2.5 Pro",
+      "score": 0.5956,
+      "source_url": "https://github.com/openai/mle-bench"
+    },
+    {
+      "date": "2026-02",
+      "system": "Famou-Agent 2.0 + Gemini 3 Pro",
+      "score": 0.6444,
+      "source_url": "https://github.com/openai/mle-bench",
+      "note": "Leaderboard frozen to new submissions since 2026-04-24; a 0.778 ensemble entry is excluded because it used test-set feedback."
+    }
+  ]
+}

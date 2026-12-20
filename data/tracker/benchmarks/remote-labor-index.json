@@ -1,0 +1,69 @@
+{
+  "id": "remote-labor-index",
+  "name": "Remote Labor Index (RLI)",
+  "org": "Scale AI + Center for AI Safety",
+  "industry": "creative_media",
+  "occupations": [
+    "27-1024",
+    "27-4032",
+    "27-4011",
+    "27-1014",
+    "15-1255",
+    "17-1011"
+  ],
+  "url": "https://scale.com/leaderboard/rli",
+  "description": "240 real paid Upwork freelance projects (~$144k total value; 230 scored) across 23 domains (design, video/animation, audio, 3D/CAD, game dev, reports, data); human evaluators judge whether the AI deliverable would be accepted by a reasonable client as equal or better than the professional's. Score = automation rate. Cross-industry; filed under creative_media because most projects are design/media work.",
+  "unit": "fraction",
+  "human_baseline": 1.0,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2025-10",
+      "system": "Manus 1.0 (best at launch)",
+      "score": 0.025,
+      "source_url": "https://arxiv.org/abs/2510.26787v1",
+      "note": "Launch paper: top agent 2.5% automation rate"
+    },
+    {
+      "date": "2026-02",
+      "system": "Claude Opus 4.6 (Cowork)",
+      "score": 0.0417,
+      "source_url": "https://safe.ai/blog/significant-increase-in-digital-labor-automation",
+      "note": "Previous published leader per CAIS; date = model release month"
+    },
+    {
+      "date": "2026-07",
+      "system": "Claude Opus 4.8 (Claude Code)",
+      "score": 0.0833,
+      "source_url": "https://safe.ai/blog/significant-increase-in-digital-labor-automation",
+      "note": "Reported in CAIS post of 2026-07-01; exact eval date not given"
+    },
+    {
+      "date": "2026-07",
+      "system": "GPT-5.5 (Codex)",
+      "score": 0.0625,
+      "source_url": "https://safe.ai/blog/significant-increase-in-digital-labor-automation"
+    },
+    {
+      "date": "2026-07",
+      "system": "Claude Fable 5 (Claude Code)",
+      "score": 0.1583,
+      "source_url": "https://safe.ai/blog/significant-increase-in-digital-labor-automation",
+      "note": "CAIS: frontier more than quadrupled in under eight months"
+    },
+    {
+      "date": "2026-09",
+      "system": "Claude Opus 5.5",
+      "score": 0.2125,
+      "source_url": "https://labs.scale.com/leaderboard/rli",
+      "note": "Leaderboard read 2026-12-20; date = model release month"
+    },
+    {
+      "date": "2026-11",
+      "system": "Claude Fable 5.2",
+      "score": 0.4125,
+      "source_url": "https://labs.scale.com/leaderboard/rli",
+      "note": "Leaderboard 41.25% (CAIS/Anthropic report 41.3%); released ~2026-11-09 per coverage"
+    }
+  ]
+}

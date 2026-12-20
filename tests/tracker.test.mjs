@@ -82,3 +82,17 @@ test('domain-tagged signals only touch that domain within the industry', () => {
   const marine = occupations.find(o => o.dom === 'rail_marine' && T.industryOf(o.soc, industries) === 'transportation');
   assert.equal(adj.occ.get(marine.soc).lagAdd, 0.4);
 });
+
+test('benchmarks pool across an industry; direct ones count double', () => {
+  const t = { industries, signals: [], benchmarks: [
+    { id: 'a', name: 'A', industry: 'finance', unit: 'fraction', work_sample: true, occupations: ['13-2011'], series: [{ date: '2026-01', score: 1 }] },
+    { id: 'b', name: 'B', industry: 'finance', unit: 'fraction', work_sample: true, occupations: ['13-2051'], series: [{ date: '2026-01', score: 0.4 }] },
+  ] };
+  const adj = T.adjustmentsAsOf(t, occupations, Infinity);
+  const near = (x, y) => Math.abs(x - y) < 1e-9;
+  assert.ok(near(adj.occ.get('13-2011').auto, 0.9 * (2 * 1 + 0.4) / 3));
+  assert.ok(near(adj.occ.get('13-2051').auto, 0.9 * (1 + 2 * 0.4) / 3));
+  const other = occupations.find(o => T.industryOf(o.soc, industries) === 'finance' && !['13-2011', '13-2051'].includes(o.soc));
+  assert.ok(near(adj.occ.get(other.soc).auto, 0.9 * 0.7));
+  assert.equal(adj.occ.get('23-1011').auto, null, 'other industries untouched');
+});

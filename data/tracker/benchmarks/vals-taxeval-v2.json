@@ -1,0 +1,30 @@
+{
+  "id": "vals-taxeval-v2",
+  "name": "Vals AI TaxEval v2",
+  "org": "Vals AI",
+  "industry": "finance",
+  "occupations": [
+    "13-2082",
+    "13-2011"
+  ],
+  "url": "https://www.vals.ai/benchmarks/tax_eval_v2",
+  "description": "1,223 hard tax questions written and checked by tax/finance experts (application & compliance, numerical reasoning, recent law changes); final answer correctness graded vs ground truth by an LLM judge.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-04",
+      "system": "Grok 3 Beta",
+      "score": 0.786,
+      "source_url": "https://www.vals.ai/benchmarks/tax_eval_v2-04-15-2025"
+    },
+    {
+      "date": "2026-09",
+      "system": "Muse Spark 1.2",
+      "score": 0.8038,
+      "source_url": "https://www.vals.ai/benchmarks/tax_eval_v2",
+      "note": "Final leaderboard 2026-09-01; archived as saturated. (Original TaxEval v1: o1-preview 83.5% in Nov 2024, different question set.)"
+    }
+  ]
+}

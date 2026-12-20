@@ -1,0 +1,30 @@
+{
+  "id": "apex-management-consulting",
+  "name": "Mercor APEX (AI Productivity Index) - Management Consulting",
+  "org": "Mercor",
+  "industry": "management_business",
+  "occupations": [
+    "13-1111"
+  ],
+  "url": "https://arxiv.org/abs/2509.25721",
+  "description": "Expert-written management-consulting deliverable prompts scored against expert-written pass/fail rubrics by a 3-model LLM jury; score = mean share of rubric criteria met (not full-pass rate).",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2025-08",
+      "system": "GPT-5 (Thinking=High)",
+      "score": 0.648,
+      "source_url": "https://arxiv.org/html/2509.25721v1",
+      "note": "APEX-v1.0"
+    },
+    {
+      "date": "2025-11",
+      "system": "Gemini 3 Pro (High)",
+      "score": 0.64,
+      "source_url": "https://arxiv.org/html/2509.25721v3",
+      "note": "APEX-v1-extended (new/expanded prompt set)"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "swe-bench-verified",
+  "name": "SWE-bench Verified",
+  "org": "Princeton/OpenAI (run by Epoch AI)",
+  "industry": "software",
+  "occupations": [
+    "15-1252",
+    "15-1253",
+    "15-1254",
+    "15-1251"
+  ],
+  "url": "https://epoch.ai/benchmarks/swe-bench-verified",
+  "description": "500 human-validated real GitHub issues from Python repos; the agent must produce a patch that passes the repo's hidden unit tests. Scores are Epoch AI's own runs.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2024-11",
+      "system": "GPT-4o (2024-11-20)",
+      "score": 0.31,
+      "source_url": "https://epoch.ai/benchmarks/swe-bench-verified"
+    },
+    {
+      "date": "2025-02",
+      "system": "Claude 3.7 Sonnet",
+      "score": 0.61,
+      "source_url": "https://epoch.ai/benchmarks/swe-bench-verified"
+    },
+    {
+      "date": "2025-04",
+      "system": "o3 (medium)",
+      "score": 0.623,
+      "source_url": "https://epoch.ai/benchmarks/swe-bench-verified"
+    },
+    {
+      "date": "2025-05",
+      "system": "Claude Opus 4",
+      "score": 0.707,
+      "source_url": "https://epoch.ai/benchmarks/swe-bench-verified"
+    },
+    {
+      "date": "2025-08",
+      "system": "GPT-5 (high)",
+      "score": 0.736,
+      "source_url": "https://epoch.ai/benchmarks/swe-bench-verified"
+    },
+    {
+      "date": "2025-11",
+      "system": "Claude Opus 4.5",
+      "score": 0.767,
+      "source_url": "https://epoch.ai/benchmarks/swe-bench-verified"
+    },
+    {
+      "date": "2026-02",
+      "system": "Claude Opus 4.6",
+      "score": 0.787,
+      "source_url": "https://epoch.ai/benchmarks/swe-bench-verified"
+    },
+    {
+      "date": "2026-04",
+      "system": "Claude Opus 4.7 (max)",
+      "score": 0.835,
+      "source_url": "https://epoch.ai/benchmarks/swe-bench-verified",
+      "note": "Latest frontier in Epoch's dataset (benchmark_data.zip); Epoch has run few newer models as the benchmark nears saturation."
+    }
+  ]
+}

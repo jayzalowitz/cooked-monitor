@@ -1,0 +1,65 @@
+{
+  "id": "gdpval-general-operations-managers",
+  "name": "GDPval: General and Operations Managers",
+  "org": "OpenAI",
+  "industry": "management_business",
+  "occupations": [
+    "11-1021"
+  ],
+  "url": "https://openai.com/index/gdpval/",
+  "description": "Real work deliverables for General and Operations Managers (tasks written by professionals averaging 14 yrs experience) graded blind in pairwise comparison against an expert's deliverable by occupational experts; score = share of comparisons where the model wins or ties.",
+  "unit": "fraction",
+  "human_baseline": 0.5,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2024-05",
+      "system": "GPT-4o",
+      "score": 0.22,
+      "source_url": "https://arxiv.org/pdf/2510.04374",
+      "note": "Win-or-tie rate vs. human expert deliverable, read from bar labels in GDPval paper Fig. 11 (evaluated Sep 2025; date = model release month). Gold subset, ~5 tasks/occupation, wide error bars."
+    },
+    {
+      "date": "2025-04",
+      "system": "o4-mini (high)",
+      "score": 0.49,
+      "source_url": "https://arxiv.org/pdf/2510.04374",
+      "note": "Win-or-tie rate vs. human expert deliverable, read from bar labels in GDPval paper Fig. 11 (evaluated Sep 2025; date = model release month). Gold subset, ~5 tasks/occupation, wide error bars."
+    },
+    {
+      "date": "2025-04",
+      "system": "o3 (high)",
+      "score": 0.51,
+      "source_url": "https://arxiv.org/pdf/2510.04374",
+      "note": "Win-or-tie rate vs. human expert deliverable, read from bar labels in GDPval paper Fig. 11 (evaluated Sep 2025; date = model release month). Gold subset, ~5 tasks/occupation, wide error bars."
+    },
+    {
+      "date": "2025-06",
+      "system": "Gemini 2.5 Pro",
+      "score": 0.4,
+      "source_url": "https://arxiv.org/pdf/2510.04374",
+      "note": "Win-or-tie rate vs. human expert deliverable, read from bar labels in GDPval paper Fig. 11 (evaluated Sep 2025; date = model release month). Gold subset, ~5 tasks/occupation, wide error bars."
+    },
+    {
+      "date": "2025-07",
+      "system": "Grok 4",
+      "score": 0.36,
+      "source_url": "https://arxiv.org/pdf/2510.04374",
+      "note": "Win-or-tie rate vs. human expert deliverable, read from bar labels in GDPval paper Fig. 11 (evaluated Sep 2025; date = model release month). Gold subset, ~5 tasks/occupation, wide error bars."
+    },
+    {
+      "date": "2025-08",
+      "system": "GPT-5 (high)",
+      "score": 0.57,
+      "source_url": "https://arxiv.org/pdf/2510.04374",
+      "note": "Win-or-tie rate vs. human expert deliverable, read from bar labels in GDPval paper Fig. 11 (evaluated Sep 2025; date = model release month). Gold subset, ~5 tasks/occupation, wide error bars."
+    },
+    {
+      "date": "2025-08",
+      "system": "Claude Opus 4.1",
+      "score": 0.67,
+      "source_url": "https://arxiv.org/pdf/2510.04374",
+      "note": "Win-or-tie rate vs. human expert deliverable, read from bar labels in GDPval paper Fig. 11 (evaluated Sep 2025; date = model release month). Gold subset, ~5 tasks/occupation, wide error bars."
+    }
+  ]
+}

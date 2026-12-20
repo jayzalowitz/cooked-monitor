@@ -9,6 +9,8 @@ export const CAPS = { exposure_add: 0.15, lag_add: 3, robot_y50_add: 4 };
 // counts as fully automatable now.
 export const AUTO_AT_PARITY = 0.9;
 export const AUTO_MIN = 0.15;
+/** Benchmarks that test an occupation directly count this many times over. */
+export const OWN_WEIGHT = 2;
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
@@ -53,32 +55,31 @@ export function adjustmentsAsOf(tracker, occupations, asOf = Infinity) {
   const occ = new Map(occupations.map(o => [o.soc, { auto: null, eAdd: 0, lagAdd: 0, evidence: [] }]));
   const dom = new Map();
 
-  // 1) work-sample benchmarks -> automatable-now share
-  const byInd = new Map(), bySoc = new Map();
+  // 1) work-sample benchmarks -> automatable-now share.
+  // Partial pooling: an occupation averages every work-sample benchmark in its
+  // industry, and benchmarks that test that occupation directly count double.
+  // One noisy benchmark can't swing a job on its own.
+  const byInd = new Map();
   for (const b of tracker.benchmarks) {
     if (!b.work_sample) continue;
     const par = parity(b, asOf);
     if (par == null) continue;
-    const entry = { id: b.id, name: b.name, par, w: b.weight || 1 };
-    if (b.occupations && b.occupations.length) {
-      for (const soc of b.occupations) (bySoc.get(soc) || bySoc.set(soc, []).get(soc)).push(entry);
-    }
+    const entry = { id: b.id, name: b.name, par, w: b.weight || 1, socs: new Set(b.occupations || []) };
     (byInd.get(b.industry) || byInd.set(b.industry, []).get(b.industry)).push(entry);
   }
-  // Weighted mean parity (benchmarks may carry a "weight", default 1).
-  const autoFrom = list => {
-    const w = list.reduce((s, e) => s + e.w, 0);
-    return clamp(AUTO_AT_PARITY * (list.reduce((s, e) => s + e.par * e.w, 0) / w), AUTO_MIN, AUTO_AT_PARITY);
-  };
   for (const o of occupations) {
-    const a = occ.get(o.soc);
-    const own = bySoc.get(o.soc) || [];
-    const ind = byInd.get(indOf.get(o.soc)) || [];
-    const list = own.length ? own : ind;
-    if (list.length) {
-      a.auto = autoFrom(list);
-      a.evidence.push(...list.map(e => ({ kind: 'benchmark', id: e.id, text: `${e.name}: ${Math.round(e.par * 100)}% of expert level` })));
+    const list = byInd.get(indOf.get(o.soc));
+    if (!list) continue;
+    let sw = 0, sp = 0;
+    for (const e of list) {
+      const w = e.w * (e.socs.has(o.soc) ? OWN_WEIGHT : 1);
+      sw += w; sp += w * e.par;
     }
+    const a = occ.get(o.soc);
+    a.auto = clamp(AUTO_AT_PARITY * (sp / sw), AUTO_MIN, AUTO_AT_PARITY);
+    const own = list.filter(e => e.socs.has(o.soc));
+    const shown = (own.length ? own : list).slice().sort((x, y) => y.w - x.w);
+    a.evidence.push(...shown.map(e => ({ kind: 'benchmark', id: e.id, text: `${e.name}: ${Math.round(e.par * 100)}% of expert level` })));
   }
 
   // 2) signal effects

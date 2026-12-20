@@ -1,0 +1,55 @@
+{
+  "id": "tau2-bench-telecom",
+  "name": "tau2-bench Telecom (dual-control, pass^1)",
+  "org": "Sierra Research",
+  "industry": "customer_service",
+  "occupations": [
+    "43-4051"
+  ],
+  "url": "https://github.com/sierra-research/tau2-bench",
+  "description": "Tech-support agent must guide a simulated customer, who also acts on their own device, through troubleshooting under telecom policy; graded on whether the final environment state is correct. Released June 2025 (arXiv 2506.07982); earlier-dated points are retroactive evals of older models.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2024-08",
+      "system": "GPT-4o",
+      "score": 0.235,
+      "source_url": "https://llm-stats.com/benchmarks/tau2-telecom",
+      "note": "Model release date; evaluated retroactively after tau2 launch (Jun 2025)"
+    },
+    {
+      "date": "2025-04",
+      "system": "o3",
+      "score": 0.582,
+      "source_url": "https://llm-stats.com/benchmarks/tau2-telecom",
+      "note": "Model release date; retroactive eval"
+    },
+    {
+      "date": "2025-08",
+      "system": "GPT-5",
+      "score": 0.967,
+      "source_url": "https://llm-stats.com/benchmarks/tau2-telecom"
+    },
+    {
+      "date": "2025-11",
+      "system": "Claude Opus 4.5",
+      "score": 0.982,
+      "source_url": "https://llm-stats.com/benchmarks/tau2-telecom"
+    },
+    {
+      "date": "2025-12",
+      "system": "GPT-5.2",
+      "score": 0.987,
+      "source_url": "https://llm-stats.com/benchmarks/tau2-telecom"
+    },
+    {
+      "date": "2026-01",
+      "system": "LongCat-Flash-Thinking-2601",
+      "score": 0.993,
+      "source_url": "https://llm-stats.com/benchmarks/tau2-telecom",
+      "note": "Tied by Claude Opus 4.6; benchmark effectively saturated"
+    }
+  ]
+}

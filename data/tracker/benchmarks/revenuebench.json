@@ -1,0 +1,25 @@
+{
+  "id": "revenuebench",
+  "name": "Revenue Bench / RevenueBench (Rox + Snorkel)",
+  "org": "Rox / Snorkel AI",
+  "industry": "sales_retail",
+  "occupations": [
+    "41-4012",
+    "41-3091",
+    "11-2022"
+  ],
+  "url": "https://snorkel.ai/blog/revenuebench-an-open-benchmark-for-ai-agents-on-revenue-work/",
+  "description": "36 realistic revenue-team task packages (SDR/BDR, AE, sales manager, RevOps) in a synthetic company with CRM, call transcripts and contracts; final deliverables (memos, emails, CRM updates) graded by objective checks plus LLM judge, with hard gate on revenue errors. Score shown = all-pass rate.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2026-12",
+      "system": "GPT-6 Astra (max)",
+      "score": 0.305,
+      "source_url": "https://snorkel.ai/blog/revenuebench-an-open-benchmark-for-ai-agents-on-revenue-work/",
+      "note": "All-pass rate over 108 runs; Opus 5.5 had highest gated score 0.911 with 29.7% all-pass; 49 models tested"
+    }
+  ]
+}

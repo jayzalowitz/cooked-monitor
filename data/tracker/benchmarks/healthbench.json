@@ -1,0 +1,57 @@
+{
+  "id": "healthbench",
+  "name": "HealthBench",
+  "org": "OpenAI",
+  "industry": "healthcare",
+  "occupations": [
+    "29-1215",
+    "29-1216",
+    "29-1228",
+    "29-1141"
+  ],
+  "url": "https://arxiv.org/abs/2505.08775",
+  "description": "5,000 realistic multi-turn health conversations (patients and clinicians) written by 262 physicians; responses scored against 48,562 physician-written rubric criteria by a GPT-4.1 grader.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2023-03",
+      "system": "GPT-3.5 Turbo",
+      "score": 0.16,
+      "source_url": "https://arxiv.org/html/2505.08775v1",
+      "note": "Date is model release; scored in May 2025 paper"
+    },
+    {
+      "date": "2024-08",
+      "system": "GPT-4o (Aug 2024)",
+      "score": 0.32,
+      "source_url": "https://arxiv.org/html/2505.08775v1"
+    },
+    {
+      "date": "2024-12",
+      "system": "o1",
+      "score": 0.42,
+      "source_url": "https://arxiv.org/html/2505.08775v1"
+    },
+    {
+      "date": "2025-04",
+      "system": "GPT-4.1",
+      "score": 0.48,
+      "source_url": "https://arxiv.org/html/2505.08775v1"
+    },
+    {
+      "date": "2025-04",
+      "system": "o3",
+      "score": 0.6,
+      "source_url": "https://arxiv.org/html/2505.08775v1"
+    },
+    {
+      "date": "2025-08",
+      "system": "GPT-5 (thinking)",
+      "score": 0.672,
+      "source_url": "https://deploymentsafety.openai.com/data/eval-sets/gpt-5/assets/gptoss_healthbench1.pdf",
+      "note": "OpenAI GPT-5 system card chart; HealthBench Hard 0.462 vs o3 0.316"
+    }
+  ]
+}

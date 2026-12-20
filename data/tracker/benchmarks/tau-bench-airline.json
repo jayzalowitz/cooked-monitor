@@ -1,0 +1,61 @@
+{
+  "id": "tau-bench-airline",
+  "name": "tau-bench / tau2-bench Airline (pass^1)",
+  "org": "Sierra Research",
+  "industry": "customer_service",
+  "occupations": [
+    "43-4051",
+    "43-4181"
+  ],
+  "url": "https://github.com/sierra-research/tau-bench",
+  "description": "Agent handles airline customer requests (rebooking, cancellations, baggage) with tools and a complex policy, conversing with a simulated customer; graded on correct final database state.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2024-06",
+      "system": "GPT-4o (function calling)",
+      "score": 0.35,
+      "source_url": "https://arxiv.org/abs/2406.12045",
+      "note": "Launch paper approx. ~35%; later repo runs list 0.42"
+    },
+    {
+      "date": "2024-10",
+      "system": "Claude 3.5 Sonnet (new)",
+      "score": 0.46,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-airline"
+    },
+    {
+      "date": "2024-12",
+      "system": "o1",
+      "score": 0.5,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-airline"
+    },
+    {
+      "date": "2025-02",
+      "system": "Claude 3.7 Sonnet",
+      "score": 0.584,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-airline"
+    },
+    {
+      "date": "2025-05",
+      "system": "Claude Sonnet 4",
+      "score": 0.6,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-airline"
+    },
+    {
+      "date": "2025-09",
+      "system": "Claude Sonnet 4.5",
+      "score": 0.7,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-airline"
+    },
+    {
+      "date": "2026-02",
+      "system": "Qwen3.5-397B-A17B (Sierra-verified tau2 submission)",
+      "score": 0.815,
+      "source_url": "https://www.llmreference.com/benchmark/tau2-bench",
+      "note": "Evaluated 2026-02-27; different harness from vendor reports"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "frontierscience-research",
+  "name": "FrontierScience (Research track)",
+  "org": "OpenAI",
+  "industry": "engineering_science",
+  "occupations": [
+    "19-2012",
+    "19-2031",
+    "19-1029"
+  ],
+  "url": "https://openai.com/index/frontierscience",
+  "description": "60 original multi-step research subtasks in physics, chemistry and biology written by PhD scientists; 10-point rubric graded by a GPT-5 grader, correct if >=7/10. (Olympiad track: 100 olympiad-level short answers.)",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-12",
+      "system": "GPT-5.2",
+      "score": 0.25,
+      "source_url": "https://openai.com/index/frontierscience",
+      "note": "Same release: GPT-5.2 77% / Gemini 3 Pro 76% on Olympiad track. Questions that OpenAI internal models solved were filtered out during creation."
+    },
+    {
+      "date": "2025-12",
+      "system": "GPT-5",
+      "score": 0.25,
+      "source_url": "https://arxiv.org/html/2601.21165v1"
+    }
+  ]
+}

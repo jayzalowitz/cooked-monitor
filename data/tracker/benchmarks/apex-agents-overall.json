@@ -1,0 +1,31 @@
+{
+  "id": "apex-agents-overall",
+  "name": "Mercor APEX-Agents (IB + consulting + corporate law, overall Pass@1)",
+  "org": "Mercor",
+  "industry": "management_business",
+  "occupations": [
+    "13-1111",
+    "13-2051",
+    "23-1011"
+  ],
+  "url": "https://arxiv.org/abs/2601.14242",
+  "description": "480 long-horizon professional-services agent tasks (160 each in investment banking, management consulting, corporate law) in simulated work environments; Pass@1 requires meeting every rubric criterion.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2026-01",
+      "system": "Gemini 3 Flash (Thinking=High)",
+      "score": 0.24,
+      "source_url": "https://arxiv.org/abs/2601.14242"
+    },
+    {
+      "date": "2026-09",
+      "system": "Claude Fable 5.1",
+      "score": 0.686,
+      "source_url": "https://mercor.com/blog/introducing-apex-agents-1-1/",
+      "note": "APEX-Agents 1.1 (Sep 8 2026); figure seen in search snippet, page 403 on fetch; version change may affect comparability"
+    }
+  ]
+}

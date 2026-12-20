@@ -16,9 +16,11 @@ data/tracker/
 The **Tracked evidence** toggle on the site switches between *Included* and *Baseline only*, so the effect is always visible.
 
 1. **Benchmarks are previews.** A benchmark marked `"work_sample": true` grades AI on real professional deliverables against an expert standard: Harvey's legal agent tests, OpenAI GDPval, the Remote Labor Index, Vals Finance Agent. The best score so far, divided by the human-expert baseline, gives **parity**. The share of AI-exposed work treated as automatable *today* becomes `0.9 × parity`, replacing the default 50%. This applies to the benchmark's listed occupations, or to its whole industry if none are listed.
+   GDPval reports how often expert graders rated the AI's deliverable as good as or better than an expert's. Matching experts means 50%, so those benchmarks use `"human_baseline": 0.5`.
+
    *Example:* if AI agents reach 80% of lawyer-level quality on a legal work-sample benchmark, lawyers' automatable-now share goes from 50% to 72%, and their timeline moves earlier.
 
-   When an industry has several work-sample benchmarks, parity is their average, weighted by an optional `"weight"` (default 1, max 5). **Legal today:**
+   Benchmarks are pooled across each industry. An occupation's parity is the average of **every** work-sample benchmark in its industry. Benchmarks that list that occupation count double, and each benchmark can also carry an optional `"weight"` (default 1, max 5). Pooling stops a single noisy result from swinging one job. Each GDPval occupation, for example, rests on about 5 tasks. Narrow tests are shown on the site but set to `work_sample: false` so they don't drive the model. That covers exams, diagnosis puzzles, coding benchmarks, and customer-service simulators like τ-bench. **Legal today:**
 
    | Benchmark | What it tests | Parity | Weight |
    |---|---|---|---|
@@ -26,7 +28,7 @@ The **Tracked evidence** toggle on the site switches between *Included* and *Bas
    | BigLaw Bench | short tasks taken from BigLaw time entries | 0.90 | 1 |
    | VLAIR (Vals, Feb 2025) | 7 law-firm tasks with a lawyer control group | 0.94 (AI ÷ lawyer per task, capped at 1, averaged) | 1 |
 
-   That gives 0.9 × 0.61 = **55% automatable now**, up from the default 50%. LAB gets double weight because it's the closest thing to a whole job, and short-task benchmarks are close to saturated. The result: AI already matches lawyers on bounded tasks, but end-to-end matters are still far off. Raw scores from other leaderboards (`harvey-lab-vals`, `harvey-lab-aa`) and exam-style tests (bar exam, Vals Legal Research) are shown on the site but marked `work_sample: false`, so they don't drive the model.
+   For every legal occupation that works out to 0.9 × 0.61 = **55% automatable now**, up from the default 50%. LAB gets double weight because it's the closest thing to a whole job, and short-task benchmarks are close to saturated. The result: AI already matches lawyers on bounded tasks, but end-to-end matters are still far off. Raw scores from other leaderboards (`harvey-lab-vals`, `harvey-lab-aa`) and exam-style tests (bar exam, Vals Legal Research) are shown on the site but marked `work_sample: false`, so they don't drive the model.
 2. **Signals can carry an explicit, small effect.**
 
    | `effect.param` | Range per signal | Meaning |

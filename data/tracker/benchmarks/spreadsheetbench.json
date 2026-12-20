@@ -1,0 +1,31 @@
+{
+  "id": "spreadsheetbench",
+  "name": "SpreadsheetBench (soft restriction)",
+  "org": "SpreadsheetBench authors (Renmin Univ. et al.)",
+  "industry": "admin",
+  "occupations": [
+    "43-9061",
+    "43-6014"
+  ],
+  "url": "https://spreadsheetbench.github.io/",
+  "description": "Real spreadsheet-manipulation questions collected from Excel forums; agent must produce the correct modified workbook, checked against reference solutions across test cases.",
+  "unit": "fraction",
+  "human_baseline": 0.7133,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-07",
+      "system": "Copilot in Excel",
+      "score": 0.2,
+      "source_url": "https://openai.com/index/introducing-chatgpt-agent/",
+      "note": "Comparison reported in OpenAI ChatGPT agent launch"
+    },
+    {
+      "date": "2025-07",
+      "system": "ChatGPT agent (with .xlsx)",
+      "score": 0.4554,
+      "source_url": "https://openai.com/index/introducing-chatgpt-agent/",
+      "note": "35.27% in LibreOffice setting"
+    }
+  ]
+}

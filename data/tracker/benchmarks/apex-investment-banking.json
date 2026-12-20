@@ -1,0 +1,30 @@
+{
+  "id": "apex-investment-banking",
+  "name": "Mercor APEX (AI Productivity Index) - Investment Banking",
+  "org": "Mercor",
+  "industry": "finance",
+  "occupations": [
+    "13-2051"
+  ],
+  "url": "https://arxiv.org/abs/2509.25721",
+  "description": "Expert-written investment-banking analyst deliverable prompts (avg ~2.7 expert-hours each) scored against expert-written pass/fail rubrics by a 3-model LLM jury; score = mean share of rubric criteria met (not a full-pass rate).",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2025-08",
+      "system": "GPT-5 (Thinking=High)",
+      "score": 0.597,
+      "source_url": "https://arxiv.org/html/2509.25721v1",
+      "note": "APEX-v1.0; responses collected Aug 2025"
+    },
+    {
+      "date": "2025-11",
+      "system": "Gemini 3 Pro (High)",
+      "score": 0.63,
+      "source_url": "https://arxiv.org/html/2509.25721v3",
+      "note": "APEX-v1-extended; IB the hardest domain"
+    }
+  ]
+}
