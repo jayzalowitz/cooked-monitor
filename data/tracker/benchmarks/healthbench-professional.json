@@ -1,0 +1,38 @@
+{
+  "id": "healthbench-professional",
+  "name": "HealthBench Professional",
+  "org": "OpenAI",
+  "industry": "healthcare",
+  "occupations": [
+    "29-1215",
+    "29-1216",
+    "29-1228",
+    "29-1051"
+  ],
+  "url": "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf",
+  "description": "525 real clinician tasks (care consult, documentation, medical research) taken from physician chats with ChatGPT for Clinicians, scored on rubrics written and adjudicated by 3+ physicians; enriched for hard and adversarial cases. Human baseline: specialty-matched physicians with unlimited time and web access. Shown for context but not used to drive the model: it tests one narrow slice of the job, not complete deliverables.",
+  "unit": "fraction",
+  "human_baseline": 0.437,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2026-04",
+      "system": "GPT-5.4 with browsing",
+      "score": 0.458,
+      "source_url": "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+    },
+    {
+      "date": "2026-04",
+      "system": "GPT-5.4 (base)",
+      "score": 0.481,
+      "source_url": "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf"
+    },
+    {
+      "date": "2026-04",
+      "system": "GPT-5.4 in ChatGPT for Clinicians",
+      "score": 0.59,
+      "source_url": "https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf",
+      "note": "Physicians 0.437. On writing/documentation it scored 0.641 vs physicians 0.321. Graded and reported by OpenAI, which also builds the model."
+    }
+  ]
+}

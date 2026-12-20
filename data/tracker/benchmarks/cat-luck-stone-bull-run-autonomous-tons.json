@@ -1,0 +1,32 @@
+{
+  "id": "cat-luck-stone-bull-run-autonomous-tons",
+  "name": "Cumulative autonomous haulage at Luck Stone Bull Run Quarry (first US aggregates site with Cat autonomy)",
+  "org": "Caterpillar / Luck Stone",
+  "industry": "construction_trades",
+  "domain": "mining",
+  "occupations": [
+    "53-3032",
+    "53-7032"
+  ],
+  "url": "https://www.cat.com/en_US/news/machine-press-releases/caterpillar-and-luck-stone-celebrate-one-million-tons-hauled-autonomously-at-bull-run-quarry.html",
+  "description": "Cumulative tons hauled by autonomous Cat 777 trucks at a Virginia aggregates quarry that went live in November 2024.",
+  "unit": "short tons hauled (cumulative)",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-07",
+      "system": "Cat MineStar Command for hauling, Cat 777",
+      "score": 1000000,
+      "source_url": "https://www.cat.com/en_US/news/machine-press-releases/caterpillar-and-luck-stone-celebrate-one-million-tons-hauled-autonomously-at-bull-run-quarry.html"
+    },
+    {
+      "date": "2026-01",
+      "system": "Cat MineStar Command for hauling, Cat 777",
+      "score": 2000000,
+      "source_url": "https://www.caterpillar.com/en/news/caterpillarNews/2026/scaling-autonomy-system.html",
+      "note": "'over 2 million tons' within the first year; seen in search snippet only; month approximate"
+    }
+  ]
+}

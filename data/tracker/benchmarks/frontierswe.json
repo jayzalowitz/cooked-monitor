@@ -1,0 +1,52 @@
+{
+  "id": "frontierswe",
+  "name": "FrontierSWE (v2)",
+  "org": "FrontierSWE (tracked by Epoch AI)",
+  "industry": "software",
+  "occupations": [
+    "15-1252",
+    "15-1253",
+    "15-1254",
+    "15-1251",
+    "15-2051"
+  ],
+  "url": "https://epoch.ai/benchmarks/frontierswe",
+  "description": "34 ultra-long-horizon projects (up to 20 hours each), e.g., reimplementing git in Zig, performance engineering, scientific computing, training a weather model; each scored 0-100% by task-specific graders, mean of 5 trials at max reasoning effort.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2026-06",
+      "system": "Claude Fable 5 (max)",
+      "score": 0.47,
+      "source_url": "https://www.frontierswe.com/"
+    },
+    {
+      "date": "2026-07",
+      "system": "Claude Opus 5 (max)",
+      "score": 0.52,
+      "source_url": "https://www.frontierswe.com/"
+    },
+    {
+      "date": "2026-09",
+      "system": "Claude Fable 5.1 (max)",
+      "score": 0.563,
+      "source_url": "https://www.frontierswe.com/"
+    },
+    {
+      "date": "2026-09",
+      "system": "GPT-6 Astra (max)",
+      "score": 0.655,
+      "source_url": "https://www.frontierswe.com/",
+      "note": "~$1,030 avg cost per task"
+    },
+    {
+      "date": "2026-11",
+      "system": "Claude Fable 5.2 (max)",
+      "score": 0.699,
+      "source_url": "https://www.frontierswe.com/",
+      "note": "Implementation subscore 0.88; avg 16.5 h and ~$169 per task (Epoch benchmark_data.zip)"
+    }
+  ]
+}

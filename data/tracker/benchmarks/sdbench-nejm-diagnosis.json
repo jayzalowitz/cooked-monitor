@@ -1,0 +1,38 @@
+{
+  "id": "sdbench-nejm-diagnosis",
+  "name": "SDBench (Sequential Diagnosis on NEJM cases)",
+  "org": "Microsoft AI",
+  "industry": "healthcare",
+  "occupations": [
+    "29-1215",
+    "29-1216",
+    "29-1228"
+  ],
+  "url": "https://arxiv.org/abs/2506.22405",
+  "description": "304 complex NEJM clinicopathological cases turned into step-by-step encounters: the system orders questions and tests, then commits to a diagnosis. Scored on diagnostic accuracy and test cost, compared with practising generalist physicians. Shown for context but not used to drive the model: it tests one narrow slice of the job, not complete deliverables.",
+  "unit": "fraction",
+  "human_baseline": 0.2,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-06",
+      "system": "MAI-DxO + o3 (cost-efficient config)",
+      "score": 0.8,
+      "source_url": "https://arxiv.org/abs/2506.22405v1",
+      "note": "21 generalist physicians averaged 20% without references; costs 20% lower than physicians"
+    },
+    {
+      "date": "2025-06",
+      "system": "MAI-DxO + o3 (max-accuracy config)",
+      "score": 0.855,
+      "source_url": "https://arxiv.org/abs/2506.22405v1"
+    },
+    {
+      "date": "2026-10",
+      "system": "DxO (GPT-5), peer-reviewed Science version",
+      "score": 0.845,
+      "source_url": "https://www.eurekalert.org/news-releases/1148310",
+      "note": "Range 0.796-0.845 depending on budget. Physicians scored 0.223 without references and 0.361 with them; the best physician reached 0.518. Not compared with specialists."
+    }
+  ]
+}

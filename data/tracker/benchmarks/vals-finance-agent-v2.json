@@ -1,0 +1,31 @@
+{
+  "id": "vals-finance-agent-v2",
+  "name": "Vals AI Finance Agent v2.1",
+  "org": "Vals AI",
+  "industry": "finance",
+  "occupations": [
+    "13-2051",
+    "13-2011"
+  ],
+  "url": "https://www.vals.ai/benchmarks/fabv2-1",
+  "description": "Harder entry-level financial-analyst tasks (comparables, precedents, earnings and disclosure analysis, financial modeling) across multiple SEC filings with a 2-hour limit; weighted rubric checks with 'dealbreaker' gates graded by a 3-judge LLM jury (partial-credit metric).",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2026-10",
+      "system": "Claude Opus 5.5",
+      "score": 0.6785,
+      "source_url": "https://www.vals.ai/benchmarks/fabv2-1",
+      "note": "v2.1 launched 2026-10-19; partial-credit accuracy"
+    },
+    {
+      "date": "2026-12",
+      "system": "Claude Fable 5.2",
+      "score": 0.6947,
+      "source_url": "https://www.vals.ai/content/best-ai-for-finance",
+      "note": "As of 2026-12-11; +/-1.98 pts SE"
+    }
+  ]
+}

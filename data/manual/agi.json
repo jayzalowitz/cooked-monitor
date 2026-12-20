@@ -1,0 +1,1695 @@
+{
+  "as_of": "2026-12-20",
+  "forecasts": [
+    {
+      "id": "metaculus_agi",
+      "source": "Metaculus community (Q5121, ~1,900 forecasters)",
+      "type": "prediction_market",
+      "target": "AGI",
+      "definition": "Single system passing adversarial Turing test, robotics assembly task, high MMLU/APPS scores; devised, tested and publicly announced",
+      "median_year": 2030,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-10",
+      "quote": "Community median 24 Sep 2030; interquartile range Mar 2028 - Aug 2036 (read 29 Oct 2026). Other Nov 2026 reads: 18 Sep 2030.",
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/",
+      "median_date": "2030-09",
+      "p25_year": 2028,
+      "p75_year": 2036,
+      "primary_url": "https://www.metaculus.com/questions/5121/date-of-artificial-general-intelligence/",
+      "note": "Metaculus blocks automated reads and hides the aggregate from the anonymous API; value taken from third-party snapshot. Mid-2026 reads were ~Jan 2033, so the median moved ~2.5 years earlier between Jul and Oct 2026."
+    },
+    {
+      "id": "metaculus_weak_agi",
+      "source": "Metaculus community (Q3479, ~1,800 forecasters)",
+      "type": "prediction_market",
+      "target": "weak AGI",
+      "definition": "Weakly general AI: passes Turing-test-style exam, Winograd, SAT-math, and Montezuma's Revenge criteria; publicly announced",
+      "median_year": 2027,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-10",
+      "quote": "Community median 29 Aug 2027; interquartile range Sep 2026 - Oct 2029 (read 29 Oct 2026).",
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/",
+      "median_date": "2027-08",
+      "p25_year": 2026,
+      "p75_year": 2029,
+      "primary_url": "https://www.metaculus.com/questions/3479/date-weakly-general-ai-is-publicly-known/",
+      "note": "Third-party snapshot; Metaculus page not machine-readable."
+    },
+    {
+      "id": "kalshi_any_company_agi",
+      "source": "Kalshi: 'Will any company announce it has achieved AGI?' (KXAGICO)",
+      "type": "prediction_market",
+      "target": "AGI",
+      "definition": "Resolves on a company's official announcement of AGI (not an independent test)",
+      "median_year": 2028,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-12",
+      "quote": "Implied P(announce) 47% before Jan 2028, 61% before Apr 2028, 69% before 2029, 80% before 2030, 83% before 2031 (last trade, 20 Dec 2026).",
+      "source_url": "https://kalshi.com/markets/KXAGICO",
+      "note": "Median interpolated by us from the strike ladder (crosses 50% in Q1 2028). Pulled from Kalshi public API."
+    },
+    {
+      "id": "kalshi_openai_agi",
+      "source": "Kalshi: 'Will OpenAI announce the creation of AGI?' (KXOAIAGI)",
+      "type": "prediction_market",
+      "target": "AGI",
+      "definition": "Resolves on an official OpenAI announcement of AGI",
+      "median_year": null,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-12",
+      "quote": "Last trade: 3.9% before 2027, 34.6% before 2028, 64.9% before 2030 (20 Dec 2026).",
+      "source_url": "https://kalshi.com/markets/kxoaiagi",
+      "probabilities": {
+        "before_2027": 0.039,
+        "before_2028": 0.346,
+        "before_2030": 0.649
+      }
+    },
+    {
+      "id": "polymarket_openai_agi",
+      "source": "Polymarket: 'OpenAI announces it has achieved AGI before 2027/2028?'",
+      "type": "prediction_market",
+      "target": "AGI",
+      "definition": "Resolves Yes only if OpenAI officially announces it has created AGI",
+      "median_year": null,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-12",
+      "quote": "Yes price 3.4% for before 2027 (~$454k volume); 39.5% for before 2028 (20 Dec 2026).",
+      "source_url": "https://polymarket.com/event/openai-announces-it-has-achieved-agi-before-2028",
+      "probabilities": {
+        "before_2027": 0.034,
+        "before_2028": 0.395
+      },
+      "extra_url": "https://polymarket.com/event/openai-announces-it-has-achieved-agi-before-2027"
+    },
+    {
+      "id": "manifold_agi_before_2030",
+      "source": "Manifold: 'Will we get AGI before 2030?' (RemNi, most-traded)",
+      "type": "prediction_market",
+      "target": "AGI",
+      "definition": "Market-specific AGI criteria resolved by creator/moderators",
+      "median_year": null,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-12",
+      "quote": "Probability 58.7% (20 Dec 2026). Related: 'strong AGI by 2030 (Metaculus criteria)' 38%; 'weak AGI by 2030 (Metaculus criteria)' 88%.",
+      "source_url": "https://manifold.markets/RemNi/will-we-get-agi-before-2030",
+      "probabilities": {
+        "agi_before_2030": 0.587,
+        "strong_agi_metaculus_criteria_by_2030": 0.38,
+        "weak_agi_metaculus_criteria_by_2030": 0.88
+      },
+      "extra_urls": [
+        "https://manifold.markets/AlexAmadori/will-we-have-strong-agi-by-2030-met",
+        "https://manifold.markets/AlexAmadori/will-we-have-weak-agi-by-2030-metac"
+      ]
+    },
+    {
+      "id": "manifold_agi_year",
+      "source": "Manifold: 'In what specific year will we hit AGI?' (dreev)",
+      "type": "prediction_market",
+      "target": "AGI",
+      "definition": "Market-specific resolution; play-money",
+      "median_year": 2027,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-12",
+      "quote": "Distribution: 2026 1.8%, 2027 51%, 2028 19%, 2029 7%, 2030 5%, 2035+ 6% (cumulative crosses 50% in 2027).",
+      "source_url": "https://manifold.markets/dreev/in-what-year-will-we-have-agi",
+      "note": "Thin, play-money market with idiosyncratic resolution; treat as low weight."
+    },
+    {
+      "id": "espai_2023_hlmi",
+      "source": "AI Impacts 2023 Expert Survey on Progress in AI (2,778 authors; Grace et al.)",
+      "type": "survey",
+      "target": "HLMI",
+      "definition": "High-level machine intelligence: unaided machines can accomplish every task better and more cheaply than human workers",
+      "median_year": 2047,
+      "p10_year": 2027,
+      "p90_year": null,
+      "made": "2023-10",
+      "quote": "50% chance by 2047, 13 years earlier than the 2022 survey; 10% chance by 2027.",
+      "source_url": "https://arxiv.org/abs/2401.02843"
+    },
+    {
+      "id": "espai_2023_faol",
+      "source": "AI Impacts 2023 Expert Survey on Progress in AI",
+      "type": "survey",
+      "target": "FAOL",
+      "definition": "Full automation of labor: all occupations fully automatable",
+      "median_year": 2116,
+      "p10_year": 2037,
+      "p90_year": null,
+      "made": "2023-10",
+      "quote": "50% chance all human occupations fully automatable by 2116; 10% by 2037.",
+      "source_url": "https://arxiv.org/abs/2401.02843",
+      "note": "No newer ESPAI wave found as of Dec 2026 (JAIR publication of the 2023 survey was Oct 2025)."
+    },
+    {
+      "id": "leap_w8_experts",
+      "source": "Forecasting Research Institute LEAP Wave 8: experts (339-member panel)",
+      "type": "survey",
+      "target": "AGI",
+      "definition": "Year by which a majority of LEAP panelists would agree AGI exists (conditional on it arriving before 2100; 80% think it will)",
+      "median_year": 2050,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-05",
+      "quote": "Expert median 2050; 25% by 2039; 75% by 2065.",
+      "source_url": "https://forecastingresearch.substack.com/p/leap-wave-8-ai-timelines",
+      "p25_year": 2039,
+      "p75_year": 2065
+    },
+    {
+      "id": "leap_w8_superforecasters",
+      "source": "Forecasting Research Institute LEAP Wave 8: superforecasters",
+      "type": "survey",
+      "target": "AGI",
+      "definition": "Same as LEAP experts question",
+      "median_year": 2047,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-05",
+      "quote": "Superforecaster median 2047; also median 2028 for METR 80%-success on 8+ hour software tasks.",
+      "source_url": "https://forecastingresearch.substack.com/p/leap-wave-8-ai-timelines"
+    },
+    {
+      "id": "xpt_superforecasters_2022",
+      "source": "Existential Risk Persuasion Tournament (XPT, FRI) superforecasters",
+      "type": "survey",
+      "target": "AGI",
+      "definition": "Metaculus-style AGI definition",
+      "median_year": null,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2022-10",
+      "quote": "Superforecasters gave ~25% chance of AGI by 2048 (far longer than other groups).",
+      "source_url": "https://80000hours.org/agi/guide/when",
+      "p25_year": 2048,
+      "note": "Postmortem survey (Nov 2022-Feb 2023, AGI = cheap AI fully substituting for human labor): superforecasters 13% by 2070, all experts 25%; see https://forum.effectivealtruism.org/posts/K2xQrrXn5ZSgtntuT/what-do-xpt-forecasts-tell-us-about-ai-risk-1"
+    },
+    {
+      "id": "ai2027_scenario",
+      "source": "AI 2027 scenario (Kokotajlo, Alexander, Larsen, Lifland, Dean)",
+      "type": "scenario",
+      "target": "superintelligence",
+      "definition": "Scenario: superhuman coder Mar 2027 -> superhuman AI researcher Aug 2027 -> ASI Dec 2027",
+      "median_year": 2027,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2025-04",
+      "quote": "2027 was the authors' modal year, but their medians were somewhat later (e.g. Lifland superhuman coder median 2030, Jurkovic 2028).",
+      "source_url": "https://ai-2027.com/",
+      "extra_url": "https://ai-2027.com/research/timelines-forecast"
+    },
+    {
+      "id": "aifp_q1_2026",
+      "source": "AI Futures Project Q1 2026 timelines update (Kokotajlo / Lifland)",
+      "type": "model",
+      "target": "automated AI researcher",
+      "definition": "Automated Coder (AC): AI that can fully automate coding at a frontier AI company",
+      "median_year": 2028,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-04",
+      "quote": "Kokotajlo AC median mid-2028 (from late 2029); Lifland mid-2030 (from early 2032); both ~1.5 years earlier.",
+      "source_url": "https://www.lesswrong.com/posts/XLLjqMxETva3ABtsK/q1-2026-timelines-update",
+      "per_forecaster": {
+        "Kokotajlo_AC": "2028-mid",
+        "Lifland_AC": "2030-mid"
+      }
+    },
+    {
+      "id": "aifp_q3_5_2026",
+      "source": "AI Futures Project 'Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All'",
+      "type": "expert",
+      "target": "automated AI researcher",
+      "definition": "Superhuman AI Researcher (SAR); TED-AI = top-expert-dominating AI",
+      "median_year": 2027,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-11",
+      "quote": "'All of us forecast that SAR will likely arrive at some point in 2027.' Kokotajlo SAR median May 2027 (was Dec 2028); Lifland SAR Aug 2027, TED-AI Sep 2028.",
+      "source_url": "https://www.lesswrong.com/posts/f9PajMLmBYzmWzyDv/aifp-looks-like-the-intelligence-explosion-will-happen-in",
+      "per_forecaster": {
+        "Kokotajlo_SAR": "2027-05",
+        "Lifland_SAR": "2027-08",
+        "Lifland_TED_AI": "2028-09",
+        "Finnveden_TED_AI": "2028-early"
+      }
+    },
+    {
+      "id": "kurzweil_agi",
+      "source": "Ray Kurzweil (The Singularity Is Nearer, 2024)",
+      "type": "expert",
+      "target": "AGI",
+      "definition": "Human-level AI / passing a valid Turing test; can do what an expert in every field can do",
+      "median_year": 2029,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2024-06",
+      "quote": "Reaffirmed 2029 (first made in 1999) for human-level AI/AGI; now calls it 'conservative'.",
+      "source_url": "https://www.sciencefriday.com/segments/ray-kurzweil-the-singularity-is-nearer-book/"
+    },
+    {
+      "id": "kurzweil_singularity",
+      "source": "Ray Kurzweil",
+      "type": "expert",
+      "target": "singularity",
+      "definition": "Merger with AI expanding human intelligence a millionfold",
+      "median_year": 2045,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2024-06",
+      "quote": "'We are going to expand intelligence a millionfold by 2045.'",
+      "source_url": "https://www.sciencefriday.com/segments/ray-kurzweil-the-singularity-is-nearer-book/"
+    },
+    {
+      "id": "altman_reflections",
+      "source": "Sam Altman (OpenAI)",
+      "type": "lab_leader",
+      "target": "AGI",
+      "definition": "AGI 'as we have traditionally understood it'",
+      "median_year": null,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2025-01",
+      "quote": "'We are now confident we know how to build AGI as we have traditionally understood it'; turning aim to superintelligence.",
+      "source_url": "https://blog.samaltman.com/reflections",
+      "note": "In 'The Gentle Singularity' (Jun 2025): 2026 'will likely see' systems that figure out novel insights; 2027 may see real-world robots. https://blog.samaltman.com/the-gentle-singularity"
+    },
+    {
+      "id": "openai_automated_researcher",
+      "source": "OpenAI (Sam Altman, Jakub Pachocki livestream)",
+      "type": "lab_leader",
+      "target": "automated AI researcher",
+      "definition": "Legitimate autonomous AI researcher (preceded by an intern-level research assistant by Sep 2026)",
+      "median_year": 2028,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2025-10",
+      "quote": "'Plausible that by September of next year we have an intern-level AI research assistant and that by March 2028 we have a legitimate AI researcher.'",
+      "source_url": "https://techcrunch.com/2025/10/28/sam-altman-says-openai-will-have-a-legitimate-ai-researcher-by-2028/",
+      "update": "Sep 2026: OpenAI says it hit the intern milestone; still targets March 2028. https://www.helpnetsecurity.com/2026/09/07/openai-research-automation-intern/"
+    },
+    {
+      "id": "amodei_mlg",
+      "source": "Dario Amodei, 'Machines of Loving Grace' (Anthropic)",
+      "type": "lab_leader",
+      "target": "powerful AI",
+      "definition": "Smarter than a Nobel laureate across most fields; can run millions of copies: a 'country of geniuses in a datacenter'",
+      "median_year": 2027,
+      "p10_year": 2026,
+      "p90_year": null,
+      "made": "2024-10",
+      "quote": "'I think it could come as early as 2026, though there are also ways it could take much longer.'",
+      "source_url": "https://www.darioamodei.com/essay/machines-of-loving-grace",
+      "note": "median_year 2027 is our reading of his repeated '2026-2027' framing, not a stated median."
+    },
+    {
+      "id": "amodei_adolescence",
+      "source": "Dario Amodei, 'The Adolescence of Technology'",
+      "type": "lab_leader",
+      "target": "powerful AI",
+      "definition": "'Country of geniuses in a datacenter'",
+      "median_year": 2027,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-01",
+      "quote": "Powerful AI may materialize in the next 1-2 years; thought experiment of a 'country of geniuses' appearing in ~2027.",
+      "source_url": "https://www.darioamodei.com/essay/the-adolescence-of-technology"
+    },
+    {
+      "id": "hassabis",
+      "source": "Demis Hassabis (Google DeepMind)",
+      "type": "lab_leader",
+      "target": "AGI",
+      "definition": "System with the full range of human cognitive capabilities",
+      "median_year": 2030,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-05",
+      "quote": "After I/O 2026: AGI could arrive in ~4 years 'or even sooner' (~2030). In Mar 2025 he said 5-10 years.",
+      "source_url": "https://www.axios.com/2026/05/26/deepmind-ceo-demis-hassabis",
+      "extra_url": "https://www.nbcnews.com/business/business-news/ai-can-match-humans-task-will-five-10-years-google-deepmind-ceo-says-rcna196771"
+    },
+    {
+      "id": "legg",
+      "source": "Shane Legg (Google DeepMind co-founder)",
+      "type": "lab_leader",
+      "target": "weak AGI",
+      "definition": "'Minimal AGI': an agent that can do the cognitive tasks a typical person can do",
+      "median_year": 2028,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2025-12",
+      "quote": "50% chance of minimal AGI by 2028 (a forecast he has held since 2011). Late 2026 on X: 'now over 50% likely... before 2028.'",
+      "source_url": "https://the-decoder.com/deepmind-co-founder-shane-legg-sees-50-percent-chance-of-minimal-agi-by-2028/",
+      "extra_url": "https://officechai.com/ai/around-65-likely-well-get-minimal-agi-before-2028-google-deepminds-shane-legg/"
+    },
+    {
+      "id": "musk",
+      "source": "Elon Musk (xAI/Tesla), Davos 2026",
+      "type": "lab_leader",
+      "target": "superintelligence",
+      "definition": "AI smarter than any single human (2026-27); smarter than all humanity combined (2030-31)",
+      "median_year": 2027,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-01",
+      "quote": "'We might have AI that is smarter than any human by the end of this year... no later than next year'; all humanity combined ~2030-2031.",
+      "source_url": "https://www.businesstoday.in/wef-2026/story/wef-summit-davos-2026-elon-musk-ai-software-technology-computing-power-512501-2026-01-22",
+      "secondary_milestone": {
+        "target": "superintelligence (smarter than all humans combined)",
+        "year": 2030
+      }
+    },
+    {
+      "id": "huang",
+      "source": "Jensen Huang (Nvidia)",
+      "type": "lab_leader",
+      "target": "AGI",
+      "definition": "AGI defined as passing essentially any human test (bar exam, logic, pre-med, etc.)",
+      "median_year": 2029,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2024-03",
+      "quote": "If AGI means passing human tests, it could arrive within five years.",
+      "source_url": "https://www.foxbusiness.com/technology/nvidia-ceo-jensen-huang-says-ai-could-pass-most-human-tests-5-years"
+    },
+    {
+      "id": "lecun",
+      "source": "Yann LeCun (ex-Meta chief AI scientist; AMI Labs)",
+      "type": "expert",
+      "target": "AGI",
+      "definition": "Human-level AI requiring world models; skeptic that LLM scaling gets there",
+      "median_year": null,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2024-10",
+      "quote": "Human-level AI is 'years to decades' away; world models may take ~10 years. Skeptic of LLM path.",
+      "source_url": "https://techcrunch.com/2024/10/16/metas-ai-chief-says-world-models-are-key-to-human-level-ai-but-it-might-be-10-years-out",
+      "stance": "skeptic"
+    },
+    {
+      "id": "marcus",
+      "source": "Gary Marcus",
+      "type": "expert",
+      "target": "AGI",
+      "definition": "AGI per his 10-task bet with Miles Brundage (must do 8 of 10 expert-level cognitive tasks)",
+      "median_year": null,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2024-12",
+      "quote": "Bet at 10:1 that AI will NOT do 8 of 10 specified tasks by end of 2027; has said AGI by 2027 'seems remote'.",
+      "source_url": "https://garymarcus.substack.com/p/where-will-ai-be-at-the-end-of-2027",
+      "stance": "skeptic"
+    },
+    {
+      "id": "hinton",
+      "source": "Geoffrey Hinton",
+      "type": "expert",
+      "target": "superintelligence",
+      "definition": "Superintelligence / AI surpassing humans in nearly every domain",
+      "median_year": 2035,
+      "p10_year": 2030,
+      "p90_year": 2045,
+      "made": "2025-01",
+      "quote": "'I thought it would be 50 to 100 years. Now I think it's maybe five to 20 years before we get superintelligence.'",
+      "source_url": "https://www.cbc.ca/1.7427024",
+      "note": "Range 5-20y from 2025 -> 2030-2045; median is our midpoint. Aug 2025 (Ai4): 'a reasonable bet is sometime between five and 20 years'."
+    },
+    {
+      "id": "bengio",
+      "source": "Yoshua Bengio",
+      "type": "expert",
+      "target": "HLMI",
+      "definition": "Human-level AI",
+      "median_year": null,
+      "p10_year": 2028,
+      "p90_year": 2043,
+      "made": "2023-08",
+      "quote": "Revised from decades-to-centuries to 5-20 years with 90% confidence.",
+      "source_url": "https://yoshuabengio.org/en/blog/personal-and-psychological-dimensions-ai-researchers-confronting-ai-catastrophic-risks",
+      "note": "p10/p90 represent his 90% interval (5-20 years from 2023)."
+    },
+    {
+      "id": "son",
+      "source": "Masayoshi Son (SoftBank)",
+      "type": "lab_leader",
+      "target": "superintelligence",
+      "definition": "Artificial superintelligence ~10,000x smarter than humans",
+      "median_year": 2035,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2024-06",
+      "quote": "AI 10,000 times smarter than humans within 10 years; AGI in 3-5 years (i.e. ~2027-2029).",
+      "source_url": "https://www.nbcchicago.com/news/business/money-report/softbank-ceo-says-ai-that-is-10000-times-smarter-than-humans-will-come-out-in-10-years/3469202/"
+    },
+    {
+      "id": "aschenbrenner",
+      "source": "Leopold Aschenbrenner, 'Situational Awareness'",
+      "type": "expert",
+      "target": "automated AI researcher",
+      "definition": "Models able to do the work of an AI researcher/engineer, followed by an intelligence explosion",
+      "median_year": 2027,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2024-06",
+      "quote": "'AGI by 2027 is strikingly plausible'; superintelligence by end of decade.",
+      "source_url": "https://situational-awareness.ai/"
+    },
+    {
+      "id": "cotra_bioanchors_2020",
+      "source": "Ajeya Cotra, Biological Anchors report (Open Philanthropy)",
+      "type": "model",
+      "target": "transformative AI",
+      "definition": "Transformative AI: AI that precipitates a transition comparable to the industrial revolution",
+      "median_year": 2050,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2020-09",
+      "quote": "Original report median ~2050 (~15% by 2036).",
+      "source_url": "https://www.alignmentforum.org/posts/AfH2oPHCApdKicM4m/two-year-update-on-my-personal-ai-timelines"
+    },
+    {
+      "id": "cotra_2022_update",
+      "source": "Ajeya Cotra, two-year update on personal AI timelines",
+      "type": "expert",
+      "target": "transformative AI",
+      "definition": "Transformative AI",
+      "median_year": 2040,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2022-08",
+      "quote": "Median ~2040 (down ~10 years from 2050); ~15% by 2030, 35% by 2036, 60% by 2050.",
+      "source_url": "https://www.alignmentforum.org/posts/AfH2oPHCApdKicM4m/two-year-update-on-my-personal-ai-timelines"
+    },
+    {
+      "id": "epoch_erdil",
+      "source": "Ege Erdil (Epoch AI), 'The case for multi-decade AI timelines'",
+      "type": "expert",
+      "target": "FAOL",
+      "definition": "Full automation of remote work",
+      "median_year": 2045,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2025-04",
+      "quote": "'My own median timelines of ~20 years until full automation of remote work.'",
+      "source_url": "https://epoch.ai/gradient-updates/the-case-for-multi-decade-ai-timelines",
+      "note": "Personal view, not an official Epoch forecast."
+    },
+    {
+      "id": "epoch_gate",
+      "source": "Epoch AI GATE integrated assessment model",
+      "type": "model",
+      "target": "transformative AI",
+      "definition": "Compute-centric model of AI automation and economic growth",
+      "median_year": null,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2025-03",
+      "quote": "Conditional model, explicitly 'not Epoch's forecast'; implies growth 2-20x historical rates during automation; explosive growth needs ~50-70% of tasks automated.",
+      "source_url": "https://epoch.ai/blog/announcing-gate"
+    },
+    {
+      "id": "suleyman",
+      "source": "Mustafa Suleyman (Microsoft AI)",
+      "type": "lab_leader",
+      "target": "AGI",
+      "definition": "Human-level performance on most professional (white-collar, computer-based) tasks",
+      "median_year": 2027,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2026-02",
+      "quote": "'Human-level performance on most if not all professional tasks' within 12-18 months.",
+      "source_url": "https://fortune.com/2026/02/13/when-will-ai-kill-white-collar-office-jobs-18-months-microsoft-mustafa-suleyman/"
+    },
+    {
+      "id": "samotsvety_2023",
+      "source": "Samotsvety superforecasting team",
+      "type": "survey",
+      "target": "AGI",
+      "definition": "AGI",
+      "median_year": null,
+      "p10_year": null,
+      "p90_year": null,
+      "made": "2023-01",
+      "quote": "~28% chance of AGI by 2030.",
+      "source_url": "https://80000hours.org/agi/guide/when",
+      "probabilities": {
+        "by_2030": 0.28
+      }
+    }
+  ],
+  "metaculus_history": [
+    {
+      "date": "2020-03",
+      "question": "weak AGI",
+      "median_year": 2050,
+      "source_url": "https://the-decoder.com/forecasting-community-metaculus-predicts-human-like-ai-by-2026/",
+      "note": "Approximate: Mar 2023 forecast described as ~25 years earlier than early-2020 prediction"
+    },
+    {
+      "date": "2020-12",
+      "question": "strong AGI",
+      "median_year": 2045,
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/"
+    },
+    {
+      "date": "2022-02",
+      "question": "strong AGI",
+      "median_year": 2056,
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/"
+    },
+    {
+      "date": "2022-02",
+      "question": "weak AGI",
+      "median_year": 2042,
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/"
+    },
+    {
+      "date": "2022-10",
+      "question": "strong AGI",
+      "median_year": 2040,
+      "source_url": "https://forum.effectivealtruism.org/posts/KGGDduXSwZQTQJ9xc/what-do-xpt-forecasts-tell-us-about-ai-timelines"
+    },
+    {
+      "date": "2022-10",
+      "question": "weak AGI",
+      "median_year": 2028,
+      "source_url": "https://forum.effectivealtruism.org/posts/KGGDduXSwZQTQJ9xc/what-do-xpt-forecasts-tell-us-about-ai-timelines"
+    },
+    {
+      "date": "2022-12",
+      "question": "strong AGI",
+      "median_year": 2038,
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/"
+    },
+    {
+      "date": "2022-12",
+      "question": "weak AGI",
+      "median_year": 2027,
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/",
+      "note": "Nov 2027"
+    },
+    {
+      "date": "2023-03",
+      "question": "weak AGI",
+      "median_year": 2026,
+      "source_url": "https://the-decoder.com/forecasting-community-metaculus-predicts-human-like-ai-by-2026/",
+      "note": "Jan 2026"
+    },
+    {
+      "date": "2023-12",
+      "question": "strong AGI",
+      "median_year": 2031,
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/"
+    },
+    {
+      "date": "2025-05",
+      "question": "strong AGI",
+      "median_year": 2033,
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/"
+    },
+    {
+      "date": "2026-02",
+      "question": "strong AGI",
+      "median_year": 2033,
+      "source_url": "https://80000hours.org/agi/guide/when",
+      "note": "25% by 2029, 50% by 2033"
+    },
+    {
+      "date": "2026-03",
+      "question": "weak AGI",
+      "median_year": 2028,
+      "source_url": "https://www.metaculus.com/questions/3479/date-weakly-general-ai-is-publicly-known/",
+      "note": "11 Apr 2028 per cached page snapshot surfaced by search; lower confidence"
+    },
+    {
+      "date": "2026-07",
+      "question": "strong AGI",
+      "median_year": 2033,
+      "source_url": "https://aitoolsreview.co.uk/insights/agi-timeline-predictions-2026",
+      "note": "Jan 2033, 25% by 2029"
+    },
+    {
+      "date": "2026-07",
+      "question": "weak AGI",
+      "median_year": 2028,
+      "source_url": "https://aitoolsreview.co.uk/insights/agi-timeline-predictions-2026",
+      "note": "Jun 2028"
+    },
+    {
+      "date": "2026-10",
+      "question": "strong AGI",
+      "median_year": 2030,
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/",
+      "note": "24 Sep 2030, IQR Mar 2028-Aug 2036"
+    },
+    {
+      "date": "2026-10",
+      "question": "weak AGI",
+      "median_year": 2027,
+      "source_url": "https://agitracker.io/data/agi-timeline-predictions/",
+      "note": "29 Aug 2027, IQR Sep 2026-Oct 2029"
+    },
+    {
+      "date": "2026-11",
+      "question": "strong AGI",
+      "median_year": 2030,
+      "source_url": "https://fourweekmba.com/agi-timelines-tracker/",
+      "note": "18 Sep 2030, IQR Mar 2028-Jun 2036 (tracker updated 2 Nov 2026)"
+    }
+  ],
+  "metr_time_horizons": [
+    {
+      "model": "GPT-2",
+      "release_date": "2019-02",
+      "horizon_minutes_50pct": 0.04,
+      "ci95_low_minutes": 0.0,
+      "ci95_high_minutes": 0.1,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "GPT-3 (davinci-002)",
+      "release_date": "2020-05",
+      "horizon_minutes_50pct": 0.15,
+      "ci95_low_minutes": 0.1,
+      "ci95_high_minutes": 0.2,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "GPT-3.5 Turbo Instruct",
+      "release_date": "2022-03",
+      "horizon_minutes_50pct": 0.6,
+      "ci95_low_minutes": 0.3,
+      "ci95_high_minutes": 1.1,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "GPT-4",
+      "release_date": "2023-03",
+      "horizon_minutes_50pct": 4.0,
+      "ci95_low_minutes": 1.9,
+      "ci95_high_minutes": 8.0,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "GPT-4o",
+      "release_date": "2024-05",
+      "horizon_minutes_50pct": 7.0,
+      "ci95_low_minutes": 4.0,
+      "ci95_high_minutes": 12.9,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "Claude 3.5 Sonnet (Jun 2024)",
+      "release_date": "2024-06",
+      "horizon_minutes_50pct": 11.4,
+      "ci95_low_minutes": 5.5,
+      "ci95_high_minutes": 22.4,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "o1-preview",
+      "release_date": "2024-09",
+      "horizon_minutes_50pct": 20.3,
+      "ci95_low_minutes": 11.7,
+      "ci95_high_minutes": 33.4,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "Claude 3.5 Sonnet (Oct 2024)",
+      "release_date": "2024-10",
+      "horizon_minutes_50pct": 20.5,
+      "ci95_low_minutes": 10.1,
+      "ci95_high_minutes": 40.8,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "o1",
+      "release_date": "2024-12",
+      "horizon_minutes_50pct": 38.8,
+      "ci95_low_minutes": 21.2,
+      "ci95_high_minutes": 65.0,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "Claude 3.7 Sonnet",
+      "release_date": "2025-02",
+      "horizon_minutes_50pct": 60.4,
+      "ci95_low_minutes": 33.0,
+      "ci95_high_minutes": 104.2,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "o3",
+      "release_date": "2025-04",
+      "horizon_minutes_50pct": 119.7,
+      "ci95_low_minutes": 74.6,
+      "ci95_high_minutes": 190.9,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "GPT-5",
+      "release_date": "2025-08",
+      "horizon_minutes_50pct": 203.0,
+      "ci95_low_minutes": 112.6,
+      "ci95_high_minutes": 405.6,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "Gemini 3 Pro",
+      "release_date": "2025-11",
+      "horizon_minutes_50pct": 224.3,
+      "ci95_low_minutes": 139.6,
+      "ci95_high_minutes": 379.2,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "Claude Opus 4.5",
+      "release_date": "2025-11",
+      "horizon_minutes_50pct": 293.0,
+      "ci95_low_minutes": 161.7,
+      "ci95_high_minutes": 623.7,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "GPT-5.2",
+      "release_date": "2025-12",
+      "horizon_minutes_50pct": 352.2,
+      "ci95_low_minutes": 198.1,
+      "ci95_high_minutes": 815.2,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "Claude Opus 4.6",
+      "release_date": "2026-02",
+      "horizon_minutes_50pct": 718.8,
+      "ci95_low_minutes": 316.7,
+      "ci95_high_minutes": 3633.8,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "Gemini 3.1 Pro",
+      "release_date": "2026-02",
+      "horizon_minutes_50pct": 384.1,
+      "ci95_low_minutes": 233.5,
+      "ci95_high_minutes": 694.8,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/"
+    },
+    {
+      "model": "Claude Mythos Preview (early)",
+      "release_date": "2026-04",
+      "horizon_minutes_50pct": 1044.8,
+      "ci95_low_minutes": 508.9,
+      "ci95_high_minutes": 3304.3,
+      "suite": "TH1.1",
+      "source_url": "https://metr.org/time-horizons/",
+      "note": "Above 16h METR says TH1.1 measurements are unreliable; TH1.1 page frozen 8 Sep 2026"
+    },
+    {
+      "model": "Claude Opus 4.5",
+      "release_date": "2025-11",
+      "horizon_minutes_50pct": 275.4,
+      "ci95_low_minutes": 144.7,
+      "ci95_high_minutes": 511.0,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "note": "Combined harder suite; lower than TH1.1 for same model"
+    },
+    {
+      "model": "Claude Opus 4.6",
+      "release_date": "2026-02",
+      "horizon_minutes_50pct": 384.0,
+      "ci95_low_minutes": 193.4,
+      "ci95_high_minutes": 729.6,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "model": "Claude Opus 4.7",
+      "release_date": "2026-04",
+      "horizon_minutes_50pct": 503.0,
+      "ci95_low_minutes": 257.9,
+      "ci95_high_minutes": 937.6,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "model": "GPT-5.5",
+      "release_date": "2026-04",
+      "horizon_minutes_50pct": 664.3,
+      "ci95_low_minutes": 365.9,
+      "ci95_high_minutes": 1116.4,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "model": "Claude Opus 4.8",
+      "release_date": "2026-05",
+      "horizon_minutes_50pct": 710.6,
+      "ci95_low_minutes": 366.9,
+      "ci95_high_minutes": 1268.1,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "model": "Claude Fable 5",
+      "release_date": "2026-06",
+      "horizon_minutes_50pct": 934.7,
+      "ci95_low_minutes": 534.8,
+      "ci95_high_minutes": 1939.3,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "release_date": "2026-07",
+      "horizon_minutes_50pct": 716.6,
+      "ci95_low_minutes": 393.4,
+      "ci95_high_minutes": 1239.2,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "note": "Separate METR TH1.1 eval: ~11.3h (95% CI 5-40h) counting cheating as failure"
+    },
+    {
+      "model": "Claude Opus 5",
+      "release_date": "2026-07",
+      "horizon_minutes_50pct": 1194.8,
+      "ci95_low_minutes": 566.8,
+      "ci95_high_minutes": 5174.8,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "model": "Claude Fable 5.1",
+      "release_date": "2026-09",
+      "horizon_minutes_50pct": 1812.9,
+      "ci95_low_minutes": 718.7,
+      "ci95_high_minutes": 18464.1,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "release_date": "2026-09",
+      "horizon_minutes_50pct": 2416.3,
+      "ci95_low_minutes": 791.5,
+      "ci95_high_minutes": 158701.0,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "note": "~40 hours; frontier as of METR Nov 2026 update"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "release_date": "2026-09",
+      "horizon_minutes_50pct": 2337.4,
+      "ci95_low_minutes": 714.9,
+      "ci95_high_minutes": 75176.6,
+      "suite": "TH1.1+TH2",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "note": "~39 hours"
+    }
+  ],
+  "metr_doubling_months": {
+    "value": 7,
+    "recent_value": 3.6,
+    "note": "Original METR paper (Mar 2025): ~7-month doubling 2019-2025. TH1.1 data: 187.8 days (~6.2 mo) all-time; 128.7 days (~4.2 mo, 95% CI 3.4-5.2) from 2023 on. Nov 2026 combined TH1.1+TH2 suite: 3.61 months (95% CI 2.08-4.94), naive extrapolation reaches 200-hour horizon ~Jul 2027; TH2-verifiable subset alone 1.65 months (CI 0.79-3.99). METR warns measurements are getting harder (benchmark saturation, RL-environment contamination, few human baselines).",
+    "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "other_urls": [
+      "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+      "https://metr.org/assets/benchmark_results_1_1.yaml",
+      "https://metr.org/blog/2026-01-29-time-horizon-1-1/"
+    ]
+  },
+  "capability_benchmarks": [
+    {
+      "benchmark": "SWE-bench Verified",
+      "unit": "fraction of 500 real GitHub issues resolved (Epoch runs)",
+      "series": [
+        {
+          "date": "2024-11",
+          "model": "GPT-4o (Nov 2024)",
+          "score": 0.31
+        },
+        {
+          "date": "2025-02",
+          "model": "Claude 3.7 Sonnet",
+          "score": 0.61
+        },
+        {
+          "date": "2025-05",
+          "model": "Claude Opus 4",
+          "score": 0.707
+        },
+        {
+          "date": "2025-08",
+          "model": "GPT-5 (high)",
+          "score": 0.736
+        },
+        {
+          "date": "2025-11",
+          "model": "Claude Opus 4.5",
+          "score": 0.767
+        },
+        {
+          "date": "2026-02",
+          "model": "Claude Opus 4.6",
+          "score": 0.787
+        },
+        {
+          "date": "2026-04",
+          "model": "Claude Opus 4.7 (max)",
+          "score": 0.835
+        }
+      ],
+      "source_urls": [
+        "https://epoch.ai/benchmarks",
+        "https://epoch.ai/data/benchmark_data.zip"
+      ],
+      "note": "Running frontier from Epoch AI Benchmarking Hub (CC BY). Epoch has no later SWE-bench Verified runs; benchmark near saturation."
+    },
+    {
+      "benchmark": "GPQA Diamond",
+      "unit": "accuracy (random guess 0.25; PhD experts ~0.65-0.7)",
+      "series": [
+        {
+          "date": "2023-03",
+          "model": "GPT-4",
+          "score": 0.357
+        },
+        {
+          "date": "2024-06",
+          "model": "Claude 3.5 Sonnet",
+          "score": 0.54
+        },
+        {
+          "date": "2024-12",
+          "model": "o1 (high)",
+          "score": 0.768
+        },
+        {
+          "date": "2025-03",
+          "model": "Gemini 2.5 Pro",
+          "score": 0.838
+        },
+        {
+          "date": "2025-11",
+          "model": "Gemini 3 Pro",
+          "score": 0.926
+        },
+        {
+          "date": "2026-03",
+          "model": "GPT-5.4 Pro",
+          "score": 0.946
+        },
+        {
+          "date": "2026-09",
+          "model": "GPT-6 Astra (max)",
+          "score": 0.958
+        },
+        {
+          "date": "2026-11",
+          "model": "Gemini 4 Hydrogen",
+          "score": 0.968
+        }
+      ],
+      "source_urls": [
+        "https://epoch.ai/benchmarks"
+      ]
+    },
+    {
+      "benchmark": "ARC-AGI-2",
+      "unit": "score (semi-private set, as compiled by Epoch from ARC Prize)",
+      "series": [
+        {
+          "date": "2025-04",
+          "model": "o3 (high)",
+          "score": 0.065
+        },
+        {
+          "date": "2025-07",
+          "model": "Grok 4",
+          "score": 0.16
+        },
+        {
+          "date": "2025-11",
+          "model": "Gemini 3 Pro",
+          "score": 0.311
+        },
+        {
+          "date": "2025-12",
+          "model": "GPT-5.2 Pro (high)",
+          "score": 0.542
+        },
+        {
+          "date": "2026-02",
+          "model": "Gemini 3 Deep Think",
+          "score": 0.846
+        },
+        {
+          "date": "2026-06",
+          "model": "Claude Fable 5 (max)",
+          "score": 0.892
+        },
+        {
+          "date": "2026-09",
+          "model": "GPT-6 Astra (max)",
+          "score": 0.95
+        },
+        {
+          "date": "2026-11",
+          "model": "GPT-6.2 Astra (max)",
+          "score": 0.958
+        }
+      ],
+      "source_urls": [
+        "https://epoch.ai/benchmarks"
+      ],
+      "note": "ARC-AGI-1 frontier reached 0.985 (Claude Fable 5, Jun 2026). Scores ignore cost-per-task."
+    },
+    {
+      "benchmark": "Humanity's Last Exam",
+      "unit": "accuracy",
+      "series": [
+        {
+          "date": "2024-09",
+          "model": "Gemini 1.5 Pro",
+          "score": 0.046
+        },
+        {
+          "date": "2024-12",
+          "model": "o1",
+          "score": 0.08
+        },
+        {
+          "date": "2025-04",
+          "model": "o3 (high)",
+          "score": 0.203
+        },
+        {
+          "date": "2025-08",
+          "model": "GPT-5",
+          "score": 0.253
+        },
+        {
+          "date": "2025-10",
+          "model": "GPT-5 Pro",
+          "score": 0.316
+        },
+        {
+          "date": "2025-11",
+          "model": "Gemini 3 Pro",
+          "score": 0.375
+        },
+        {
+          "date": "2026-02",
+          "model": "Gemini 3.1 Pro",
+          "score": 0.464
+        },
+        {
+          "date": "2026-09",
+          "model": "GPT-6 Astra",
+          "score": 0.548
+        }
+      ],
+      "source_urls": [
+        "https://epoch.ai/benchmarks"
+      ]
+    },
+    {
+      "benchmark": "OSWorld (computer use)",
+      "unit": "success rate (%) on 369 desktop tasks; human ~72%",
+      "series": [
+        {
+          "date": "2024-09",
+          "model": "Qwen2.5-VL-72B",
+          "score": 0.05
+        },
+        {
+          "date": "2025-02",
+          "model": "Claude 3.7 Sonnet",
+          "score": 0.358
+        },
+        {
+          "date": "2025-05",
+          "model": "Claude Sonnet 4",
+          "score": 0.439
+        },
+        {
+          "date": "2025-09",
+          "model": "Claude Sonnet 4.5",
+          "score": 0.629
+        },
+        {
+          "date": "2025-11",
+          "model": "Claude Opus 4.5",
+          "score": 0.663
+        },
+        {
+          "date": "2026-02",
+          "model": "Claude Sonnet 4.6",
+          "score": 0.721
+        }
+      ],
+      "source_urls": [
+        "https://epoch.ai/benchmarks"
+      ],
+      "note": "Successor OSWorld 2 (harder): Claude Opus 5 (max) 0.314 in Jul 2026."
+    },
+    {
+      "benchmark": "GDPval (OpenAI)",
+      "unit": "win+tie rate vs industry experts on 220 gold tasks across 44 occupations",
+      "series": [
+        {
+          "date": "2024-11",
+          "model": "GPT-4o",
+          "score": 0.123
+        },
+        {
+          "date": "2025-04",
+          "model": "o3",
+          "score": 0.341
+        },
+        {
+          "date": "2025-08",
+          "model": "Claude Opus 4.1",
+          "score": 0.476
+        },
+        {
+          "date": "2025-09",
+          "model": "Claude Sonnet 4.5",
+          "score": 0.503
+        },
+        {
+          "date": "2025-11",
+          "model": "Claude Opus 4.5",
+          "score": 0.596
+        },
+        {
+          "date": "2025-12",
+          "model": "GPT-5.2",
+          "score": 0.709
+        }
+      ],
+      "source_urls": [
+        "https://openai.com/index/gdpval/",
+        "https://epoch.ai/benchmarks"
+      ],
+      "note": "No public 2026 GDPval numbers found in Epoch data."
+    },
+    {
+      "benchmark": "Remote Labor Index (Scale AI / CAIS)",
+      "unit": "share of real paid freelance projects completed at acceptable quality (automation rate)",
+      "series": [
+        {
+          "date": "2025-06",
+          "model": "Gemini 2.5 Pro",
+          "score": 0.008
+        },
+        {
+          "date": "2025-08",
+          "model": "GPT-5",
+          "score": 0.017
+        },
+        {
+          "date": "2025-11",
+          "model": "Claude Opus 4.5",
+          "score": 0.037
+        },
+        {
+          "date": "2026-04",
+          "model": "GPT-5.5",
+          "score": 0.062
+        },
+        {
+          "date": "2026-06",
+          "model": "Claude Fable 5",
+          "score": 0.158
+        },
+        {
+          "date": "2026-09",
+          "model": "GPT-6 Astra",
+          "score": 0.208
+        },
+        {
+          "date": "2026-09",
+          "model": "Claude Opus 5.5",
+          "score": 0.212
+        },
+        {
+          "date": "2026-11",
+          "model": "Claude Fable 5.2",
+          "score": 0.413
+        }
+      ],
+      "source_urls": [
+        "https://epoch.ai/benchmarks"
+      ],
+      "note": "Most directly job-relevant benchmark: jumped from <4% to 41% within a year."
+    }
+  ],
+  "labor_evidence": [
+    {
+      "date": "2025-08",
+      "finding": "Early-career workers in the most AI-exposed occupations saw relative employment declines after late 2022, while older workers in the same jobs did not.",
+      "metric": "-13% relative employment for ages 22-25 in most AI-exposed occupations (ADP payroll data)",
+      "occupations": [
+        "software developers",
+        "customer service representatives"
+      ],
+      "source": "Brynjolfsson, Chandar & Chen (Stanford Digital Economy Lab), 'Canaries in the Coal Mine?'",
+      "source_url": "https://siepr.stanford.edu/publications/working-paper/canaries-coal-mine-six-facts-about-recent-employment-effects-artificial"
+    },
+    {
+      "date": "2026-08",
+      "finding": "Updated 'Canaries' paper: the gap for young workers widened through mid-2026, driven by reduced hiring, concentrated where AI automates rather than augments; no economy-wide displacement.",
+      "metric": "-19% relative employment for ages 22-25 in AI-exposed occupations as of Jun 2026 (was -15% in Jul 2025 vintage)",
+      "occupations": [
+        "codified-knowledge occupations",
+        "software developers",
+        "customer service"
+      ],
+      "source": "Brynjolfsson, Chandar & Chen (Stanford Digital Economy Lab)",
+      "source_url": "https://digitaleconomy.stanford.edu/news/canariesaug26/"
+    },
+    {
+      "date": "2025-12",
+      "finding": "Challenger, Gray & Christmas 2025 year-end report: AI explicitly cited for a small but rising share of announced US job cuts.",
+      "metric": "54,836 AI-attributed cuts in 2025 (4.5% of 1,206,374 total); 71,825 cumulative since 2023",
+      "occupations": [
+        "technology",
+        "all"
+      ],
+      "source": "Challenger, Gray & Christmas",
+      "source_url": "https://www.challengergray.com/blog/2025-year-end-challenger-report-highest-q4-layoffs-since-2008-lowest-ytd-hiring-since-2010/"
+    },
+    {
+      "date": "2026-11",
+      "finding": "AI-attributed announced job cuts nearly tripled in 2026; AI cited in 28% of November cuts as insurers and consumer-products firms joined tech.",
+      "metric": "142,393 AI-attributed cuts Jan-Nov 2026 (~21% of 692,510 total; +160% vs 54,694 same period 2025); 20,992 in Nov alone; 214,218 since 2023",
+      "occupations": [
+        "insurance",
+        "consumer products",
+        "technology"
+      ],
+      "source": "Challenger, Gray & Christmas (Nov 2026 report)",
+      "source_url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+      "caveat": "Reflects stated reasons in announcements, not measured causal effect; possible 'AI-washing'."
+    },
+    {
+      "date": "2024-02",
+      "finding": "Klarna said its AI assistant handled two-thirds of customer-service chats in its first month, equivalent to ~700 full-time agents, amid a hiring freeze; by May 2025 it began rehiring humans after quality complaints.",
+      "metric": "AI work equivalent to 700 FTE agents; 2.3M conversations in month 1",
+      "occupations": [
+        "customer service representatives"
+      ],
+      "source": "Klarna (company statements, via TechRadar)",
+      "source_url": "https://techradar.com/pro/europes-largest-fintech-firm-froze-recruitment-because-its-ai-assistant-is-so-good-klarnas-ai-bot-does-the-work-of-700-people-and-no-its-not-connected-to-the-layoff-of-700-employees-in-2022",
+      "followup_url": "https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/"
+    },
+    {
+      "date": "2023-05",
+      "finding": "IBM CEO Arvind Krishna said hiring would slow/pause for back-office roles, ~30% of which could be replaced by AI over five years; in 2025 he said AI agents had taken over work of several hundred HR staff.",
+      "metric": "~7,800 roles (30% of non-customer-facing) replaceable over 5 years; AskHR automates 94% of routine HR tasks",
+      "occupations": [
+        "human resources",
+        "back-office administration"
+      ],
+      "source": "Bloomberg interview / IBM",
+      "source_url": "https://www.bloomberg.com/news/articles/2023-05-01/ibm-to-pause-hiring-for-back-office-jobs-that-ai-could-kill",
+      "followup_url": "https://www.entrepreneur.com/business-news/ibm-ceo-ai-replaced-hundreds-of-human-resources-staff/491341"
+    },
+    {
+      "date": "2025-09",
+      "finding": "Salesforce CEO Marc Benioff said AI agents let him cut customer-support headcount nearly in half.",
+      "metric": "Support staff 9,000 -> ~5,000 (~4,000 roles); AI handles ~50% of conversations",
+      "occupations": [
+        "customer support"
+      ],
+      "source": "Marc Benioff (Salesforce), via NBC News",
+      "source_url": "https://www.nbcnews.com/business/business-news/salesforce-ceo-confirms-4000-layoffs-need-less-heads-ai-rcna228703"
+    },
+    {
+      "date": "2026-01",
+      "finding": "Amazon completed ~30,000 corporate job cuts across two rounds (14,000 in Oct 2025, 16,000 in Jan 2026) amid an AI push; Jassy had said in Jun 2025 that generative AI would shrink the corporate workforce.",
+      "metric": "~30,000 corporate roles (~10% of corporate workforce)",
+      "occupations": [
+        "corporate/managerial",
+        "HR",
+        "software"
+      ],
+      "source": "Amazon (via Al Jazeera / Reuters)",
+      "source_url": "https://www.aljazeera.com/economy/2026/1/28/amazon-cuts-thousands-of-jobs-amid-ai-push",
+      "caveat": "Jassy later said cuts were about bureaucracy/culture, not directly AI."
+    },
+    {
+      "date": "2025-04",
+      "finding": "Duolingo declared itself 'AI-first' and said it would gradually stop using contractors for work AI can handle; headcount only added if work cannot be automated.",
+      "metric": "Contractor phase-out (earlier ~10% contractor cut in Jan 2024); no full-time layoffs per CEO",
+      "occupations": [
+        "translators",
+        "content writers",
+        "contractors"
+      ],
+      "source": "Luis von Ahn memo (via The Register)",
+      "source_url": "https://www.theregister.com/2025/04/29/duolingo_ceo_ai_first_shift"
+    },
+    {
+      "date": "2025-07",
+      "finding": "Microsoft cut more than 15,000 jobs in 2025 while CEO Satya Nadella said 20-30% of code in some projects is written by AI; coders were hit hardest in May cuts.",
+      "metric": "~15,000+ layoffs in 2025 (6,000 May + ~9,000 Jul); 20-30% of code AI-written",
+      "occupations": [
+        "software engineers",
+        "middle managers"
+      ],
+      "source": "Fortune",
+      "source_url": "https://fortune.com/2025/07/02/microsoft-layoffs-9000-ai/",
+      "caveat": "Microsoft did not attribute layoffs to AI directly."
+    },
+    {
+      "date": "2023-08",
+      "finding": "After ChatGPT's release, freelancers in writing-related occupations on a large online platform saw fewer jobs and lower earnings.",
+      "metric": "-2% monthly jobs, -5.2% monthly earnings for writing freelancers",
+      "occupations": [
+        "writers",
+        "copywriters",
+        "editors"
+      ],
+      "source": "Hui, Reshef & Zhou (Washington University in St. Louis; Organization Science 2024)",
+      "source_url": "https://olin.washu.edu/about/news-and-media/news/2023/08/study-ai-tools-cause-a-decline-in-freelance-work-and-incomeat-least-in-the-short-run.php",
+      "extra_url": "https://www.brookings.edu/articles/is-generative-ai-a-job-killer-evidence-from-the-freelance-market/"
+    },
+    {
+      "date": "2024-11",
+      "finding": "Job posts for automation-prone freelance work fell sharply within eight months of ChatGPT's launch; image-generation AI cut image-creation posts too.",
+      "metric": "-21% job posts for automation-prone writing and coding jobs (vs manual-intensive jobs); -17% for image-creation posts",
+      "occupations": [
+        "writers",
+        "software developers",
+        "graphic designers",
+        "freelancers"
+      ],
+      "source": "Demirci, Hannane & Zhu, 'Who Is AI Replacing?' (CESifo WP 11276; Management Science 2025)",
+      "source_url": "https://econpapers.repec.org/RePEc:ces:ceswps:_11276"
+    },
+    {
+      "date": "2025-07",
+      "finding": "Microsoft Research ranked interpreters and translators as the occupation with the highest generative-AI applicability, based on 200k Copilot conversations.",
+      "metric": "Interpreters/translators: 98% of work activities overlap with AI tasks (applicability score 0.49, highest)",
+      "occupations": [
+        "interpreters and translators",
+        "writers",
+        "customer service"
+      ],
+      "source": "Tomlinson et al. (Microsoft Research), 'Working with AI'",
+      "source_url": "https://arxiv.org/abs/2507.07935",
+      "caveat": "Measures task overlap, not job loss."
+    },
+    {
+      "date": "2025-10",
+      "finding": "Yale Budget Lab found no discernible economy-wide labor-market disruption 33 months after ChatGPT; occupational mix shifting only slightly faster than past tech waves.",
+      "metric": "Exposure/automation/augmentation measures unrelated to changes in employment or unemployment",
+      "occupations": [
+        "all"
+      ],
+      "source": "Yale Budget Lab & Brookings (Gimbel, Kinder et al.)",
+      "source_url": "https://budgetlab.yale.edu/research/evaluating-impact-ai-labor-market-current-state-affairs"
+    },
+    {
+      "date": "2026-04",
+      "finding": "Yale Budget Lab tracker update: occupational mix still not changing in ways aligned with AI; synthetic diff-in-diff shows no clear AI footprint yet.",
+      "metric": "No clear AI-related labor footprint (through Mar 2026 CPS)",
+      "occupations": [
+        "all"
+      ],
+      "source": "Yale Budget Lab",
+      "source_url": "https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market"
+    },
+    {
+      "date": "2026-09",
+      "finding": "NY Fed regional business surveys: AI adoption surged but firms mostly retrain rather than cut; AI-driven layoffs small but rising, and reduced hiring more common.",
+      "metric": "61% of service firms use AI (25% in 2024); 4% of service firms laid off due to AI (1% in 2025); ~15% hired fewer because of AI",
+      "occupations": [
+        "services",
+        "manufacturing"
+      ],
+      "source": "Federal Reserve Bank of New York, Liberty Street Economics",
+      "source_url": "https://libertystreeteconomics.newyorkfed.org/2026/09/businesses-are-using-ai-to-transform-work-not-cut-jobs/"
+    },
+    {
+      "date": "2026-11",
+      "finding": "Recent college graduates continue to face higher unemployment than the overall workforce, with rising underemployment.",
+      "metric": "Recent-grad unemployment 5.2% in Q3 2026 (5.6-5.7% in Q1 2026; 3.6% in Mar 2019); underemployment 42.5%",
+      "occupations": [
+        "recent college graduates"
+      ],
+      "source": "Federal Reserve Bank of New York, Labor Market for Recent College Graduates",
+      "source_url": "https://www.newyorkfed.org/research/college-labor-market",
+      "caveat": "Not attributed to AI by the NY Fed; 'low hire, low fire' market is an alternative explanation."
+    },
+    {
+      "date": "2026-07",
+      "finding": "Software development job postings remain far below pre-pandemic levels even as overall postings recovered; the rebound skews to senior and AI-titled roles.",
+      "metric": "Software dev postings ~27.5% below Feb 2020; 71% of May 2025-May 2026 increase from senior roles",
+      "occupations": [
+        "software developers"
+      ],
+      "source": "Indeed Hiring Lab (via CIO.com)",
+      "source_url": "https://www.cio.com/article/4195780/it-hiring-sees-a-boost-as-software-development-jobs-slowly-bounce-back.html"
+    },
+    {
+      "date": "2025-09",
+      "finding": "Using 62M resumes across 285k firms, junior employment at generative-AI-adopting firms fell sharply relative to non-adopters starting 2023Q1 while senior employment kept rising, mainly via slower junior hiring.",
+      "metric": "Relative decline in junior headcount at adopting firms (seniority-biased technological change)",
+      "occupations": [
+        "entry-level white-collar"
+      ],
+      "source": "Hosseini & Lichtinger (Harvard), 'Generative AI as Seniority-Biased Technological Change'",
+      "source_url": "https://digitaleconomy.stanford.edu/event/seyed-m-hosseini-and-guy-lichtinger-generative-ai-as-seniority-biased-technological-change-evidence-from-u-s-resume-and-job-posting-data",
+      "caveat": "Working paper; contested by LSE CEP (remote-work confound)."
+    },
+    {
+      "date": "2023-03",
+      "finding": "Goldman Sachs estimated generative AI could expose the equivalent of 300 million full-time jobs worldwide to automation while raising global GDP ~7% over a decade.",
+      "metric": "300M FTE jobs exposed; ~2/3 of US/EU jobs exposed to some degree; 25-50% of workload replaceable in exposed jobs",
+      "occupations": [
+        "office and administrative support",
+        "legal",
+        "all"
+      ],
+      "source": "Goldman Sachs (Briggs & Kodnani)",
+      "source_url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent"
+    },
+    {
+      "date": "2024-01",
+      "finding": "IMF analysis: AI will affect almost 40% of jobs globally and ~60% in advanced economies, about half of which could see lower labor demand.",
+      "metric": "40% of global jobs exposed; 60% advanced economies; 40% emerging; 26% low-income",
+      "occupations": [
+        "all"
+      ],
+      "source": "IMF (Georgieva blog / Cazzaniga et al.)",
+      "source_url": "https://www.cnbc.com/2024/01/15/imf-warns-ai-to-hit-almost-40percent-of-global-employment-worsen-inequality.html"
+    },
+    {
+      "date": "2025-01",
+      "finding": "WEF Future of Jobs 2025 (employer survey, 1,000+ firms): structural churn equal to 22% of jobs by 2030.",
+      "metric": "170M jobs created, 92M displaced, net +78M by 2030 (global)",
+      "occupations": [
+        "clerical",
+        "cashiers",
+        "data entry",
+        "all"
+      ],
+      "source": "World Economic Forum, Future of Jobs Report 2025",
+      "source_url": "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/"
+    },
+    {
+      "date": "2023-07",
+      "finding": "McKinsey estimated generative AI accelerates automation so that activities accounting for up to 30% of US hours worked could be automated by 2030.",
+      "metric": "29.5% of US work hours automatable by 2030 (21.5% without gen AI); 12M extra occupational transitions",
+      "occupations": [
+        "office support",
+        "customer service and sales",
+        "food services",
+        "production"
+      ],
+      "source": "McKinsey Global Institute, 'Generative AI and the future of work in America'",
+      "source_url": "https://www.mckinsey.com/mgi/our-research/generative-ai-and-the-future-of-work-in-america"
+    },
+    {
+      "date": "2025-11",
+      "finding": "McKinsey: currently demonstrated technology could in theory automate about 57% of US work hours (technical potential, not a job-loss forecast).",
+      "metric": "57% of US work hours technically automatable today; ~$2.9T/yr US value by 2030 (midpoint)",
+      "occupations": [
+        "all"
+      ],
+      "source": "McKinsey Global Institute, 'Agents, robots, and us'",
+      "source_url": "https://www.mckinsey.com/mgi/our-research/agents-robots-and-us-skill-partnerships-in-the-age-of-ai"
+    },
+    {
+      "date": "2026-01",
+      "finding": "Anthropic Economic Index: on Claude.ai, automation briefly overtook augmentation in Aug 2025 then fell back; on the API, automation dominates.",
+      "metric": "Claude.ai automation 41% (Jan 2025) -> 49% (Aug 2025) -> 45% (Nov 2025); 'directive' 27% -> 39% -> 32%; ~75% automation on 1P API",
+      "occupations": [
+        "software developers",
+        "computer and mathematical"
+      ],
+      "source": "Anthropic Economic Index (Jan 2026 report)",
+      "source_url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report"
+    },
+    {
+      "date": "2026-06",
+      "finding": "Anthropic Economic Index survey of ~9,700 Claude users: over a third expect AI to handle most of their tasks within 12 months; early-career workers most worried.",
+      "metric": "10% rate own job loss likely within a year; >1/3 say a junior colleague has >60% chance of losing their job",
+      "occupations": [
+        "early-career knowledge workers",
+        "computer and mathematical"
+      ],
+      "source": "Anthropic Economic Index ('Cadences', Jun 2026)",
+      "source_url": "https://www.anthropic.com/research/economic-index-june-2026-report",
+      "caveat": "Self-reported; sample skews to tech/management."
+    },
+    {
+      "date": "2025-09",
+      "finding": "OpenAI GDPval: frontier models' deliverables rated as good as or better than industry experts on nearly half of tasks across 44 occupations, ~100x faster/cheaper (inference only); GPT-5.2 reached ~71% in Dec 2025.",
+      "metric": "Claude Opus 4.1 ~47.6% win/tie (Sep 2025); GPT-5.2 70.9% (Dec 2025); GPT-4o 12.3%",
+      "occupations": [
+        "44 occupations across 9 GDP-leading industries"
+      ],
+      "source": "OpenAI GDPval; Epoch AI",
+      "source_url": "https://openai.com/index/gdpval/"
+    },
+    {
+      "date": "2026-05",
+      "finding": "METR survey of 349 technical workers found a median 1.4-2x self-reported increase in the value of their work from early-2026 AI tools.",
+      "metric": "Median 1.4-2x self-reported productivity/value uplift",
+      "occupations": [
+        "software engineers",
+        "ML researchers"
+      ],
+      "source": "METR",
+      "source_url": "https://metr.org/blog/2026-05-11-ai-usage-survey/",
+      "caveat": "Self-report; METR flags reasons for skepticism."
+    },
+    {
+      "date": "2025-05",
+      "finding": "Anthropic CEO Dario Amodei warned AI could eliminate half of entry-level white-collar jobs and push unemployment to 10-20% within 1-5 years (prediction, not measurement).",
+      "metric": "Predicted: -50% entry-level white-collar jobs; 10-20% unemployment in 1-5 years",
+      "occupations": [
+        "entry-level white-collar",
+        "tech",
+        "finance",
+        "law",
+        "consulting"
+      ],
+      "source": "Dario Amodei (Axios interview)",
+      "source_url": "https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic",
+      "type": "forecast"
+    },
+    {
+      "date": "2026-02",
+      "finding": "Microsoft AI CEO Mustafa Suleyman predicted human-level performance on most professional tasks within 12-18 months (prediction).",
+      "metric": "Predicted: most white-collar computer-based tasks automatable by ~mid-2027",
+      "occupations": [
+        "lawyers",
+        "accountants",
+        "marketing",
+        "project managers"
+      ],
+      "source": "Mustafa Suleyman (FT interview, via Fortune)",
+      "source_url": "https://fortune.com/2026/02/13/when-will-ai-kill-white-collar-office-jobs-18-months-microsoft-mustafa-suleyman/",
+      "type": "forecast"
+    }
+  ],
+  "notable_dates": [
+    {
+      "year": 2027,
+      "label": "AI 2027 scenario: superhuman coder (Mar) -> ASI (Dec)"
+    },
+    {
+      "year": 2027,
+      "label": "Metaculus weak AGI median (Aug 2027)"
+    },
+    {
+      "year": 2027,
+      "label": "AI Futures Project: superhuman AI researcher median (Nov 2026 update)"
+    },
+    {
+      "year": 2027,
+      "label": "Amodei 'country of geniuses in a datacenter' (~2027)"
+    },
+    {
+      "year": 2028,
+      "label": "OpenAI target: automated AI researcher (Mar 2028)"
+    },
+    {
+      "year": 2028,
+      "label": "Kalshi: 'any company announces AGI' crosses 50% (Q1 2028)"
+    },
+    {
+      "year": 2029,
+      "label": "Kurzweil AGI"
+    },
+    {
+      "year": 2030,
+      "label": "Metaculus strong AGI median (Sep 2030)"
+    },
+    {
+      "year": 2030,
+      "label": "Hassabis AGI (~2030)"
+    },
+    {
+      "year": 2045,
+      "label": "Kurzweil singularity"
+    },
+    {
+      "year": 2045,
+      "label": "Erdil (Epoch): ~20y to full remote-work automation"
+    },
+    {
+      "year": 2047,
+      "label": "AI Impacts 2023 survey: HLMI 50%"
+    },
+    {
+      "year": 2050,
+      "label": "FRI LEAP experts: AGI median"
+    },
+    {
+      "year": 2116,
+      "label": "AI Impacts 2023 survey: full automation of labor (FAOL) 50%"
+    }
+  ],
+  "caveats": [
+    "Metaculus pages are Cloudflare-protected and the API hides community aggregates without a token; Metaculus values come from third-party snapshots (agitracker.io, 80000hours, aitoolsreview, fourweekmba).",
+    "Prediction-market prices (Kalshi, Polymarket, Manifold) pulled from public APIs on 2026-12-20; Kalshi/Polymarket OpenAI markets resolve on an announcement, not a capability test.",
+    "METR stopped updating the TH1.1 page on 2026-09-08; 2026 frontier values use the harder combined TH1.1+TH2 suite from the Nov 2026 update, which gives lower horizons for the same model. Do not mix suites on one trendline without labeling.",
+    "Benchmark series are running-frontier maxima computed from the Epoch AI Benchmarking Hub CSV download (CC BY 4.0).",
+    "median_year for range-only statements (Hinton, Amodei, Son, Musk, Suleyman) is our interpretation; see notes.",
+    "Challenger counts are employer-stated reasons in announcements, not causal estimates."
+  ]
+}

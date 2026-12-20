@@ -1,0 +1,32 @@
+{
+  "id": "theagentcompany",
+  "name": "TheAgentCompany",
+  "org": "Carnegie Mellon University",
+  "industry": "admin",
+  "occupations": [
+    "43-6014",
+    "13-1071",
+    "11-3021",
+    "13-1082"
+  ],
+  "url": "https://arxiv.org/abs/2412.14161",
+  "description": "175 multi-step tasks in a simulated software company (intranet, docs, spreadsheets, chat with simulated coworkers) spanning admin, HR, PM, finance, SWE; graded by checkpoint scripts; score is full-task completion rate.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2024-12",
+      "system": "Claude 3.5 Sonnet (OpenHands)",
+      "score": 0.24,
+      "source_url": "https://arxiv.org/html/2412.14161v1"
+    },
+    {
+      "date": "2025-05",
+      "system": "Gemini 2.5 Pro",
+      "score": 0.303,
+      "source_url": "https://arxiv.org/abs/2412.14161",
+      "note": "Revised version: 30.3% full completion, 39.3% partial-credit score; model attribution per alphaxiv summary"
+    }
+  ]
+}

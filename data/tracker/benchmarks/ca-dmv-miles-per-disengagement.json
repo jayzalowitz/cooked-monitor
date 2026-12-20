@@ -1,0 +1,58 @@
+{
+  "id": "ca-dmv-miles-per-disengagement",
+  "name": "California DMV testing: miles per disengagement",
+  "org": "California DMV (annual disengagement reports)",
+  "industry": "transportation",
+  "domain": "driving",
+  "occupations": [
+    "53-3054",
+    "53-3053"
+  ],
+  "url": "https://www.dmv.ca.gov/portal/news-and-media/autonomous-vehicle-permit-holders-in-california-logged-more-than-9-million-test-miles-between-december-1-2024-and-november-30-2025/",
+  "description": "Test miles driven with a safety driver per reported disengagement, from mandatory annual reports (Dec-Nov reporting year). Deployment-permit driverless miles are excluded, so leaders' figures understate maturity.",
+  "unit": "miles per disengagement",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2023-11",
+      "system": "Waymo",
+      "score": 17311,
+      "source_url": "https://www.therobotreport.com/autonomous-vehicles-drove-more-than-9m-miles-in-california-in-2023/"
+    },
+    {
+      "date": "2023-11",
+      "system": "Zoox",
+      "score": 177602,
+      "source_url": "https://www.therobotreport.com/autonomous-vehicles-drove-more-than-9m-miles-in-california-in-2023/"
+    },
+    {
+      "date": "2024-11",
+      "system": "Nuro",
+      "score": 2044,
+      "source_url": "https://consumerwatchdog.org/accountability/new-ca-dmv-numbers-show-uber-robotaxi-partner-nuro-could-not-go-700-miles-without-human-intervention/"
+    },
+    {
+      "date": "2025-11",
+      "system": "Waymo",
+      "score": 19234,
+      "source_url": "https://consumerwatchdog.org/accountability/new-ca-dmv-numbers-show-uber-robotaxi-partner-nuro-could-not-go-700-miles-without-human-intervention/",
+      "note": "3.35M test miles, 174 disengagements"
+    },
+    {
+      "date": "2025-11",
+      "system": "Zoox",
+      "score": 60682,
+      "source_url": "https://consumerwatchdog.org/accountability/new-ca-dmv-numbers-show-uber-robotaxi-partner-nuro-could-not-go-700-miles-without-human-intervention/",
+      "note": "1.21M miles, 20 disengagements"
+    },
+    {
+      "date": "2025-11",
+      "system": "Nuro",
+      "score": 646,
+      "source_url": "https://consumerwatchdog.org/accountability/new-ca-dmv-numbers-show-uber-robotaxi-partner-nuro-could-not-go-700-miles-without-human-intervention/",
+      "note": "157,561 miles, 244 disengagements"
+    }
+  ]
+}

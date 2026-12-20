@@ -1,0 +1,39 @@
+{
+  "id": "swe-lancer",
+  "name": "SWE-Lancer (full set)",
+  "org": "OpenAI",
+  "industry": "software",
+  "occupations": [
+    "15-1252",
+    "15-1254",
+    "11-3021"
+  ],
+  "url": "https://arxiv.org/abs/2502.12115",
+  "description": "1,488 real Upwork freelance software tasks (Expensify repo) worth $1M in actual payouts: IC tasks graded by end-to-end tests triple-verified by engineers, plus manager tasks choosing between implementation proposals. Score = fraction of the $1M earned.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": true,
+  "series": [
+    {
+      "date": "2025-02",
+      "system": "GPT-4o",
+      "score": 0.304,
+      "source_url": "https://arxiv.org/html/2502.12115v4",
+      "note": "$304k of $1M"
+    },
+    {
+      "date": "2025-02",
+      "system": "o1 (high effort)",
+      "score": 0.38,
+      "source_url": "https://arxiv.org/html/2502.12115v4",
+      "note": "$380k of $1M"
+    },
+    {
+      "date": "2025-02",
+      "system": "Claude 3.5 Sonnet",
+      "score": 0.403,
+      "source_url": "https://arxiv.org/html/2502.12115v4",
+      "note": "$403k of $1M; on public Diamond split earned $208k of $500.8k (0.415). IC SWE tasks alone only 21% pass@1. No verified later dollar-earned results found (third-party llm-stats figures are self-reported)."
+    }
+  ]
+}

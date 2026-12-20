@@ -1,0 +1,46 @@
+{
+  "id": "amazon-robot-fleet",
+  "name": "Amazon robots deployed in operations",
+  "org": "Amazon",
+  "industry": "logistics",
+  "domain": "warehouse",
+  "occupations": [
+    "53-7062",
+    "53-7065",
+    "53-7064",
+    "43-5071"
+  ],
+  "url": "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
+  "description": "Company-reported count of robots (mostly drive units) in Amazon fulfillment operations worldwide. Definitions vary between drive units and all robotic systems.",
+  "unit": "robots",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2019-03",
+      "system": "Amazon Robotics",
+      "score": 100000,
+      "source_url": "https://techcrunch.com/2019/03/17/these-are-the-robots-that-help-you-get-your-amazon-packages-on-time/"
+    },
+    {
+      "date": "2021-10",
+      "system": "Amazon Robotics",
+      "score": 350000,
+      "source_url": "https://en.wikipedia.org/wiki/Amazon_Robotics"
+    },
+    {
+      "date": "2023-10",
+      "system": "Amazon Robotics",
+      "score": 750000,
+      "source_url": "https://www.aboutamazon.com/news/operations/amazon-introduces-new-robotics-solutions"
+    },
+    {
+      "date": "2025-07",
+      "system": "Amazon Robotics",
+      "score": 1000000,
+      "source_url": "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
+      "note": "300+ facilities"
+    }
+  ]
+}

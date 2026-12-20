@@ -1,0 +1,31 @@
+{
+  "id": "starship-cumulative-deliveries",
+  "name": "Starship sidewalk robot cumulative deliveries",
+  "org": "Starship Technologies",
+  "industry": "logistics",
+  "domain": "delivery",
+  "occupations": [
+    "53-3033",
+    "53-3031"
+  ],
+  "url": "https://starship.xyz/press/autonomous-delivery-moves-into-the-mainstream-as-starship-technologies-passes-10-million-deliveries/",
+  "description": "Cumulative autonomous last-mile deliveries by Starship's sidewalk robot fleet (global, largely campuses).",
+  "unit": "deliveries (cumulative)",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-10",
+      "system": "Starship fleet (~2,700 robots)",
+      "score": 9000000,
+      "source_url": "https://www.businesswire.com/news/home/20251015387447/en"
+    },
+    {
+      "date": "2026-04",
+      "system": "Starship fleet",
+      "score": 10000000,
+      "source_url": "https://starship.xyz/press/autonomous-delivery-moves-into-the-mainstream-as-starship-technologies-passes-10-million-deliveries/"
+    }
+  ]
+}

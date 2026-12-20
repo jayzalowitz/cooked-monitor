@@ -1,0 +1,25 @@
+{
+  "id": "crmarena-pro",
+  "name": "CRMArena-Pro",
+  "org": "Salesforce AI Research",
+  "industry": "sales_retail",
+  "occupations": [
+    "41-4012",
+    "41-3091",
+    "11-2022"
+  ],
+  "url": "https://arxiv.org/abs/2505.18878",
+  "description": "19 expert-validated tasks across sales, service and configure-price-quote in simulated B2B/B2C Salesforce orgs; graded by exact match / F1 vs ground truth (single-turn shown; multi-turn much lower).",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-05",
+      "system": "Gemini 2.5 Pro",
+      "score": 0.58,
+      "source_url": "https://arxiv.org/html/2505.18878v1",
+      "note": "Single-turn (58.3% B2C / 54.1% B2B); multi-turn ~35%"
+    }
+  ]
+}

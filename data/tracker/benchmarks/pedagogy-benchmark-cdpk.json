@@ -1,0 +1,49 @@
+{
+  "id": "pedagogy-benchmark-cdpk",
+  "name": "Pedagogy Benchmark (Cross-Domain Pedagogical Knowledge)",
+  "org": "AI-for-Education.org / Fab Inc.",
+  "industry": "education",
+  "occupations": [
+    "25-2021",
+    "25-2022",
+    "25-2031"
+  ],
+  "url": "https://arxiv.org/abs/2506.18710",
+  "description": "920 multiple-choice questions from Chile's teacher certification exams (2017-2023) on pedagogy, assessment and classroom practice. Scored by accuracy; the estimated human teacher baseline is about 50%.",
+  "unit": "fraction",
+  "human_baseline": 0.5,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2023-03",
+      "system": "GPT-3.5 Turbo",
+      "score": 0.5228,
+      "source_url": "https://arxiv.org/html/2506.18710v3",
+      "note": "Dates are model release dates; scores from the Jul 2025 paper"
+    },
+    {
+      "date": "2023-03",
+      "system": "GPT-4",
+      "score": 0.7408,
+      "source_url": "https://arxiv.org/html/2506.18710v3"
+    },
+    {
+      "date": "2024-05",
+      "system": "GPT-4o",
+      "score": 0.7831,
+      "source_url": "https://arxiv.org/html/2506.18710v3"
+    },
+    {
+      "date": "2025-05",
+      "system": "Claude Opus 4 Thinking (low)",
+      "score": 0.8743,
+      "source_url": "https://arxiv.org/html/2506.18710v3"
+    },
+    {
+      "date": "2025-06",
+      "system": "Gemini 2.5 Pro",
+      "score": 0.8877,
+      "source_url": "https://arxiv.org/html/2506.18710v3"
+    }
+  ]
+}

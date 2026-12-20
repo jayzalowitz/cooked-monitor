@@ -1,0 +1,30 @@
+{
+  "id": "wmt-human-reference-not-top",
+  "name": "WMT General MT human eval: share of language pairs where human translation is NOT in top quality cluster",
+  "org": "WMT (Conference on Machine Translation)",
+  "industry": "creative_media",
+  "occupations": [
+    "27-3091"
+  ],
+  "url": "https://aclanthology.org/2025.wmt-1.22",
+  "description": "Document-level translation of news/literary/social/speech texts scored by professional annotators (Error Span Annotation); professional human reference translations are ranked alongside systems. Score = fraction of evaluated language pairs where the human reference failed to make the top statistical cluster. Shown for context but not used to drive the model: it tests one narrow slice of the job, not complete deliverables.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2024-11",
+      "system": "WMT24 field (best: Claude 3.5 Sonnet, won 9 language pairs)",
+      "score": 0.364,
+      "source_url": "https://aclanthology.org/2024.wmt-1.1.pdf",
+      "note": "Human refs in winning cluster in 7 of 11 pairs (key findings; body text says 8)"
+    },
+    {
+      "date": "2025-11",
+      "system": "WMT25 field (best: Gemini 2.5 Pro, top cluster in 14 of 16 pairs)",
+      "score": 0.6,
+      "source_url": "https://aclanthology.org/2025.wmt-1.22.pdf",
+      "note": "Human refs in top cluster for only 6 of 15 pairs; Gemini 2.5 Pro on par with or better than human in 10 pairs; harder test sets than 2024"
+    }
+  ]
+}

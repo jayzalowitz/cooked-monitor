@@ -1,0 +1,23 @@
+{
+  "id": "learnlm-tutoring-arena",
+  "name": "Arena for Learning (expert blind tutoring comparisons)",
+  "org": "Google / LearnLM team",
+  "industry": "education",
+  "occupations": [
+    "25-3041"
+  ],
+  "url": "https://arxiv.org/abs/2505.24477",
+  "description": "189 educators role-played learners in blind multi-turn tutoring sessions with paired models (1,333 match-ups). 206 experts then judged which model tutored better. Score is the head-to-head win rate with ties excluded.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-05",
+      "system": "Gemini 2.5 Pro (LearnLM-infused), overall win rate",
+      "score": 0.732,
+      "source_url": "https://arxiv.org/html/2505.24477v1",
+      "note": "Win rates: vs GPT-4o 0.818, vs o3 0.742, vs Claude 3.7 Sonnet 0.713, vs ChatGPT-4o 0.61. Google-run evaluation of its own model; there is no human-tutor arm."
+    }
+  ]
+}

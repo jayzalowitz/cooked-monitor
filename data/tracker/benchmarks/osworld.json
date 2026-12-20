@@ -1,0 +1,79 @@
+{
+  "id": "osworld",
+  "name": "OSWorld / OSWorld-Verified (computer use)",
+  "org": "XLANG Lab, University of Hong Kong",
+  "industry": "admin",
+  "occupations": [
+    "43-6014",
+    "43-9061",
+    "43-9021",
+    "43-4171"
+  ],
+  "url": "https://os-world.github.io/",
+  "description": "369 open-ended tasks in real Ubuntu/Windows desktops (office apps, browser, file management, multi-app workflows), graded by execution-based scripts checking the final state. Series mixes original OSWorld (2024) and OSWorld-Verified (Jul 2025+); 100-step budget for recent entries.",
+  "unit": "fraction",
+  "human_baseline": 0.7236,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2024-04",
+      "system": "Best baseline model (paper)",
+      "score": 0.1224,
+      "source_url": "https://arxiv.org/abs/2404.07972"
+    },
+    {
+      "date": "2024-10",
+      "system": "Claude 3.5 Sonnet (computer use, screenshot-only)",
+      "score": 0.149,
+      "source_url": "https://anthropic.com/news/developing-computer-use",
+      "note": "Next-best system 7.7%"
+    },
+    {
+      "date": "2025-01",
+      "system": "OpenAI Computer-Using Agent (Operator)",
+      "score": 0.381,
+      "source_url": "https://openai.com/index/computer-using-agent/",
+      "note": "Prior SOTA 22.0%; OpenAI lists human 72.4%"
+    },
+    {
+      "date": "2025-05",
+      "system": "Claude Sonnet 4",
+      "score": 0.422,
+      "source_url": "https://www.anthropic.com/news/claude-sonnet-4-5",
+      "note": "Cited as previous best in Sonnet 4.5 launch"
+    },
+    {
+      "date": "2025-07",
+      "system": "CoACT-1",
+      "score": 0.6076,
+      "source_url": "https://xlang.ai/blog/osworld-verified",
+      "note": "OSWorld-Verified launch snapshot"
+    },
+    {
+      "date": "2025-09",
+      "system": "Claude Sonnet 4.5",
+      "score": 0.614,
+      "source_url": "https://www.anthropic.com/news/claude-sonnet-4-5",
+      "note": "OSWorld-Verified, 100 steps, avg of 4 runs (self-reported)"
+    },
+    {
+      "date": "2025-11",
+      "system": "Claude Opus 4.5",
+      "score": 0.663,
+      "source_url": "https://anthropic.com/news/claude-opus-4-5"
+    },
+    {
+      "date": "2026-05",
+      "system": "Pointer Agent with Opus 4.7",
+      "score": 0.8364,
+      "source_url": "https://presenc.ai/research/osworld-computer-use-leaderboard-2026"
+    },
+    {
+      "date": "2026-07",
+      "system": "Intelligence-Indeed Agent",
+      "score": 0.9019,
+      "source_url": "https://presenc.ai/research/osworld-computer-use-leaderboard-2026",
+      "note": "All top-5 entries exceed the 72.36% human baseline; OSWorld 2.0 launched Jun 2026 as harder successor"
+    }
+  ]
+}

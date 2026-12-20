@@ -1,0 +1,38 @@
+{
+  "id": "diligent-moxi-cumulative-deliveries",
+  "name": "Diligent Moxi hospital robot cumulative deliveries",
+  "org": "Diligent Robotics (Serve Robotics subsidiary from 2026)",
+  "industry": "care_personal",
+  "domain": "care",
+  "occupations": [
+    "31-1131"
+  ],
+  "url": "https://www.healthcaredive.com/press-release/20250715-diligent-robotics-leads-us-adoption-of-hospital-pharmacy-robotics-redef/",
+  "description": "Cumulative fetch-and-deliver tasks done by Moxi mobile manipulators in US hospitals. These are tasks otherwise done by nursing assistants, techs and nurses.",
+  "unit": "deliveries (cumulative)",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-02",
+      "system": "Moxi fleet",
+      "score": 1000000,
+      "source_url": "https://www.diligentrobots.com/blog/not-a-pilot-not-a-prototypediligent-robotics-hits-1-million-humanoid-deliveriesnbspacross-fleetnbspsupportingnbsphealthcare-customers"
+    },
+    {
+      "date": "2025-07",
+      "system": "Moxi fleet",
+      "score": 1100000,
+      "source_url": "https://www.healthcaredive.com/press-release/20250715-diligent-robotics-leads-us-adoption-of-hospital-pharmacy-robotics-redef/",
+      "note": ">1.1M deliveries, >300k pharmacy deliveries, 125k elevator rides, 30+ health systems"
+    },
+    {
+      "date": "2026-01",
+      "system": "Moxi fleet",
+      "score": 1250000,
+      "source_url": "https://www.nasdaq.com/press-release/serve-robotics-acquire-diligent-robotics-expanding-physical-ai-platform-beyond",
+      "note": "'1.25 million tasks' in 25+ hospitals per the Serve acquisition announcement (tasks, not strictly deliveries; from search summary)."
+    }
+  ]
+}

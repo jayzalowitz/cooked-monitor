@@ -1,0 +1,50 @@
+{
+  "id": "waymo-paid-rides-per-week",
+  "name": "Waymo paid robotaxi rides per week (US)",
+  "org": "Waymo",
+  "industry": "transportation",
+  "domain": "driving",
+  "occupations": [
+    "53-3054",
+    "53-3053"
+  ],
+  "url": "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/",
+  "description": "Company-reported weekly paid driverless rides in the US; the clearest volume measure of robotaxis displacing ride-hail and taxi driving.",
+  "unit": "paid rides/week",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2024-05",
+      "system": "Waymo One",
+      "score": 50000,
+      "source_url": "https://www.engadget.com/waymo-says-its-robotaxis-are-now-making-50000-paid-trips-every-week-130005096.html"
+    },
+    {
+      "date": "2024-08",
+      "system": "Waymo One",
+      "score": 100000,
+      "source_url": "https://techcrunch.com/2024/08/20/waymo-is-now-giving-100000-robotaxi-rides-week"
+    },
+    {
+      "date": "2025-02",
+      "system": "Waymo One",
+      "score": 200000,
+      "source_url": "https://techcrunch.com/2025/02/27/waymo-has-doubled-its-weekly-robotaxi-rides-in-less-than-a-year/"
+    },
+    {
+      "date": "2025-04",
+      "system": "Waymo One",
+      "score": 250000,
+      "source_url": "https://www.entrepreneur.com/business-news/waymo-reports-robotaxis-are-booked-250000-times-a-week/490644"
+    },
+    {
+      "date": "2026-03",
+      "system": "Waymo One",
+      "score": 500000,
+      "source_url": "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/",
+      "note": "10 US cities. Goal of 1M/week by end-2026 not confirmed met as of Dec 2026."
+    }
+  ]
+}

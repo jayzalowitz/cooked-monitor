@@ -1,0 +1,33 @@
+{
+  "id": "figure-helix-package-handling",
+  "name": "Figure Helix humanoid package handling: barcode-orientation success",
+  "org": "Figure AI",
+  "industry": "logistics",
+  "domain": "material_moving",
+  "occupations": [
+    "53-7062",
+    "53-7064"
+  ],
+  "url": "https://www.figure.ai/news/scaling-helix-logistics",
+  "description": "Share of packages a Figure humanoid places on a conveyor with the barcode correctly oriented for scanning in a parcel-induction task. Company-run evaluation, not an independent benchmark; speed improved from ~5.0 to ~4.05 s per package.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-02",
+      "system": "Helix (initial logistics policy)",
+      "score": 0.7,
+      "source_url": "https://www.figure.ai/news/scaling-helix-logistics",
+      "note": "'roughly 70%' baseline described in the June 2025 post"
+    },
+    {
+      "date": "2025-06",
+      "system": "Helix (60 h demos, larger decoder)",
+      "score": 0.94,
+      "source_url": "https://www.figure.ai/news/scaling-helix-logistics",
+      "note": "~4.05-4.31 s/package; post says 'approaching human-level' speed but gives no human number"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "waymo-injury-crash-reduction-vs-human",
+  "name": "Waymo crash reduction vs human drivers (same areas)",
+  "org": "Waymo Safety Impact hub",
+  "industry": "transportation",
+  "domain": "driving",
+  "occupations": [
+    "53-3054",
+    "53-3053"
+  ],
+  "url": "https://waymo.com/safety/impact",
+  "description": "Share of crashes avoided relative to a human-driver benchmark in the same cities (1 - Waymo rate / human rate). 'any-injury' and 'serious-injury-or-worse' are tracked as separate systems. Company-published; serious-injury estimates rest on few events.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2023-10",
+      "system": "any-injury crashes",
+      "score": 0.85,
+      "source_url": "https://waymo.com/blog/2023/12/waymo-significantly-outperforms-comparable-human-benchmarks-over-7-million/",
+      "note": "7.14M rider-only miles"
+    },
+    {
+      "date": "2026-03",
+      "system": "any-injury crashes",
+      "score": 0.82,
+      "source_url": "https://waymo.com/blog/shorts/safetydata-june26/",
+      "note": "220M+ miles"
+    },
+    {
+      "date": "2026-03",
+      "system": "serious-injury-or-worse crashes",
+      "score": 0.94,
+      "source_url": "https://waymo.com/blog/shorts/safetydata-june26/",
+      "note": "220M+ miles"
+    },
+    {
+      "date": "2026-09",
+      "system": "any-injury crashes",
+      "score": 0.84,
+      "source_url": "https://waymo.com/blog/shorts/dec2026safetyhub/",
+      "note": "339M miles"
+    },
+    {
+      "date": "2026-09",
+      "system": "serious-injury-or-worse crashes",
+      "score": 0.95,
+      "source_url": "https://waymo.com/blog/shorts/dec2026safetyhub/",
+      "note": "339M miles; '20x fewer'"
+    }
+  ]
+}

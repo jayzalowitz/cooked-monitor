@@ -1,0 +1,57 @@
+{
+  "id": "swe-bench-pro-public",
+  "name": "SWE-Bench Pro (public set)",
+  "org": "Scale AI",
+  "industry": "software",
+  "occupations": [
+    "15-1252",
+    "15-1253",
+    "15-1254",
+    "15-1251"
+  ],
+  "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public",
+  "description": "731 long-horizon, enterprise-style issues from GPL repos (multi-file patches) graded by tests; Scale's standardized leaderboard. At launch (Sep 2025) GPT-5 scored 23.3% under the original harness; later rows use other harnesses (e.g., mini-swe-agent).",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-05",
+      "system": "Claude Sonnet 4",
+      "score": 0.427,
+      "source_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public",
+      "note": "Dated by model release; leaderboard shows no eval dates"
+    },
+    {
+      "date": "2025-09",
+      "system": "Claude Sonnet 4.5",
+      "score": 0.436,
+      "source_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+    },
+    {
+      "date": "2025-11",
+      "system": "Claude Opus 4.5",
+      "score": 0.4589,
+      "source_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+    },
+    {
+      "date": "2026-02",
+      "system": "Claude Opus 4.6 (thinking, mini-swe-agent)",
+      "score": 0.519,
+      "source_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+    },
+    {
+      "date": "2026-03",
+      "system": "GPT-5.4 (xHigh, mini-swe-agent)",
+      "score": 0.591,
+      "source_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+    },
+    {
+      "date": "2026-07",
+      "system": "Meta Muse Spark 1.1 (mini-swe-agent)",
+      "score": 0.615,
+      "source_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public",
+      "note": "Top of Scale board when read Dec 2026. Vendor self-reports are higher (e.g., Meta's table lists Claude Opus 4.8 at 69.2), not on Scale's standardized board. Epoch rates the benchmark 'flawed' (audits estimate 30%+ broken tasks)."
+    }
+  ]
+}

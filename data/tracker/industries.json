@@ -1,0 +1,24 @@
+{
+  "_comment": "Industries are clusters of occupations (SOC codes), not NAICS industries. An occupation belongs to the industry whose rule is the longest matching SOC prefix. Every signal and benchmark is tagged with one of these keys.",
+  "industries": [
+    { "key": "legal",               "label": "Legal",                    "rules": ["23", "43-6012"] },
+    { "key": "software",            "label": "Software & data",          "rules": ["15-12", "15-2051", "15-2098"] },
+    { "key": "finance",             "label": "Finance & accounting",     "rules": ["13-2", "43-3", "13-1031", "13-1032", "41-3031", "43-4011", "43-4041", "43-4131", "43-4141", "43-9041"] },
+    { "key": "healthcare",          "label": "Healthcare (clinical)",    "rules": ["29", "31-9094", "31-9092", "31-9091"] },
+    { "key": "customer_service",    "label": "Customer service",         "rules": ["43-4051", "41-9041", "43-4171", "43-2011", "43-4181"] },
+    { "key": "admin",               "label": "Office & admin",           "rules": ["43"] },
+    { "key": "creative_media",      "label": "Creative & media",         "rules": ["27-1", "27-3", "27-4", "13-1161"] },
+    { "key": "education",           "label": "Education",                "rules": ["25"] },
+    { "key": "management_business", "label": "Management & business",    "rules": ["11", "13-1"] },
+    { "key": "engineering_science", "label": "Engineering & science",    "rules": ["17", "19", "15-2"] },
+    { "key": "sales_retail",        "label": "Sales & retail",           "rules": ["41"] },
+    { "key": "transportation",      "label": "Transportation & driving", "rules": ["53-1", "53-2", "53-3", "53-4", "53-5", "53-6"] },
+    { "key": "logistics",           "label": "Warehouse & logistics",    "rules": ["53-7", "43-5", "53-3031", "53-3033"] },
+    { "key": "manufacturing",       "label": "Manufacturing",            "rules": ["51"] },
+    { "key": "construction_trades", "label": "Construction & trades",    "rules": ["47", "49"] },
+    { "key": "food_hospitality",    "label": "Food, hospitality & cleaning", "rules": ["35", "37"] },
+    { "key": "agriculture",         "label": "Agriculture",              "rules": ["45"] },
+    { "key": "care_personal",       "label": "Care & personal services", "rules": ["31", "39", "21", "27-2"] },
+    { "key": "public_safety",       "label": "Public safety",            "rules": ["33"] }
+  ]
+}

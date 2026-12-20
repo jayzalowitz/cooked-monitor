@@ -1,0 +1,37 @@
+{
+  "id": "bar-exam-mbe",
+  "name": "Bar exam multiple-choice (MBE)",
+  "org": "Various (Katz et al.; NCBE practice exam runs)",
+  "industry": "legal",
+  "occupations": [
+    "23-1011"
+  ],
+  "url": "https://iit.edu/news/gpt-4-passes-bar-exam",
+  "description": "Share of Multistate Bar Exam multiple-choice questions answered correctly. A licensing knowledge test, not a work sample; GPT-4's 2023 '90th percentile' UBE claim was later disputed (Martinez 2024: below 69th percentile overall, ~48th on essays).",
+  "unit": "fraction",
+  "human_baseline": 0.68,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2023-03",
+      "system": "GPT-4",
+      "score": 0.757,
+      "source_url": "https://iit.edu/news/gpt-4-passes-bar-exam",
+      "note": "Katz, Bommarito, Gao, Arredondo; UBE total ~297. Human average 68% on MBE."
+    },
+    {
+      "date": "2026-03",
+      "system": "ChatGPT 5.2",
+      "score": 0.935,
+      "source_url": "https://www.lawnext.com/2026/03/ai-built-for-law-outperforms-chatgpt-claude-and-gemini-on-legal-reasoning-benchmark.html",
+      "note": "NCBE MBE complete practice exam (200 Qs), vendor (Descrybe) press release. Gemini 3 Pro 92.0%, Claude Opus 4.5 88.5%."
+    },
+    {
+      "date": "2026-03",
+      "system": "DescrybeLM",
+      "score": 1.0,
+      "source_url": "https://www.lawnext.com/2026/03/ai-built-for-law-outperforms-chatgpt-claude-and-gemini-on-legal-reasoning-benchmark.html",
+      "note": "200/200, self-reported by vendor; practice exam, possible contamination."
+    }
+  ]
+}

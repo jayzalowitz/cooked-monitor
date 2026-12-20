@@ -1,0 +1,56 @@
+{
+  "id": "tutorbench",
+  "name": "TutorBench",
+  "org": "Scale AI",
+  "industry": "education",
+  "occupations": [
+    "25-3041",
+    "25-2031",
+    "25-1099"
+  ],
+  "url": "https://labs.scale.com/leaderboard/tutorbench",
+  "description": "1,490 expert-written high-school and AP tutoring prompts (adaptive explanations, feedback on student work, active-learning hints). Scored against sample-specific expert rubrics by an LLM judge (0.78 agreement with humans).",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2024-05",
+      "system": "GPT-4o",
+      "score": 0.3612,
+      "source_url": "https://labs.scale.com/leaderboard/tutorbench",
+      "note": "Dates are model release dates; benchmark released Oct 2025"
+    },
+    {
+      "date": "2025-05",
+      "system": "Claude Opus 4",
+      "score": 0.4546,
+      "source_url": "https://labs.scale.com/leaderboard/tutorbench"
+    },
+    {
+      "date": "2025-06",
+      "system": "o3-pro",
+      "score": 0.5462,
+      "source_url": "https://labs.scale.com/leaderboard/tutorbench"
+    },
+    {
+      "date": "2025-08",
+      "system": "GPT-5",
+      "score": 0.5533,
+      "source_url": "https://labs.scale.com/leaderboard/tutorbench"
+    },
+    {
+      "date": "2026-03",
+      "system": "GPT-5.4 Pro",
+      "score": 0.5662,
+      "source_url": "https://labs.scale.com/leaderboard/tutorbench"
+    },
+    {
+      "date": "2026-04",
+      "system": "Muse Spark (Meta)",
+      "score": 0.6855,
+      "source_url": "https://labs.scale.com/leaderboard/tutorbench",
+      "note": "Meta released Muse Spark 2026-04-08 (https://techcrunch.com/2026/04/08/meta-debuts-the-muse-spark-model-in-a-ground-up-overhaul-of-its-ai/)"
+    }
+  ]
+}

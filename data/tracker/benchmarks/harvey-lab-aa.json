@@ -1,0 +1,44 @@
+{
+  "id": "harvey-lab-aa",
+  "name": "Harvey LAB-AA v1.1 (Artificial Analysis, hallucination-gated all-pass)",
+  "org": "Artificial Analysis / Harvey",
+  "industry": "legal",
+  "occupations": [
+    "23-1011",
+    "23-2011"
+  ],
+  "url": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+  "description": "Artificial Analysis' implementation of Harvey LAB: 120 private tasks (5 per practice area x 24) producing deliverables such as M&A change-of-control reports, deposition outlines and disclosure schedules; three-LLM-judge panel grades every rubric criterion, and a task scores only if all criteria pass AND a Harvey-built check finds no material hallucination (wrong party, amount, date, obligation). Strictest LAB variant.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2026-10",
+      "system": "Grok 4.7 (xhigh)",
+      "score": 0.094,
+      "source_url": "https://artificialanalysis.ai/articles/harvey-lab-aa-v1-1",
+      "note": "Launch (Oct 8, 2026). >60% of otherwise-passing results contained a material hallucination; Muse Spark 1.3 would be 26.7% ungated."
+    },
+    {
+      "date": "2026-10",
+      "system": "GPT-6 Astra (max)",
+      "score": 0.086,
+      "source_url": "https://artificialanalysis.ai/articles/harvey-lab-aa-v1-1"
+    },
+    {
+      "date": "2026-11",
+      "system": "OpenAI Astra for Law 6.2 (Max)",
+      "score": 0.208,
+      "source_url": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "note": "Leader; criterion pass rate 94.4%. Also reported by OpenAI via LawSites Nov 18, 2026."
+    },
+    {
+      "date": "2026-12",
+      "system": "GPT-6.3 Astra (Max)",
+      "score": 0.175,
+      "source_url": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "note": "Leaderboard retrieved Dec 2026; Claude Fable 5.2 (Max) 7.2%."
+    }
+  ]
+}

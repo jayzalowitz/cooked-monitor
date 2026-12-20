@@ -1,0 +1,38 @@
+name: New signal
+description: Report something that happened (a benchmark result, layoff, deployment, regulation, study) for the tracker.
+title: "[signal] "
+labels: ["signal"]
+body:
+  - type: dropdown
+    id: industry
+    attributes:
+      label: Industry
+      options: [legal, software, finance, healthcare, customer_service, admin, creative_media, education, management_business, engineering_science, sales_retail, transportation, logistics, manufacturing, construction_trades, food_hospitality, agriculture, care_personal, public_safety]
+    validations: { required: true }
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [benchmark, adoption, deployment, layoffs_hiring, regulation, study, product, funding, incident]
+    validations: { required: true }
+  - type: input
+    id: date
+    attributes: { label: Date (YYYY-MM-DD or YYYY-MM) }
+    validations: { required: true }
+  - type: input
+    id: title
+    attributes: { label: Headline }
+    validations: { required: true }
+  - type: textarea
+    id: summary
+    attributes: { label: What happened (1–2 factual sentences, include the key number) }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: Source URL }
+    validations: { required: true }
+  - type: textarea
+    id: effect
+    attributes:
+      label: Should this move the model? (optional)
+      description: e.g. "lag_add -0.5 — big firms are adopting faster than expected". Leave blank for context-only.

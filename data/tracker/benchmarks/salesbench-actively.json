@@ -1,0 +1,24 @@
+{
+  "id": "salesbench-actively",
+  "name": "SalesBench (Actively AI, hosted by Vals)",
+  "org": "Actively AI / Vals AI",
+  "industry": "sales_retail",
+  "occupations": [
+    "41-4012",
+    "41-3091"
+  ],
+  "url": "https://www.vals.ai/community/salesbench",
+  "description": "275 tasks across 11 sales task types (deal reviews, customer-facing emails, internal/external sales documents and slides) in synthetic deal environments; reported as accuracy. Vendor-built; grading details not published on the page.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2026-12",
+      "system": "GPT-6.2 Astra",
+      "score": 0.5597,
+      "source_url": "https://www.vals.ai/community/salesbench",
+      "note": "Updated 2026-12-08; +/-1.00"
+    }
+  ]
+}

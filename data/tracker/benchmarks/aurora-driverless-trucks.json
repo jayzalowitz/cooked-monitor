@@ -1,0 +1,38 @@
+{
+  "id": "aurora-driverless-trucks",
+  "name": "Aurora driverless Class 8 trucks in fleet",
+  "org": "Aurora Innovation",
+  "industry": "transportation",
+  "domain": "trucking",
+  "occupations": [
+    "53-3032"
+  ],
+  "url": "https://www.freightwaves.com/news/aurora-q3-2026-earnings",
+  "description": "Number of trucks running (or built to run) with no human driver on Aurora's Texas lanes; leading indicator for long-haul driver displacement.",
+  "unit": "trucks",
+  "human_baseline": null,
+  "higher_is_better": true,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-05",
+      "system": "Aurora Driver",
+      "score": 1,
+      "source_url": "https://techcrunch.com/2025/05/01/aurora-launches-commercial-self-driving-truck-service-in-texas"
+    },
+    {
+      "date": "2025-10",
+      "system": "Aurora Driver",
+      "score": 5,
+      "source_url": "https://techcrunch.com/2025/10/28/aurora-expands-self-driving-trucks-route-to-el-paso",
+      "note": "100,000+ driverless miles"
+    },
+    {
+      "date": "2026-10",
+      "system": "Aurora Driver",
+      "score": 20,
+      "source_url": "https://www.aztechcouncil.org/aurora-announces-third-quarter-2026-results/",
+      "note": "'20+ driverless trucks already built and coming into the fleet'; 200 expected by end of Feb 2027"
+    }
+  ]
+}

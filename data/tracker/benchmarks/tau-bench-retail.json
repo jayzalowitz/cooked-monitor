@@ -1,0 +1,68 @@
+{
+  "id": "tau-bench-retail",
+  "name": "tau-bench / tau2-bench Retail (pass^1)",
+  "org": "Sierra Research",
+  "industry": "customer_service",
+  "occupations": [
+    "43-4051"
+  ],
+  "url": "https://github.com/sierra-research/tau-bench",
+  "description": "Agent acts as an online-retail customer service rep, talking to an LLM-simulated customer and using order/returns APIs under a written policy; graded by whether the final database state and outputs match the correct resolution.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2024-06",
+      "system": "GPT-4o (function calling)",
+      "score": 0.61,
+      "source_url": "https://arxiv.org/abs/2406.12045",
+      "note": "Launch paper, approx. ~61%; abstract: <50% average across domains, pass^8 <25% in retail"
+    },
+    {
+      "date": "2024-10",
+      "system": "Claude 3.5 Sonnet (new)",
+      "score": 0.692,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-retail",
+      "note": "Vendor-reported, aggregated by llm-stats"
+    },
+    {
+      "date": "2024-12",
+      "system": "o1",
+      "score": 0.708,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-retail"
+    },
+    {
+      "date": "2025-02",
+      "system": "Claude 3.7 Sonnet",
+      "score": 0.812,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-retail"
+    },
+    {
+      "date": "2025-05",
+      "system": "Claude Opus 4",
+      "score": 0.814,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-retail"
+    },
+    {
+      "date": "2025-08",
+      "system": "Claude Opus 4.1",
+      "score": 0.824,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-retail"
+    },
+    {
+      "date": "2025-09",
+      "system": "Claude Sonnet 4.5",
+      "score": 0.862,
+      "source_url": "https://llm-stats.com/benchmarks/tau-bench-retail",
+      "note": "Self-reported on tau2-bench retail; Sierra-verified board lists ~0.72 for same model"
+    },
+    {
+      "date": "2026-02",
+      "system": "Qwen3.5-397B-A17B (Sierra-verified tau2 submission)",
+      "score": 0.8443,
+      "source_url": "https://www.llmreference.com/benchmark/tau2-bench",
+      "note": "Evaluated 2026-02-27 on official tau2-bench text board; harness differs from vendor reports"
+    }
+  ]
+}

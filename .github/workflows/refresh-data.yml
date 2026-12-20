@@ -1,0 +1,33 @@
+name: Rebuild data from sources
+
+# Re-downloads every public dataset and rebuilds docs/data. Opens a PR if
+# anything changed. Runs monthly; trigger manually any time.
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: ./scripts/fetch_data.sh
+      - run: python3 scripts/build_data.py
+      - run: node --test tests/*.test.mjs
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          title: "data: refresh source datasets"
+          branch: data-refresh
+          commit-message: "data: refresh source datasets"
+          body: Automated rebuild of docs/data from the public sources in scripts/fetch_data.sh.

@@ -1,0 +1,36 @@
+{
+  "id": "vals-corpfin",
+  "name": "Vals AI CorpFin v2 (credit agreements)",
+  "org": "Vals AI",
+  "industry": "finance",
+  "occupations": [
+    "13-2051",
+    "13-2041"
+  ],
+  "url": "https://www.vals.ai/benchmarks/corp_fin_v2",
+  "description": "858 expert-written questions on long (often 200+ page) private credit agreements: term extraction, numeric and multi-section reasoning, market-standard judgment; graded correct/incorrect vs expert answers by an LLM judge.",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2025-02",
+      "system": "DeepSeek R1",
+      "score": 0.631,
+      "source_url": "https://www.vals.ai/benchmarks/corp_fin_v2-02-11-2025"
+    },
+    {
+      "date": "2025-03",
+      "system": "Gemini 2.5 Pro Exp",
+      "score": 0.684,
+      "source_url": "https://www.vals.ai/benchmarks/corp_fin_v2-03-28-2025"
+    },
+    {
+      "date": "2026-08",
+      "system": "Claude Opus 5",
+      "score": 0.7319,
+      "source_url": "https://www.vals.ai/benchmarks/corp_fin_v2",
+      "note": "Final leaderboard; benchmark archived as saturated"
+    }
+  ]
+}

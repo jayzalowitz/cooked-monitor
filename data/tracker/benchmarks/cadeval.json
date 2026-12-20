@@ -1,0 +1,54 @@
+{
+  "id": "cadeval",
+  "name": "CadEval (text-to-CAD)",
+  "org": "CadEval (tracked by Epoch AI)",
+  "industry": "engineering_science",
+  "occupations": [
+    "17-2141",
+    "17-3013"
+  ],
+  "url": "https://epoch.ai/benchmarks/cad-eval",
+  "description": "50 text prompts describing mechanical parts; the model must write an OpenSCAD-style CAD program whose rendered solid matches the reference within geometric tolerances (Chamfer/Hausdorff distance, volume).",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2024-08",
+      "system": "GPT-4o",
+      "score": 0.26,
+      "source_url": "https://epoch.ai/benchmarks/cad-eval"
+    },
+    {
+      "date": "2024-09",
+      "system": "Gemini 1.5 Pro",
+      "score": 0.34,
+      "source_url": "https://epoch.ai/benchmarks/cad-eval"
+    },
+    {
+      "date": "2024-10",
+      "system": "Claude 3.5 Sonnet (Oct)",
+      "score": 0.48,
+      "source_url": "https://epoch.ai/benchmarks/cad-eval"
+    },
+    {
+      "date": "2024-12",
+      "system": "o1 (medium)",
+      "score": 0.56,
+      "source_url": "https://epoch.ai/benchmarks/cad-eval"
+    },
+    {
+      "date": "2025-03",
+      "system": "Gemini 2.5 Pro (preview)",
+      "score": 0.64,
+      "source_url": "https://epoch.ai/benchmarks/cad-eval"
+    },
+    {
+      "date": "2025-04",
+      "system": "o3 (medium)",
+      "score": 0.74,
+      "source_url": "https://epoch.ai/benchmarks/cad-eval",
+      "note": "Latest entry in Epoch data; no newer models evaluated."
+    }
+  ]
+}

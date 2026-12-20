@@ -1,0 +1,51 @@
+{
+  "id": "medqa-usmle",
+  "name": "MedQA (USMLE-style exam questions)",
+  "org": "Jin et al.; Vals AI leaderboard",
+  "industry": "healthcare",
+  "occupations": [
+    "29-1215",
+    "29-1216",
+    "29-1228"
+  ],
+  "url": "https://vals.ai/benchmarks/medqa",
+  "description": "Multiple-choice US Medical Licensing Exam-style questions, scored by accuracy. Vals archived it in 2026 as saturated (most new models score above 95%).",
+  "unit": "fraction",
+  "human_baseline": null,
+  "work_sample": false,
+  "series": [
+    {
+      "date": "2022-12",
+      "system": "Med-PaLM (Google)",
+      "score": 0.676,
+      "source_url": "https://sites.research.google/med-palm/",
+      "note": "Google-reported; first AI to pass the USMLE-style threshold"
+    },
+    {
+      "date": "2023-05",
+      "system": "Med-PaLM 2 (Google)",
+      "score": 0.865,
+      "source_url": "https://ar5iv.labs.arxiv.org/html/2305.09617",
+      "note": "Google-reported, not run by Vals"
+    },
+    {
+      "date": "2024-08",
+      "system": "GPT-4o (2024-08-06)",
+      "score": 0.8816,
+      "source_url": "https://vals.ai/benchmarks/medqa"
+    },
+    {
+      "date": "2024-12",
+      "system": "o1",
+      "score": 0.9652,
+      "source_url": "https://vals.ai/benchmarks/medqa"
+    },
+    {
+      "date": "2025-11",
+      "system": "GPT-5.1",
+      "score": 0.9638,
+      "source_url": "https://vals.ai/benchmarks/medqa",
+      "note": "Vals snapshot 2026-04-16; benchmark archived as saturated"
+    }
+  ]
+}
