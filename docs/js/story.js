@@ -5,15 +5,15 @@ import { el, pct, yr, jobsWords, jobsK, copyButton, quote, pageURL, tierColor, T
 
 // How to say each forecast preset in a sentence.
 const PRESET_TEXT = {
-  'AI 2027 scenario': { name: 'The AI 2027 scenario', noun: 'the AI 2027 scenario', as: 'as the AI 2027 scenario imagines' },
-  'Prediction markets': { name: 'Prediction markets', noun: 'the prediction-market forecast', as: 'as prediction markets expect' },
-  'Kurzweil': { name: "Ray Kurzweil's forecast", noun: "Ray Kurzweil's forecast", as: 'as Ray Kurzweil predicts' },
-  'Metaculus': { name: 'Metaculus community forecast', noun: 'the Metaculus community forecast', as: 'as the Metaculus community forecasts' },
-  'Superforecasters': { name: "Superforecasters' median", noun: "the superforecasters' median forecast", as: 'as superforecasters expect' },
-  'AI experts': { name: "AI researchers' median", noun: "AI researchers' median forecast", as: 'as AI researchers expect' },
-  'Slow': { name: 'A slow path (illustrative)', noun: 'an illustrative slow path', as: 'on an illustrative slow path' },
+  'AI 2027 scenario': { name: 'The AI 2027 scenario', noun: 'the AI 2027 scenario', as: 'the year the AI 2027 scenario imagines' },
+  "OpenAI's goal": { name: "OpenAI's goal: an AI researcher", noun: "OpenAI's goal of an AI researcher by 2028", as: 'when OpenAI aims to have an AI that does AI research' },
+  'Kurzweil': { name: "Ray Kurzweil's forecast", noun: "Ray Kurzweil's date for human-level AI", as: "Ray Kurzweil's date for human-level AI" },
+  'Metaculus': { name: 'Metaculus community forecast', noun: 'the Metaculus community forecast', as: "the Metaculus community's date for general AI" },
+  'Superforecasters': { name: "Superforecasters' median", noun: "the superforecasters' median forecast", as: "superforecasters' median for human-level AI" },
+  'AI experts': { name: "AI researchers' median", noun: "AI researchers' median forecast", as: "AI researchers' median for human-level AI" },
+  'Slow': { name: 'A slow path (illustrative)', noun: 'an illustrative slow path', as: 'an illustrative slow path' },
 };
-const presetText = p => PRESET_TEXT[p.label] || { name: `${p.label} forecast`, noun: `the ${p.label} forecast`, as: `as the ${p.label} forecast expects` };
+const presetText = p => PRESET_TEXT[p.label] || { name: `${p.label} forecast`, noun: `the ${p.label} forecast`, as: `the ${p.label} forecast` };
 
 export function presetFor(ctx) {
   return (ctx.scenarios.presets || []).find(p => p.year === ctx.state.agiYear) || null;
@@ -23,11 +23,11 @@ export function scenarioName(ctx) {
   const p = presetFor(ctx);
   return p ? presetText(p).name : 'Your own scenario';
 }
-/** "assuming AGI arrives in 2030 (the Metaculus community forecast)" + settings. */
+/** "assuming the singularity hits in 2030 (the Metaculus community forecast)" + settings. */
 export function scenarioPhrase(ctx, { settings = true } = {}) {
   const { state } = ctx;
   const p = presetFor(ctx);
-  let s = `assuming AGI arrives in ${state.agiYear}`;
+  let s = `assuming the singularity hits in ${state.agiYear}`;
   if (p) s += ` (${presetText(p).noun})`;
   if (settings) {
     if (state.adoption < 1) s += ' and fast adoption';
@@ -41,7 +41,7 @@ export function settingsSummary(ctx) {
   const a = state.adoption < 1 ? 'Fast' : state.adoption > 1 ? 'Slow' : 'Normal';
   return `${a} adoption · evidence ${state.useSignals ? 'on' : 'off'}`;
 }
-/** Query params that reopen the current scenario (AGI year always explicit). */
+/** Query params that reopen the current scenario (singularity year always explicit). */
 export function scenarioParams(ctx, extra = {}) {
   const { state } = ctx;
   return {
@@ -123,7 +123,7 @@ export function renderHero(ctx, S) {
       el('mark', {}, 'fully cooked'), ' by ', b('2035'), `: 80% of the work automated. `);
   }
   parts.push('AI and robots can already do ', b(pct(S.techNow)), ' of the work Americans are paid to do. ',
-    `If AGI arrives in `, b(String(state.agiYear)), `${as} `);
+    `If the singularity hits in `, b(String(state.agiYear)), `${as} `);
   if (S.halfYear) parts.push('half of all US work is actually automated by ', b(yr(S.halfYear)), '.');
   else parts.push('less than half of US work is ever automated.');
   dek.replaceChildren(...parts);

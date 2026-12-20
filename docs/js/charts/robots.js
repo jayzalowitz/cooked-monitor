@@ -47,7 +47,7 @@ function domainChart(ctx) {
   const ph = d3.sum(occupations, o => o.emp * o.phys);
   const ready = d3.sum(occupations, o => o.emp * o.phys * M.robotAt(domains[o.dom] || domains.general, M.NOW, p)) / (ph || 1);
   document.getElementById('robots-dek').textContent =
-    `Software alone can't cook a roofer. Physical work is ${pct(ph / tot)} of all US work, and robots can do about ${pct(ready)} of it commercially today, mostly in warehouses, factories and on farms. An earlier AGI speeds them up, but robots still have to be built, sold and trusted, so the hardest hands-on work keeps the longest lag.`;
+    `Software alone can't cook a roofer. Physical work is ${pct(ph / tot)} of all US work, and robots can do about ${pct(ready)} of it commercially today, mostly in warehouses, factories and on farms. An earlier singularity speeds them up, because AI designs the robots, but robots still have to be built, sold and trusted, so the hardest hands-on work keeps the longest lag.`;
 
   const box = document.getElementById('robot-domains');
   const W = chartWidth(box, 560);
@@ -55,7 +55,7 @@ function domainChart(ctx) {
   const RH = narrow ? 38 : 23;
   const m = narrow ? { t: 44, r: 38, b: 26, l: 4 } : { t: 44, r: 40, b: 26, l: Math.min(220, W * 0.4) };
   const H = m.t + m.b + rows.length * RH;
-  const svg = svgIn(box, W, H).attr('aria-label', `Year robots can do half the work, by kind of physical work, assuming AGI in ${state.agiYear}`);
+  const svg = svgIn(box, W, H).attr('aria-label', `Year robots can do half the work, by kind of physical work, assuming the singularity hits in ${state.agiYear}`);
   const BW = narrow ? 40 : 44;
   const x = d3.scaleLinear([2026, 2052], [m.l + BW + 14, W - m.r]).clamp(true);
   const bx = d3.scaleLinear([0, 0.5], [0, BW]).clamp(true);
@@ -69,12 +69,12 @@ function domainChart(ctx) {
   if (ax != null) {
     const end = ax > W - 90;
     svg.append('text').attr('class', 'ref-label strong halo').attr('x', end ? ax - 4 : ax + 4).attr('y', m.t - 10)
-      .attr('text-anchor', end ? 'end' : 'start').text(`AGI ${state.agiYear}`);
+      .attr('text-anchor', end ? 'end' : 'start').text(`Singularity ${state.agiYear}`);
   }
 
   const g = svg.selectAll('g.r').data(rows).join('g').attr('class', 'r focus-ring').attr('tabindex', 0)
     .attr('transform', (d, i) => `translate(0,${m.t + i * RH})`)
-    .attr('aria-label', d => `${d.label}: robots can do ${pct(d.now)} today; half by ${yr(d.eff)}${d.eff < d.y50 - 0.05 ? `, pulled forward from ${d.y50} by AGI` : ''}`);
+    .attr('aria-label', d => `${d.label}: robots can do ${pct(d.now)} today; half by ${yr(d.eff)}${d.eff < d.y50 - 0.05 ? `, pulled forward from ${d.y50} by the singularity` : ''}`);
   g.append('rect').attr('class', 'hit').attr('x', 0).attr('y', 0).attr('width', W).attr('height', RH);
   const cy = narrow ? RH - 11 : RH / 2;
   g.append('text').attr('class', 'lbl').attr('x', narrow ? m.l : m.l - 10).attr('y', narrow ? 14 : cy + 4)
@@ -96,18 +96,18 @@ function domainChart(ctx) {
   tipOn(g, d => [
     { text: `Half the work by ${yr(d.eff)}`, cls: 'tv' },
     { text: d.label },
-    { text: `Robots can do ${pct(d.now)} today · research estimate for half: ${d.y50}${d.eff < d.y50 - 0.05 ? `, pulled to ${yr(d.eff)} by AGI in ${state.agiYear}` : ''}`, cls: 'tn' },
+    { text: `Robots can do ${pct(d.now)} today · research estimate for half: ${d.y50}${d.eff < d.y50 - 0.05 ? `, pulled to ${yr(d.eff)} by the singularity in ${state.agiYear}` : ''}`, cls: 'tn' },
     { text: `About ${jobsWords(d.jobs)} jobs' worth of physical work`, cls: 'tn' },
   ]);
   box.prepend(el('div', { class: 'legend' },
     el('span', {}, el('span', { class: 'sw', style: `background:${SERIES[0]};height:8px;border-radius:4px` }), 'Robots can do today (bar = 0 to 50%)'),
     el('span', {}, el('span', { class: 'ring', style: `border:1.5px solid ${INK2};width:9px;height:9px` }), 'Half the work: research estimate'),
-    el('span', {}, el('span', { class: 'ring', style: `background:${INK}` }), `Half the work: with AGI in ${state.agiYear}`)));
+    el('span', {}, el('span', { class: 'ring', style: `background:${INK}` }), `Half the work: singularity in ${state.agiYear}`)));
   let tb = document.getElementById('robot-domains-table');
   if (!tb) { tb = el('details', { class: 'table-view', id: 'robot-domains-table' }); box.after(tb); }
   const open = tb.open;
   tb.replaceChildren(el('summary', {}, 'Show as a table'),
-    el('div', {}, table(['Kind of physical work', 'Robots can do today', 'Half: research estimate', `Half: with AGI in ${state.agiYear}`, 'Jobs of physical work'],
+    el('div', {}, table(['Kind of physical work', 'Robots can do today', 'Half: research estimate', `Half: singularity in ${state.agiYear}`, 'Jobs of physical work'],
       rows.map(d => [d.label, pct(d.now), String(d.y50), yr(d.eff), jobsK(d.jobs)]), [1, 2, 3, 4])));
   tb.open = open;
 }

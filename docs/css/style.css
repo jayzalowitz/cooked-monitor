@@ -193,6 +193,8 @@ mark, .hl {
 .scn-title label { cursor: pointer; }
 .scn-help { color: rgba(245, 240, 232, .78); margin: 0; font-size: 15.5px; max-width: 30em; }
 .scn-help strong { color: var(--paper); }
+.scn-note { color: rgba(245, 240, 232, .62); margin: 12px 0 0; font-size: 13px; line-height: 1.5; max-width: 34em; padding-left: 10px; border-left: 2px solid rgba(245, 240, 232, .25); }
+.scn-note a { text-decoration: underline; text-underline-offset: 2px; }
 .scn-readout { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
 .scn-readout output { font: 750 clamp(56px, 6vw, 76px)/1 var(--font-sans); letter-spacing: -0.035em; color: var(--paper); }
 .scn-name { font-family: var(--font-display); font-size: 21px; color: #f0a594; }

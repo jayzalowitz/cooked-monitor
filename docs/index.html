@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How cooked is your job? AI and robot automation timelines for 832 US jobs · Cooked Monitor</title>
-  <meta name="description" content="AI and robots can already do a large share of the work Americans are paid to do. Cooked Monitor scores all 832 US occupations (164 million jobs) and shows, live, when each one is well done or fully cooked, under the AGI date you choose.">
+  <meta name="description" content="AI and robots can already do a large share of the work Americans are paid to do. Cooked Monitor scores all 832 US occupations (164 million jobs) and shows, live, when each one is well done or fully cooked, under the date you pick for the singularity.">
   <meta name="theme-color" content="#f5f0e8">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cooked Monitor">
   <meta property="og:title" content="How cooked is your job?">
-  <meta property="og:description" content="If AGI arrives in 2030, 57 million US jobs are fully cooked by 2035. Look up any of 832 occupations and see when AI and robots take 80% of the work.">
+  <meta property="og:description" content="If the singularity hits in 2030, 57 million US jobs are fully cooked by 2035. Look up any of 832 occupations and see when AI and robots take 80% of the work.">
   <meta property="og:url" content="https://jayzalowitz.github.io/cooked-monitor/">
   <meta property="og:image" content="https://jayzalowitz.github.io/cooked-monitor/assets/screenshot.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Cooked Monitor: the doneness scale for US jobs, from raw to burnt, with headline numbers.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How cooked is your job?">
-  <meta name="twitter:description" content="If AGI arrives in 2030, 57 million US jobs are fully cooked by 2035. Look up any of 832 occupations.">
+  <meta name="twitter:description" content="If the singularity hits in 2030, 57 million US jobs are fully cooked by 2035. Look up any of 832 occupations.">
   <meta name="twitter:image" content="https://jayzalowitz.github.io/cooked-monitor/assets/screenshot.png">
   <link rel="canonical" href="https://jayzalowitz.github.io/cooked-monitor/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -39,7 +39,7 @@
           <a href="#evidence">Already happening</a>
           <a href="#tracker">Industries</a>
           <a href="#robots">Robots</a>
-          <a href="#singularity">AGI clock</a>
+          <a href="#singularity">Singularity clock</a>
           <a href="#method">Method</a>
         </div>
       </nav>
@@ -48,7 +48,7 @@
         <div class="hero-copy">
           <p class="kicker">US jobs · AI + robots · Data as of December 2026</p>
           <h1>How cooked is your job?</h1>
-          <p class="dek" id="hero-dek">AI and robots can already do a large share of the work Americans are paid to do. Drag the AGI date below and watch every timeline on this page move.</p>
+          <p class="dek" id="hero-dek">AI and robots can already do a large share of the work Americans are paid to do. Drag the date of the singularity below and watch every timeline on this page move.</p>
           <p class="hero-why">We scored all 832 occupations the Bureau of Labor Statistics tracks, 164 million jobs, on how much of the work machines can do today, then modeled when each job is done. It counts work that gets automated, not the new jobs that may appear.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#your-job">Check your job</a>
@@ -99,8 +99,9 @@
       <div class="wrap scn">
         <div class="scn-head">
           <p class="eyebrow eyebrow-inv">Don't like these numbers?</p>
-          <h2 class="scn-title" id="scenario-title"><label for="agi-year">When does AGI arrive?</label></h2>
-          <p class="scn-help">AGI means AI that can do any task a remote worker can. Nobody knows when it comes, so every number on this page hangs on the year you pick. Think the forecasters are wrong? <strong>Drag to change the future,</strong> or choose a forecast.</p>
+          <h2 class="scn-title" id="scenario-title"><label for="agi-year">When does the singularity hit?</label></h2>
+          <p class="scn-help">AI is already here. The singularity is the moment it can do any desk job as well as an expert, <em>including the job of building better AI</em>. From then on AI improves itself: each generation designs the next, so progress that took years takes months, then weeks. That loop is <strong>recursive self-improvement (RSI)</strong>, and where it leads is <strong>Artificial Super Intelligence (ASI)</strong>: AI better than the best humans at almost everything. Nobody knows when it hits, so every number on this page hangs on the year you pick. <strong>Drag to change the future,</strong> or choose a forecast.</p>
+          <p class="scn-note">A note on words: since September 2026, “Super Intelligence” (SI) is the US government's official name for <em>all</em> AI (<a href="https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/" target="_blank" rel="noopener">Executive Order 14434</a>). When President Trump says “super intelligence”, he means AI in general, the chatbots and tools in use today. ASI on this page means something much bigger.</p>
         </div>
         <div class="scn-main">
           <div class="scn-readout">
@@ -139,7 +140,7 @@
     <!-- Compact bar that follows you down the page -->
     <div class="minibar" id="minibar" role="region" aria-label="Scenario, compact" hidden>
       <div class="wrap minibar-inner">
-        <label class="mini-label" for="mini-agi">AGI</label>
+        <label class="mini-label" for="mini-agi">Singularity</label>
         <output class="mini-year" id="mini-out" for="mini-agi">2030</output>
         <input type="range" id="mini-agi" min="2027" max="2070" step="1" value="2030">
         <label class="visually-hidden" for="mini-preset">Forecast preset</label>
@@ -196,7 +197,7 @@
       <div class="grid-2">
         <figure class="plate">
           <figcaption class="fig-head"><h3>When robots can do half the work</h3>
-            <p class="fig-note">Bar: how much of this kind of work robots can do commercially today. Ring: the year they can do half, from published research. Dot: that year in your scenario, pulled forward by AGI.</p></figcaption>
+            <p class="fig-note">Bar: how much of this kind of work robots can do commercially today. Ring: the year they can do half, from published research. Dot: that year in your scenario, pulled forward by the singularity.</p></figcaption>
           <div class="chart" id="robot-domains"></div>
         </figure>
         <div class="stack">
@@ -248,9 +249,9 @@
 
     <section class="wrap block" id="singularity" aria-labelledby="singularity-h">
       <header class="sec-head">
-        <p class="eyebrow"><span class="sec-num">07</span> The AGI clock</p>
-        <h2 id="singularity-h">When forecasters expect AGI</h2>
-        <p class="sec-dek" id="singularity-dek">Published forecasts of when AGI, superintelligence or the singularity arrives. Click any AGI forecast to make it your scenario.</p>
+        <p class="eyebrow"><span class="sec-num">07</span> The singularity clock</p>
+        <h2 id="singularity-h">When forecasters expect expert-level AI</h2>
+        <p class="sec-dek" id="singularity-dek">Published forecasts of when AI matches human experts (what most sources call AGI), when ASI arrives, and when the singularity hits. Click a forecast to make it your scenario.</p>
       </header>
       <figure class="plate">
         <div class="chart" id="forecast-chart"></div>
@@ -262,8 +263,8 @@
           <div class="chart" id="metr-chart"></div>
         </figure>
         <figure class="plate">
-          <figcaption class="fig-head"><h3>How the Metaculus AGI forecast moved</h3>
-            <p class="fig-note">The community's median AGI year, as forecast at each date.</p></figcaption>
+          <figcaption class="fig-head"><h3>How the Metaculus forecast for general AI moved</h3>
+            <p class="fig-note">The community's median year for general AI, as forecast at each date.</p></figcaption>
           <div class="chart" id="metaculus-chart"></div>
         </figure>
       </div>
@@ -291,8 +292,8 @@
           <ol>
             <li><strong>Split each job into desk work and physical work,</strong> using Microsoft Research's classification of O*NET tasks.</li>
             <li><strong>Measure what AI can do today.</strong> We blend three measures: what large language models plus tools could do in principle (OpenAI and University of Pennsylvania, half the weight), what people actually use Microsoft Copilot for (a quarter) and what people actually use Anthropic's Claude for (a quarter). About half of that exposed work counts as fully automatable today, in line with Anthropic's finding that about half of AI use is automation rather than assistance. Where the industry tracker has tests of AI on real professional work, those results set this share instead.</li>
-            <li><strong>Desk work follows AI progress.</strong> Progress runs from today to your AGI year. Work AI can already help with becomes fully automatable 60% of the way there; harder work arrives last.</li>
-            <li><strong>Physical work follows robots.</strong> Each job maps to one of about 30 robot domains (warehouse picking, roofing, elder care…). Each domain follows an S-curve through its readiness today and the year robots can do half its tasks, both from published research. AGI pulls that year forward, but hard, unstructured work like roofing or plumbing keeps the longest lag, because robots still have to be built and deployed.</li>
+            <li><strong>Desk work follows AI progress.</strong> Progress runs from today to your singularity year, when AI can do any desk job as well as an expert. Work AI can already help with becomes fully automatable 60% of the way there; harder work arrives last.</li>
+            <li><strong>Physical work follows robots.</strong> Each job maps to one of about 30 robot domains (warehouse picking, roofing, elder care…). Each domain follows an S-curve through its readiness today and the year robots can do half its tasks, both from published research. The singularity pulls that year forward (AI designs the robots), but hard, unstructured work like roofing or plumbing keeps the longest lag, because robots still have to be built and deployed.</li>
             <li><strong>Some work stays human.</strong> People or the law insist on a human for part of some jobs: clergy, judges, live performers, childcare, chief executives answerable to a board. That caps automation, so some jobs never fully cook.</li>
           </ol>
           <h3>What this is not</h3>
@@ -306,10 +307,13 @@
           <h3 id="cite-h">How to cite</h3>
           <p class="cite-text" id="cite-text">Cooked Monitor (2026). “How cooked is your job?” Data as of December 2026.</p>
           <div id="cite-actions"></div>
-          <p class="cite-note">Numbers depend on the scenario. The citation and every “Copy” button include a link that reopens this exact scenario. Please name the scenario when you quote a number, for example “assuming AGI in 2030, the Metaculus forecast”.</p>
+          <p class="cite-note">Numbers depend on the scenario. The citation and every “Copy” button include a link that reopens this exact scenario. Please name the scenario when you quote a number, for example “assuming the singularity hits in 2030, the Metaculus forecast”.</p>
           <h3>Glossary</h3>
           <dl class="glossary">
-            <dt>AGI</dt><dd>Artificial general intelligence: AI that can do any task a remote worker can.</dd>
+            <dt>The singularity</dt><dd>The year AI can do any desk job as well as an expert, including AI research, so it starts improving itself. Every timeline on this page hangs on it. Forecasts of this point usually call it AGI.</dd>
+            <dt>RSI</dt><dd>Recursive self-improvement: AI building better AI, each generation faster than the last.</dd>
+            <dt>ASI</dt><dd>Artificial Super Intelligence: AI better than the best humans at almost everything. Not to be confused with the US government's “Super Intelligence” (SI), its official name since September 2026 for all AI.</dd>
+            <dt>AGI</dt><dd>Artificial general intelligence. Definitions vary so much that some say it is already here, so this page uses the singularity instead.</dd>
             <dt>Adoption lag</dt><dd>Years from “a machine can do it” to “the work is actually replaced”. Normal runs from 2 years (office, software) to 8 (protective service); some licensed jobs take longer.</dd>
             <dt>Human premium</dt><dd>The share of a job people or the law insist a human does. Above 20%, the job never fully cooks.</dd>
             <dt>Preview</dt><dd>A test of AI on real professional work, such as Harvey's Legal Agent Benchmark. How close AI gets to experts sets how much of the job's exposed work counts as automatable today.</dd>
@@ -329,7 +333,7 @@
             <tr><td><a href="https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment" target="_blank" rel="noopener">Frey &amp; Osborne 2013, “The Future of Employment”</a></td><td>2013 odds of computerisation (shown for reference)</td></tr>
             <tr><td><a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">BLS Employment Projections 2022–32</a></td><td>Jobs, median pay, projected change, education</td></tr>
             <tr><td>Robotics research file (<code>data/manual/robotics.json</code>)</td><td>Robot milestones, IFR installations, deployment trackers, humanoid prices and forecasts, and how ready robots are for each kind of physical work. Every item is cited.</td></tr>
-            <tr><td>AGI research file (<code>data/manual/agi.json</code>)</td><td>Forecasts, Metaculus history, METR task horizons and labor-market evidence. Every item is cited.</td></tr>
+            <tr><td>Singularity research file (<code>data/manual/agi.json</code>)</td><td>Forecasts, Metaculus history, METR task horizons and labor-market evidence. Every item is cited.</td></tr>
             <tr><td>Industry tracker (<code>data/tracker/</code>)</td><td>News signals and tests of AI on real professional work, industry by industry. Every item is cited.</td></tr>
           </tbody>
         </table>

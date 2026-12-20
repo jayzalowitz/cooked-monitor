@@ -65,7 +65,7 @@ export function renderCountdown(ctx) {
   const RH = narrow ? 42 : 28, RHc = narrow ? 34 : 21;
   const m = narrow ? { t: 60, r: 46, b: 26, l: 4 } : { t: 60, r: 64, b: 30, l: Math.min(290, Math.max(220, W * 0.27)) };
   const H = m.t + m.b + 6 + d3.sum(rows, r => (r.child ? RHc : RH));
-  const svg = svgIn(box, W, H).attr('aria-label', `When each job group is half automated and fully cooked, assuming AGI in ${state.agiYear}`);
+  const svg = svgIn(box, W, H).attr('aria-label', `When each job group is half automated and fully cooked, assuming the singularity hits in ${state.agiYear}`);
   const x = d3.scaleLinear([X0, X1], [m.l + (narrow ? 4 : 0), W - m.r]).clamp(true);
   const ticks = narrow ? [2030, 2040, 2050, 2060, 2070] : d3.range(2030, X1 + 1, 5);
 
@@ -83,7 +83,7 @@ export function renderCountdown(ctx) {
   for (const r of rows) { const h = r.child ? RHc : RH; r.top = yPos; r.h = h; yPos += h; }
 
   // reference lines: your AGI year + the singularity marker; names sit above the year axis
-  const refs = [{ year: state.agiYear, label: narrow ? `AGI ${state.agiYear}` : `AGI ${state.agiYear} · your scenario`, strong: true }, ...(scenarios.refs || [])]
+  const refs = [{ year: state.agiYear, label: narrow ? `Singularity ${state.agiYear}` : `Singularity ${state.agiYear} · your scenario`, strong: true }, ...(scenarios.refs || [])]
     .filter(r => r.year >= X0 && r.year <= X1).sort((a, b) => a.year - b.year);
   let lastEnd = -1e9;
   for (const rf of refs) {
@@ -197,13 +197,13 @@ export function renderAggregate(ctx) {
   if (anchorCache.key !== key) {
     anchorCache = {
       key,
-      series: anchors.map((a, i) => mk({ ...base, agiYear: a.year }, { key: a.label, year: a.year, label: `${ANCHOR_NAME[a.label] || a.label} · AGI ${a.year}`, short: ANCHOR_NAME[a.label] || a.label, noun: ANCHOR_NOUN[a.label] || a.label, color: SERIES[i], width: 2 })),
+      series: anchors.map((a, i) => mk({ ...base, agiYear: a.year }, { key: a.label, year: a.year, label: `${ANCHOR_NAME[a.label] || a.label} · ${a.year}`, short: ANCHOR_NAME[a.label] || a.label, noun: ANCHOR_NOUN[a.label] || a.label, color: SERIES[i], width: 2 })),
     };
   }
   // If your year is one of the reference forecasts, its line would sit exactly
   // under yours: drop it and name your line after it instead.
   const same = anchorCache.series.find(s => s.year === state.agiYear);
-  const you = { key: 'you', label: `Your scenario · AGI ${state.agiYear}${same ? ` (${same.short})` : ''}`, short: 'You', color: INK, width: 3,
+  const you = { key: 'you', label: `Your scenario · singularity ${state.agiYear}${same ? ` (${same.short})` : ''}`, short: 'You', color: INK, width: 3,
     pts: YEARS.map(t => ({ t, v: M.weightedRealised(occupations, domains, t, base) })), half: ctx.story.halfYear };
   const series = [you, ...anchorCache.series.filter(s => s !== same)];
 
@@ -211,7 +211,7 @@ export function renderAggregate(ctx) {
   document.getElementById('aggregate-h').textContent = fin(you.half)
     ? `Half of all US work is automated by ${yr(you.half)} in your scenario`
     : 'In your scenario, US work never reaches half automated before 2100';
-  const cmp = anchorCache.series.map((s, i) => (i === 0 ? `with AGI in ${s.year} (${s.noun}), half of US work is automated by ${yr(s.half)}` : `with ${s.year} (${s.noun}), by ${yr(s.half)}`));
+  const cmp = anchorCache.series.map((s, i) => (i === 0 ? `with the singularity in ${s.year} (${s.noun}), half of US work is automated by ${yr(s.half)}` : `with ${s.year} (${s.noun}), by ${yr(s.half)}`));
   document.getElementById('aggregate-dek').textContent =
     `Share of today's US work that is actually automated, in your scenario and three published forecasts. For comparison, ${cmp.slice(0, -1).join('; ')}; and ${cmp.at(-1)}. This counts work replaced, not net jobs: new kinds of work are not modeled.`;
 
@@ -260,7 +260,7 @@ export function renderAggregate(ctx) {
       svg.append('circle').attr('cx', x(2060)).attr('cy', e.y0).attr('r', 4).attr('fill', e.s.color).attr('stroke', PLATE).attr('stroke-width', 2);
       svg.append('path').attr('d', `M${x(2060) + 6},${e.y0}L${x(2060) + 14},${e.y}`).attr('stroke', '#bdb3aa').attr('fill', 'none');
       const t = svg.append('text').attr('class', `lbl${e.s.key === 'you' ? ' lbl-b' : ''}`).attr('x', x(2060) + 17).attr('y', e.y + 4);
-      t.append('tspan').text(e.s.key === 'you' ? `You (AGI ${state.agiYear})` : e.s.short);
+      t.append('tspan').text(e.s.key === 'you' ? `You (${state.agiYear})` : e.s.short);
       t.append('tspan').attr('class', 'lbl-2').attr('dx', 5).text(pct(e.s.pts.at(-1).v));
     }
   }

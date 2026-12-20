@@ -5,7 +5,9 @@ The question: **for each US occupation, how much of the work can machines do, an
 The answer comes in two parts:
 
 1. **Measured inputs** from public datasets (see [SOURCES.md](SOURCES.md)).
-2. **A small, explicit model** (`docs/js/model.js`, about 150 lines, with tests) that turns those inputs into timelines, conditional on an AGI date you choose.
+2. **A small, explicit model** (`docs/js/model.js`, about 150 lines, with tests) that turns those inputs into timelines, conditional on the date you choose for the singularity.
+
+**The singularity, as used here,** is the year AI can do any desk job as well as an expert, including AI research itself. From that point AI improves itself (recursive self-improvement, RSI) and heads toward Artificial Super Intelligence (ASI). Published forecasts of that point mostly call it AGI. We avoid that word because its definitions have drifted, and some people say AGI is already here. We also avoid bare "superintelligence", because since Executive Order 14434 (September 2026) "Super Intelligence"/"SI" is the US government's official name for all AI. In the code the year is still `agiYear` and the URL parameter is still `agi=`, so old links keep working.
 
 The inputs are evidence. The timelines are scenarios.
 
@@ -43,9 +45,9 @@ Theory (β) gets half the weight. Two independent *usage* measures, from Microso
 ### Cognitive automation
 
 * `AUTOMATABLE_NOW = 0.5`. Being "exposed" does not mean "replaceable". Today, about half of exposed work counts as fully automatable, in line with Anthropic's finding that roughly half of Claude usage is automation-style rather than augmentation.
-* AI progress runs `p(t) = (t − now) / (AGI − now)`, clamped to [0, 1].
+* AI progress runs `p(t) = (t − now) / (S − now)`, where S is the singularity year. It is clamped to [0, 1], with the corner at 1 rounded off.
 * Already-exposed tasks become fully automatable by `p = 0.6`.
-* The rest of the cognitive work, `cap − E`, unlocks on a convex curve `p^a` with `a = 0.7 + 1.8·(1 − E)`. The less exposed a job is today, the more its remaining work clusters near AGI.
+* The rest of the cognitive work, `cap − E`, unlocks on a convex curve `p^a` with `a = 0.7 + 1.8·(1 − E)`. The less exposed a job is today, the more its remaining work clusters near the singularity.
 * Before today, the curve decays steeply (time constant 1 year), reflecting how fast capability has grown. METR task horizons doubled every 3.6–7 months.
 
 ### Physical automation (robots)
@@ -53,7 +55,7 @@ Theory (β) gets half the weight. Two independent *usage* measures, from Microso
 * Every occupation maps to one of about 30 **robot domains** using SOC-prefix rules in `data/manual/model_config.json`. Examples: `47-2181` Roofers → *roofing*; `53-7062` Laborers → *warehouse*; `31-1131` Nursing assistants → *care*.
 * Each domain has `readiness_2026` (the share of its physical tasks robots can do commercially today) and `y50` (the year they can do 50%). For 24 domains these come from the cited research in `robotics.json`. The remainder (office, lab, aviation, rail, equipment repair, food serving, clinical, performance) are labelled model estimates.
 * A logistic curve goes through both points.
-* **AGI acceleration.** `y50_eff = min(y50, AGI + 5·difficulty)`, where `difficulty = clamp((y50 − 2027)/15, 0.3, 1.5)`. Superhuman AI designs robots faster, but hardware still has to be manufactured and deployed, and hard unstructured domains (roofing, home plumbing, elder care) keep the longest lag.
+* **Singularity acceleration.** `y50_eff = min(y50, S + 5·difficulty)`, where `difficulty = clamp((y50 − 2027)/15, 0.3, 1.5)`. Superhuman AI designs robots faster, but hardware still has to be manufactured and deployed, and hard unstructured domains (roofing, home plumbing, elder care) keep the longest lag.
 
 ### Combining, capping, adopting
 
@@ -80,7 +82,7 @@ lag        = adoptionLag × adoptionMultiplier × (1 ± up to 0.15, fixed per jo
 * **Exposure ≠ automation.** All exposure measures are proxies. `AUTOMATABLE_NOW` and the 0.6 progress point are calibrations, not measurements.
 * **Usage data is biased** toward early adopters and toward the tasks people bring to chatbots.
 * **Robot readiness** is the most judgment-heavy input. The ranges for each domain are in `robotics.json`.
-* **AGI is a single scalar date** here. Real capability is jagged: some cognitive skills arrive years before others.
+* **The singularity is a single date** here. Real capability is jagged: some cognitive skills arrive years before others.
 * **Physical share** comes from O\*NET activity classification, which can misjudge jobs; customer service reps, for example, are tagged about 31% physical.
 * **BLS baseline vintage.** Employment is 2022, from the 2022–32 projections. Newer releases could not be fetched by script.
 * **Lags are US-centric** and assume today's regulatory regime.
@@ -96,4 +98,4 @@ node --test tests/                      # sanity checks (monotonicity, bounds, o
 python3 -m http.server -d docs 8000
 ```
 
-Model constants (`AUTOMATABLE_NOW`, tier thresholds, the default AGI year) are at the top of `docs/js/model.js`.
+Model constants (`AUTOMATABLE_NOW`, tier thresholds, the default singularity year) are at the top of `docs/js/model.js`.
