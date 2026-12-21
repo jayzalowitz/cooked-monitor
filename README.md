@@ -23,7 +23,7 @@ It started from the viral *"How cooked is your job by AI?"* chart, built on Micr
 ## What's on the page
 
 1. **Headline tiles**: the share of US work automated by your singularity year, the share technically automatable today, and the year the median job is fully cooked.
-2. **Check your job**: search all 832 occupations. Each job card shows its doneness, a timeline chart, why the model scores it that way, and what each source dataset says.
+2. **Check your job**: type your job however you'd say it ("Uber driver", "RN", "atorney", "Amazon warehouse") or an industry ("banking", "hospital"). Search matches 832 official occupations, about 56,000 O*NET alternate titles and hand-added everyday titles, allows for typos, and shows each job's industry. Each job card shows its doneness, a timeline chart, why the model scores it that way, and what each source dataset says.
 3. **The doneness curve**: the distribution of US employment from Raw to Burnt, for today, 2028, 2030, 2035, 2040 or the singularity year. Click a category to drill down: all jobs → major group → sub-group → occupation.
 4. **Countdown to fully cooked**: a bar from well done to fully cooked for every category, expandable to every occupation inside it, with your singularity year as a reference line. Below it, the share of US work automated over time under four scenarios.
 5. **The robots are coming for manual labor**: readiness today and the year robots reach 50% for about 30 domains (warehouse, trucking, roofing, elder care…). Also 85 cited milestones from 2004 to 2026, humanoid price points, IFR industrial installs, deployment trackers (Amazon, Waymo, Aurora, Zipline…) and humanoid market forecasts.
@@ -60,6 +60,7 @@ Full reasoning, caveats and the knobs you can change are in [METHODOLOGY.md](MET
 See [SOURCES.md](SOURCES.md) for every dataset, its license and how it's used. In short:
 
 * **Occupations and employment**: BLS Employment Projections 2022–32 (SOC 2018)
+* **Job titles for search**: O*NET 30.2 Alternate Titles and Sample of Reported Titles (CC BY 4.0), plus `data/manual/job_aliases.json`
 * **AI exposure**: Microsoft Research *Working with AI* (2025) · Anthropic Economic Index (Dec 2026) · Eloundou et al. *GPTs are GPTs* (2023) · Felten, Raj & Seamans AIOE · Frey & Osborne (2013)
 * **Robotics**: 85 milestones, IFR World Robotics, company deployment data, analyst forecasts (Goldman Sachs, Morgan Stanley, BofA, Citi, UBS…), each with a source URL
 * **Singularity / AGI timelines**: Metaculus, Kalshi, Polymarket, Manifold, AI Impacts ESPAI, FRI LEAP, AI 2027, lab leaders, METR, Epoch AI, each with a source URL
@@ -105,16 +106,17 @@ data/manual/             ← hand-curated, cited inputs + every model assumption
   robotics.json          ← milestones, prices, forecasts, IFR, deployments, domain readiness
   agi.json               ← forecasts, Metaculus history, METR, benchmarks, labor evidence
   scenarios.json         ← singularity-year presets
+  job_aliases.json       ← everyday/gig titles search should find ("DoorDash", "SWE") → occupation
   soc2010_crosswalk.json ← for legacy SOC-2010 scores
 data/tracker/            ← the tracked-events datasource (see TRACKING.md)
-  industries.json, signals/<industry>.jsonl, benchmarks/<id>.json
+  industries.json (incl. search_terms), signals/<industry>.jsonl, benchmarks/<id>.json
 scripts/                 ← fetch_data.sh, build_data.py, track.py (tracker CLI), xlsx.py — stdlib only
 tests/                   ← node --test model checks
 ```
 
 ## Contributing
 
-Disagree with a number? Good. Most opinions live in `data/manual/*.json`: change one, run `python3 scripts/build_data.py`, and open a PR with your reasoning and a source. New milestones, forecasts and labor evidence are especially welcome. Every entry needs a `source_url`.
+Disagree with a number? Good. Most opinions live in `data/manual/*.json`: change one, run `python3 scripts/build_data.py`, and open a PR with your reasoning and a source. New milestones, forecasts and labor evidence are especially welcome. Every entry needs a `source_url`. If search can't find a job title people use, add it to `data/manual/job_aliases.json`.
 
 ## License
 

@@ -1,0 +1,299 @@
+{
+  "_comment": "Everyday, gig-economy and newer job titles that O*NET's alternate titles miss. Keys are BLS SOC codes in docs/data/occupations.json; build_titles.py fails on unknown codes. Add freely: one occupation per title, the closest BLS match.",
+  "53-3054": [
+    "Uber driver",
+    "Lyft driver",
+    "Rideshare driver",
+    "Ride share driver",
+    "Cab driver",
+    "Taxi driver"
+  ],
+  "43-5021": [
+    "DoorDash driver",
+    "DoorDash",
+    "Dasher",
+    "Uber Eats driver",
+    "Uber Eats",
+    "Grubhub driver",
+    "Postmates",
+    "Food delivery driver",
+    "Instacart shopper",
+    "Instacart",
+    "Bike courier",
+    "Gig delivery"
+  ],
+  "53-3033": [
+    "Amazon delivery driver",
+    "Amazon Flex driver",
+    "Amazon driver",
+    "FedEx driver",
+    "UPS driver",
+    "Package delivery driver"
+  ],
+  "53-7062": [
+    "Amazon warehouse worker",
+    "Amazon associate",
+    "Fulfillment center associate",
+    "Warehouse worker",
+    "Picker",
+    "Mover"
+  ],
+  "53-7064": [
+    "Packer",
+    "Packing associate"
+  ],
+  "53-3032": [
+    "OTR driver",
+    "Semi driver",
+    "18 wheeler driver",
+    "CDL driver",
+    "Long haul trucker"
+  ],
+  "15-1252": [
+    "SWE",
+    "SDE",
+    "Software dev",
+    "Coder",
+    "Full stack developer",
+    "Frontend developer",
+    "Front end developer",
+    "Backend developer",
+    "Back end developer",
+    "Mobile developer",
+    "iOS developer",
+    "Android developer",
+    "Game developer",
+    "AI engineer",
+    "ML engineer",
+    "Machine learning engineer",
+    "LLM engineer",
+    "Prompt engineer",
+    "AI developer"
+  ],
+  "15-1221": [
+    "AI researcher",
+    "ML researcher",
+    "Research scientist (AI)"
+  ],
+  "15-2051": [
+    "Data analyst",
+    "Analytics engineer"
+  ],
+  "15-1253": [
+    "QA engineer",
+    "Tester",
+    "SDET"
+  ],
+  "15-1212": [
+    "Cybersecurity analyst",
+    "Security engineer",
+    "Infosec",
+    "SOC analyst",
+    "Pen tester",
+    "Penetration tester"
+  ],
+  "15-1244": [
+    "Sysadmin",
+    "IT admin",
+    "SRE",
+    "Site reliability engineer"
+  ],
+  "15-1232": [
+    "IT support",
+    "Help desk",
+    "Helpdesk",
+    "Desktop support",
+    "IT guy",
+    "Tech support"
+  ],
+  "15-1255": [
+    "UX designer",
+    "UI designer",
+    "Product designer",
+    "UX/UI designer",
+    "UI/UX designer"
+  ],
+  "11-3021": [
+    "Engineering manager",
+    "CTO",
+    "Head of engineering",
+    "IT manager",
+    "VP of engineering"
+  ],
+  "11-1011": [
+    "Founder",
+    "Startup founder",
+    "Co-founder",
+    "President"
+  ],
+  "11-1021": [
+    "Manager",
+    "General manager",
+    "Operations manager",
+    "Ops manager",
+    "COO",
+    "Small business owner",
+    "Business owner"
+  ],
+  "13-1111": [
+    "Consultant",
+    "Management consultant",
+    "Strategy consultant",
+    "Business consultant",
+    "McKinsey consultant"
+  ],
+  "13-1082": [
+    "Product manager",
+    "Program manager",
+    "PM",
+    "Scrum master",
+    "Product owner"
+  ],
+  "13-1161": [
+    "Digital marketer",
+    "SEO specialist",
+    "Growth marketer",
+    "Marketing specialist",
+    "Social media marketer"
+  ],
+  "27-3043": [
+    "Content creator",
+    "YouTuber",
+    "Streamer",
+    "TikToker",
+    "Blogger",
+    "Substack writer",
+    "Ghostwriter"
+  ],
+  "27-3011": [
+    "Podcaster",
+    "Podcast host"
+  ],
+  "41-9012": [
+    "Influencer",
+    "Instagram influencer"
+  ],
+  "41-3091": [
+    "SDR",
+    "BDR",
+    "Account executive",
+    "Sales development representative",
+    "SaaS sales"
+  ],
+  "13-2052": [
+    "Wealth manager",
+    "Financial planner"
+  ],
+  "29-1131": [
+    "Vet",
+    "Animal doctor"
+  ],
+  "39-9011": [
+    "Babysitter",
+    "Daycare worker",
+    "Au pair",
+    "Nanny"
+  ],
+  "37-2012": [
+    "Housekeeper",
+    "House cleaner",
+    "Cleaning lady",
+    "Maid"
+  ],
+  "31-1120": [
+    "Caregiver",
+    "Home health aide",
+    "PCA",
+    "Personal care assistant"
+  ],
+  "33-3051": [
+    "Cop",
+    "Police officer",
+    "Sheriff deputy",
+    "Deputy"
+  ],
+  "43-4051": [
+    "CSR",
+    "Support agent",
+    "Customer support agent",
+    "Chat support"
+  ],
+  "43-6011": [
+    "Executive assistant",
+    "EA",
+    "Chief of staff assistant"
+  ],
+  "43-6014": [
+    "Admin assistant",
+    "Administrative assistant",
+    "Office assistant"
+  ],
+  "41-2031": [
+    "Retail worker",
+    "Sales associate",
+    "Store associate",
+    "Retail associate"
+  ],
+  "41-1011": [
+    "Store manager",
+    "Retail manager",
+    "Shift lead"
+  ],
+  "35-3031": [
+    "Server",
+    "Waiter",
+    "Waitress"
+  ],
+  "39-5012": [
+    "Hairstylist",
+    "Barber stylist",
+    "Cosmetologist"
+  ],
+  "39-9031": [
+    "Personal trainer",
+    "Fitness instructor",
+    "Yoga instructor",
+    "Pilates instructor"
+  ],
+  "25-3031": [
+    "Substitute teacher",
+    "Sub"
+  ],
+  "13-2011": [
+    "CPA",
+    "Certified public accountant",
+    "Auditor",
+    "Staff accountant",
+    "Tax accountant"
+  ],
+  "29-1141": [
+    "RN",
+    "Registered nurse",
+    "Nurse",
+    "ICU nurse",
+    "ER nurse",
+    "Travel nurse"
+  ],
+  "29-2061": [
+    "LPN",
+    "LVN",
+    "Licensed practical nurse"
+  ],
+  "31-1131": [
+    "CNA",
+    "Certified nursing assistant",
+    "Nurse aide"
+  ],
+  "29-1171": [
+    "NP",
+    "Nurse practitioner"
+  ],
+  "29-1071": [
+    "PA",
+    "Physician assistant"
+  ],
+  "29-2042": [
+    "EMT",
+    "Paramedic"
+  ]
+}

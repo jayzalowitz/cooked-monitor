@@ -1,5 +1,6 @@
 import * as M from './model.js';
 import * as T from './tracker.js';
+import { buildIndex, search as runSearch } from './search.js';
 import { renderTracker, renderJobPreview } from './charts/tracker.js';
 import { el, pct, jobsK, tierChip, copyButton, quote, pageURL, donenessStrip, shortTitle, SITE } from './util.js';
 import { renderDoneness } from './charts/doneness.js';
@@ -183,37 +184,75 @@ minibar.hidden = false;
 }
 
 // ------------------------------------------------------------------ search
+// Matches official titles, ~56,000 alternate titles (O*NET, loaded on first use),
+// hand-added everyday titles, typos and industry names. See search.js.
 const search = document.getElementById('job-search');
 const list = document.getElementById('job-results');
-let active = -1, matches = [];
-const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ');
-const index = baseOccupations.map(o => ({ o, k: norm(`${o.title} ${o.soc} ${groupBy[o.major].title}`) }));
+let active = -1, options = [];
+const indOf = soc => T.industryOf(soc, tracker.industries);
+let index = buildIndex(baseOccupations, {}, tracker.industries, indOf);
+let titlesLoading = null;
+function loadTitles() {
+  if (!titlesLoading) {
+    titlesLoading = fetchJSON('data/titles.json', { titles: {} }).then(d => {
+      index = buildIndex(baseOccupations, d.titles || {}, tracker.industries, indOf);
+      if (search.value.trim() && document.activeElement === search) doSearch();
+    });
+  }
+  return titlesLoading;
+}
+search.addEventListener('focus', loadTitles, { once: true });
 
 function doSearch() {
-  const q = norm(search.value).trim();
-  if (!q) { closeList(); return; }
-  const terms = q.split(/\s+/);
-  matches = index.filter(({ k }) => terms.every(t => k.includes(t)))
-    .sort((a, b) => (b.o.title.toLowerCase().startsWith(terms[0]) - a.o.title.toLowerCase().startsWith(terms[0])) || (b.o.emp - a.o.emp))
-    .slice(0, 12).map(d => d.o);
-  list.replaceChildren(...matches.map((o, i) => {
-    const r = results.get(o.soc);
-    return el('li', { role: 'option', id: `opt-${i}`, 'aria-selected': String(i === active), onmousedown: e => { e.preventDefault(); pick(o); } },
-      el('span', {}, o.title), el('span', { class: 'meta' }, tierChip(r.tierNow, r.techNow), `${jobsK(o.emp)} jobs`));
-  }));
-  if (!matches.length) list.replaceChildren(el('li', { class: 'meta', role: 'option', 'aria-disabled': 'true' }, 'No match. Try a broader word, like “teacher” or “driver”.'));
+  const raw = search.value.trim();
+  if (!raw) { closeList(); return; }
+  const res = runSearch(index, raw, { limit: 12 });
+  options = [
+    ...res.industries.map(d => ({ kind: 'industry', key: d.key })),
+    ...res.jobs.map(j => ({ kind: 'job', o: baseOccupations.find(o => o.soc === j.soc), via: j.via })),
+  ];
+  const rows = [];
+  if (res.partial) rows.push(el('li', { class: 'note', role: 'presentation' }, 'No job matches all of those words. Closest matches:'));
+  options.forEach((opt, i) => {
+    const attrs = { role: 'option', id: `opt-${i}`, 'aria-selected': String(i === active), onmousedown: e => { e.preventDefault(); pick(opt); } };
+    if (opt.kind === 'industry') {
+      const ind = industryBy[opt.key];
+      const n = baseOccupations.filter(o => indOf(o.soc) === opt.key);
+      rows.push(el('li', { ...attrs, class: 'opt-ind' },
+        el('span', { class: 'r-main' }, el('span', { class: 'r-kicker' }, 'Industry'), el('span', { class: 'r-title' }, ind.label)),
+        el('span', { class: 'meta' }, `${n.length} jobs · ${jobsK(n.reduce((t, o) => t + o.emp, 0))} workers`, el('span', { class: 'r-go' }, 'See tracker →'))));
+    } else {
+      const { o, via } = opt;
+      const r = results.get(o.soc);
+      const ind = industryBy[indOf(o.soc)];
+      rows.push(el('li', attrs,
+        el('span', { class: 'r-main' },
+          el('span', { class: 'r-title' }, o.title),
+          el('span', { class: 'r-sub' }, via ? `Matched “${via}”` : '', via && ind ? ' · ' : '', ind ? ind.label : '')),
+        el('span', { class: 'meta' }, tierChip(r.tierNow, r.techNow), `${jobsK(o.emp)} jobs`)));
+    }
+  });
+  if (!options.length) {
+    rows.push(el('li', { class: 'note', role: 'presentation' },
+      `No match for “${raw}”. Try another name for the job, like “teacher”, “driver” or “nurse”, or an industry, like “banking” or “construction”.`));
+  }
+  list.replaceChildren(...rows);
   list.hidden = false;
   search.setAttribute('aria-expanded', 'true');
   if (active >= 0) search.setAttribute('aria-activedescendant', `opt-${active}`); else search.removeAttribute('aria-activedescendant');
 }
 function closeList() { list.hidden = true; active = -1; search.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant'); }
-function pick(o) { closeList(); search.value = o.title; state.job = o.soc; syncURL(); renderJob(); }
-search.addEventListener('input', () => { active = -1; doSearch(); });
+function pick(opt) {
+  closeList();
+  if (opt.kind === 'industry') { search.value = ''; ctx.selectIndustry(opt.key); return; }
+  search.value = opt.o.title; state.job = opt.o.soc; syncURL(); renderJob();
+}
+search.addEventListener('input', () => { active = -1; loadTitles(); doSearch(); });
 search.addEventListener('keydown', e => {
   if (list.hidden) return;
-  if (e.key === 'ArrowDown') { active = Math.min(matches.length - 1, active + 1); doSearch(); e.preventDefault(); }
+  if (e.key === 'ArrowDown') { active = Math.min(options.length - 1, active + 1); doSearch(); e.preventDefault(); }
   else if (e.key === 'ArrowUp') { active = Math.max(0, active - 1); doSearch(); e.preventDefault(); }
-  else if (e.key === 'Enter' && matches[Math.max(0, active)]) { pick(matches[Math.max(0, active)]); e.preventDefault(); }
+  else if (e.key === 'Enter' && options[Math.max(0, active)]) { pick(options[Math.max(0, active)]); e.preventDefault(); }
   else if (e.key === 'Escape') closeList();
 });
 search.addEventListener('blur', () => setTimeout(closeList, 100));

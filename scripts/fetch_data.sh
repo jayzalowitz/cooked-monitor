@@ -35,4 +35,10 @@ fetch "$GH/AIOE-Data/AIOE/main/Language%20Modeling%20AIOE%20and%20AIIE.xlsx" aio
 # Frey & Osborne 2013, "The Future of Employment" (probability of computerisation, 702 occupations)
 fetch "$GH/saifeddinebenyoussef/job_automation_prediction/main/Data/job-automation-probability.csv" frey_osborne_2013.csv
 
+# O*NET 30.2 (US Department of Labor, CC BY 4.0): other names for each job, for search
+mkdir -p "$RAW/onet"
+ONET=https://www.onetcenter.org/dl_files/database/db_30_2_text
+fetch "$ONET/Alternate%20Titles.txt"           onet/alternate_titles.txt
+fetch "$ONET/Sample%20of%20Reported%20Titles.txt" onet/reported_titles.txt
+
 echo "Done. Now run: python3 scripts/build_data.py"
