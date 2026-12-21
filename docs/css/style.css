@@ -412,6 +412,16 @@ g.row:hover .hover-bg, g.row:focus-visible .hover-bg { fill: rgba(28, 23, 20, .0
 .results li { padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .results li[aria-selected="true"], .results li:hover { background: var(--paper); }
 .results .meta { color: var(--ink-2); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.results .r-main { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.results .r-title { color: var(--ink); }
+.results .r-sub { color: var(--ink-2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.results .r-sub:empty { display: none; }
+.results .r-kicker { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; }
+.results .r-go { font-weight: 600; color: var(--ink); }
+.results li.opt-ind { border-bottom: 1px solid rgba(28, 23, 20, .08); }
+.results li.note { cursor: default; color: var(--ink-2); font-size: 13px; display: block; white-space: normal; }
+.results li.note:hover { background: none; }
+@media (max-width: 560px) { .results li { flex-wrap: wrap; } .results .meta { white-space: normal; } }
 .quick-picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; font-size: 13.5px; color: var(--ink-2); }
 .quick-picks .chip { padding: 7px 12px; }
 

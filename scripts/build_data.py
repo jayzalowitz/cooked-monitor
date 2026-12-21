@@ -279,6 +279,8 @@ def main():
 
     # Tracker (signals + benchmarks) -> docs/data/tracker.json
     import track  # noqa: E402  (scripts/track.py)
+    import build_titles  # noqa: E402  (scripts/build_titles.py): job-title search index
+    build_titles.build()
     track.build()
 
     tot = sum(o["emp"] or 0 for o in occs)
